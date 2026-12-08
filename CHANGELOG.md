@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.4.0...v0.4.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **outils:** corriger les chiffres 2026 et les calculs relevés par l'audit de justesse ([#41](https://github.com/ghota-tech-solutions-sass/outilio/issues/41)) ([8f60403](https://github.com/ghota-tech-solutions-sass/outilio/commit/8f604033cd10faa4bb519b01c3d032a9a6c2c394))
+
 ## [0.4.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.3.1...v0.4.0) (2026-12-08)
 
 
