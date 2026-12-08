@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.4.1...v0.4.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **outils:** appliquer la relecture des pages corrigées par l'audit 2026 ([#43](https://github.com/ghota-tech-solutions-sass/outilio/issues/43)) ([5301cf0](https://github.com/ghota-tech-solutions-sass/outilio/commit/5301cf02e42953ff63342a821dd39ece4e9cebdc))
+
 ## [0.4.1](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.4.0...v0.4.1) (2026-12-08)
 
 
