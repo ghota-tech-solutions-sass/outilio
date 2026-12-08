@@ -33,10 +33,8 @@ export default function CalculateurTJMFreelance() {
 
   const handleActiviteChange = (nextActivite: ActiviteMicro) => {
     setActivite(nextActivite);
-    if (nextActivite !== "autre") {
-      const total = BAREME_MICRO[nextActivite].charges + BAREME_MICRO[nextActivite].cfp;
-      setTauxCharges(total.toFixed(1));
-    }
+    const total = BAREME_MICRO[nextActivite].charges + BAREME_MICRO[nextActivite].cfp;
+    setTauxCharges(total.toFixed(1));
   };
 
   const resultats = useMemo(() => {
@@ -53,13 +51,16 @@ export default function CalculateurTJMFreelance() {
     const tjm = joursFacturablesAn > 0 ? revenuBrutAnnuel / joursFacturablesAn : 0;
     const thm = tjm / 8;
     const chargesAnnuelles = revenuBrutAnnuel * (charges / 100);
-    const netAnnuel = revenuBrutAnnuel - chargesAnnuelles;
+    // Les frais professionnels ne sont pas du revenu : net = CA - charges - frais
+    const fraisAnnuels = charges < 100 ? frais * 12 : 0;
+    const netAnnuel = revenuBrutAnnuel - chargesAnnuelles - fraisAnnuels;
 
     return {
       tjm,
       thm,
       revenuBrutAnnuel,
       chargesAnnuelles,
+      fraisAnnuels,
       netAnnuel,
       joursFacturablesAn,
     };
@@ -104,7 +105,7 @@ export default function CalculateurTJMFreelance() {
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Salaire net mensuel souhaité</label>
+                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Salaire net mensuel souhaité (avant impôt)</label>
                   <div className="relative mt-2">
                     <input type="number" value={salaireNet} onChange={(e) => setSalaireNet(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
@@ -149,8 +150,18 @@ export default function CalculateurTJMFreelance() {
               <p className="mt-2 text-lg font-semibold" style={{ color: "var(--accent)" }}>
                 soit {fmtDec(resultats.thm)} &euro; / heure
               </p>
-              <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
-                Basé sur <strong className="text-[var(--foreground)]">{resultats.joursFacturablesAn} jours facturables</strong> par an
+              {resultats.joursFacturablesAn > 0 ? (
+                <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
+                  Basé sur <strong className="text-[var(--foreground)]">{resultats.joursFacturablesAn} jours facturables</strong> par an
+                </p>
+              ) : (
+                <p className="mt-4 text-sm font-semibold" style={{ color: "#dc2626" }}>
+                  Aucun jour facturable : les jours de congé dépassent les jours travaillés sur l&apos;année
+                  (jours/mois × 12). Ajustez vos paramètres.
+                </p>
+              )}
+              <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
+                Le salaire souhaité s&apos;entend avant impôt sur le revenu (ni IR ni versement libératoire ne sont inclus).
               </p>
             </div>
 
@@ -161,6 +172,7 @@ export default function CalculateurTJMFreelance() {
                 {[
                   { label: "Revenu brut annuel", value: `${fmt(resultats.revenuBrutAnnuel)} \u20AC`, color: "var(--foreground)" },
                   { label: "Charges annuelles", value: `- ${fmt(resultats.chargesAnnuelles)} \u20AC`, color: "#dc2626" },
+                  { label: "Frais professionnels annuels", value: `- ${fmt(resultats.fraisAnnuels)} \u20AC`, color: "#dc2626" },
                   { label: "Revenu net annuel", value: `${fmt(resultats.netAnnuel)} \u20AC`, color: "#16a34a" },
                   { label: "Revenu net mensuel", value: `${fmt(resultats.netAnnuel / 12)} \u20AC`, color: "#16a34a" },
                 ].map((row) => (
@@ -189,7 +201,7 @@ export default function CalculateurTJMFreelance() {
                 {
                   name: "Calculer vos jours facturables réels",
                   text:
-                    "Sur 252 jours ouvrés par an, retirez 25 jours de congés, 5 jours fériés (en moyenne tombent en semaine), 5 jours de maladie, et 15 à 25 jours d'administratif/prospection/formation. Résultat réaliste : 180 à 200 jours facturables. C'est sur cette base que se calcule un TJM viable.",
+                    "Sur environ 252 jours ouvrés par an (week-ends et jours fériés déjà exclus), retirez 25 jours de congés, 5 jours de maladie, et 15 à 25 jours d'administratif/prospection/formation. Résultat réaliste : environ 190 à 210 jours facturables. C'est sur cette base que se calcule un TJM viable.",
                 },
               ]}
             />
@@ -212,8 +224,8 @@ export default function CalculateurTJMFreelance() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Objectif 4 500 € net/mois en SASU, 45 pourcent de charges, 400 € de frais
-                    mensuels, 200 jours facturables : TJM cible autour de 700 €. Marché français
-                    senior fullstack 2026 : entre 600 et 800 €. Au-delà de 800, mieux vaut viser
+                    mensuels, 200 jours facturables : TJM cible autour de 535 €. Marché français
+                    senior fullstack 2026 (indicatif) : entre 600 et 800 €, ce qui laisse de la marge. Au-delà de 800, mieux vaut viser
                     des missions ESN ou freelance plateforme grand compte.
                   </p>
                 </div>
@@ -223,7 +235,7 @@ export default function CalculateurTJMFreelance() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Objectif 3 200 € net en micro-BNC libéral hors CIPAV (25,6 pourcent en 2026),
-                    250 € de frais, 180 jours facturables (clients PME plus chronophages) : TJM cible 350-450 €.
+                    250 € de frais, 180 jours facturables (clients PME plus chronophages) : TJM cible autour de 310 €.
                     Marché réel 2026 : 350-550 € selon séniorité et niche (UX research, design
                     system, branding).
                   </p>
@@ -274,11 +286,11 @@ export default function CalculateurTJMFreelance() {
                   est rarement plus de 50 à 60 pourcent du TJM brut.
                 </p>
                 <p>
-                  <strong>Sous-estimer les jours non facturés.</strong> Sur 252 jours ouvrés,
-                  comptez 25 jours de congés, 5-7 fériés en semaine, 5-10 jours de maladie ou
-                  imprévus, et 15 à 30 jours d&apos;administratif/prospection/formation. Résultat
-                  réaliste : 180 à 200 jours facturés, jamais 220+. Diviser le revenu cible par
-                  220 sous-estime systématiquement le TJM nécessaire de 10 à 15 pourcent.
+                  <strong>Sous-estimer les jours non facturés.</strong> Sur environ 252 jours
+                  ouvrés (week-ends et fériés déjà exclus), comptez 25 jours de congés, 5-10 jours de
+                  maladie ou imprévus, et 15 à 30 jours d&apos;administratif/prospection/formation.
+                  Résultat réaliste : environ 190 à 210 jours facturés, jamais 220+. Diviser le revenu
+                  cible par 220 sous-estime le TJM nécessaire d&apos;environ 6 à 15 pourcent.
                 </p>
                 <p>
                   <strong>Charges sociales : statut compte énormément.</strong> Barème micro 2026 :
@@ -318,7 +330,7 @@ export default function CalculateurTJMFreelance() {
                 {
                   question: "Combien de jours un freelance facture-t-il par an ?",
                   answer:
-                    "Réaliste : 180 à 200 jours facturables / an. Sur 365 jours, retirez 104 week-ends, 25 congés, 5-7 fériés en semaine, 5-10 jours de maladie/imprévus, et 15-30 jours d'administratif (prospection, devis, formation, comptabilité, factures impayées à relancer). Tabler sur plus de 220 jours est irréaliste sauf en régie longue durée (mission ESN +12 mois).",
+                    "Réaliste : environ 190 à 210 jours facturables / an. Sur 365 jours, retirez 104 week-ends, 25 congés, 5-7 fériés en semaine, 5-10 jours de maladie/imprévus, et 15-30 jours d'administratif (prospection, devis, formation, comptabilité, factures impayées à relancer). Tabler sur plus de 220 jours est irréaliste sauf en régie longue durée (mission ESN +12 mois).",
                 },
                 {
                   question: "Comment négocier son TJM avec un client ?",

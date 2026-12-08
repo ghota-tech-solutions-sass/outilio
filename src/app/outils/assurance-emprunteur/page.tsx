@@ -191,8 +191,8 @@ export default function AssuranceEmprunteur() {
                 Assurance alternative (délégation)
               </h2>
               <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
-                Taux moyens indicatifs 2026 pour un non-fumeur sans risque aggravé (non contractuels, source Meilleurtaux ; 60 ans et
-                plus : fourchette relevée par les comparateurs). Un fumeur paie en moyenne 50 à 100 % de plus.
+                Taux moyens 2026 pour un non-fumeur sans risque aggravé (indicatif, source comparateurs : Meilleurtaux jusqu’à 59 ans,
+                fourchette relevée par d’autres comparateurs à partir de 60 ans ; non contractuels). Un fumeur paie en moyenne 50 à 100 % de plus.
               </p>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Taux indicatifs par âge">
                 {PRESETS_AGE.map((p) => (
@@ -383,7 +383,7 @@ export default function AssuranceEmprunteur() {
                   suivant la réception de la demande, émettre l’avenant dans le même délai, sans frais (art. L313-31 du Code de la
                   consommation). Tout refus doit être explicite et en donner l’intégralité des motifs (art. L313-39). L’ancien contrat
                   prend fin 10 jours après que l’assureur a reçu l’accord de la banque, ou à la date d’effet du nouveau contrat si elle
-                  est plus tardive.
+                  est plus tardive (art. L113-12-2 du Code des assurances).
                 </p>
                 <p>
                   <strong>Le taux ne change pas.</strong> La banque ne peut pas modifier le taux du crédit, son mode d’amortissement ou
@@ -410,7 +410,7 @@ export default function AssuranceEmprunteur() {
                 {
                   question: "Combien peut-on économiser en changeant d’assurance emprunteur ?",
                   answer:
-                    "Cela dépend surtout de l’âge, du capital restant et de la base de calcul. Exemple : un contrat groupe à 0,36 % sur un capital initial de 200 000 € coûte 60 € par mois. S’il reste 150 000 € à rembourser sur 15 ans (prêt à 1,5 %), la cotisation restante représente 10 800 €, contre environ 1 525 € pour une délégation à 0,13 % sur le capital restant dû : environ 9 275 € d’économie, soit 51,50 € par mois en moyenne.",
+                    "Cela dépend surtout de l’âge, du capital restant et de la base de calcul. Exemple : un contrat groupe à 0,36 % sur un capital initial de 200 000 € coûte 60 € par mois. S’il reste 150 000 € à rembourser sur 15 ans (prêt à 1,5 %), la cotisation restante représente 10 800 €, contre environ 1 525 € pour une délégation à 0,13 % sur le capital restant dû : environ 9 275 € d’économie, soit 51,53 € par mois en moyenne.",
                 },
                 {
                   question: "Peut-on changer d’assurance de prêt sans questionnaire de santé ?",
@@ -425,7 +425,7 @@ export default function AssuranceEmprunteur() {
                 {
                   question: "Quelle différence entre taux sur capital initial et sur capital restant dû ?",
                   answer:
-                    "Sur capital initial, la cotisation est calculée une fois pour toutes sur le montant emprunté et reste fixe, même en fin de prêt. Sur capital restant dû, elle est recalculée sur la dette restante et diminue au fil des remboursements. À taux égal, la seconde formule coûte à peu près deux fois moins cher sur la durée totale.",
+                    "Sur capital initial, la cotisation est calculée une fois pour toutes sur le montant emprunté et reste fixe, même en fin de prêt. Sur capital restant dû, elle est recalculée sur la dette restante et diminue au fil des remboursements. À taux égal, la seconde formule coûte nettement moins cher, mais pas deux fois moins : avec un prêt à intérêts, le capital restant dû baisse lentement au début, si bien que la base CRD revient à environ 55 à 60 % du coût sur capital initial. Exemple : 200 000 € sur 20 ans à 3,69 % avec une assurance à 0,30 % coûtent environ 12 000 € sur capital initial contre environ 6 750 € sur capital restant dû (environ 56 %).",
                 },
                 {
                   question: "Les taux par âge du simulateur sont-ils garantis ?",

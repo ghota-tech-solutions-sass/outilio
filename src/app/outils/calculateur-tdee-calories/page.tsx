@@ -26,21 +26,27 @@ export default function CalculateurTDEE() {
     const t = parseFloat(taille) || 0;
 
     if (a <= 0 || p <= 0 || t <= 0) return null;
+    // Mifflin-St Jeor a ete etablie sur des adultes de 19 a 78 ans.
+    if (a < 18 || a > 80) return { horsAge: true as const };
 
     const bmr =
       sexe === "homme"
         ? 10 * p + 6.25 * t - 5 * a + 5
         : 10 * p + 6.25 * t - 5 * a - 161;
+    if (bmr <= 0) return null;
 
     const tdee = bmr * ACTIVITY_LEVELS[activite].factor;
-    const perte = tdee - 500;
+    // Jamais d'objectif de perte sous le metabolisme de base.
+    const perte = Math.max(bmr, tdee - 500);
+    const deficit = tdee - perte;
+    const plancher = deficit < 500;
     const prise = tdee + 500;
 
     const proteines = (tdee * 0.3) / 4;
     const glucides = (tdee * 0.4) / 4;
     const lipides = (tdee * 0.3) / 9;
 
-    return { bmr, tdee, perte, prise, proteines, glucides, lipides };
+    return { horsAge: false as const, bmr, tdee, perte, deficit, plancher, prise, proteines, glucides, lipides };
   }, [age, sexe, poids, taille, activite]);
 
   const fmt = (n: number) =>
@@ -117,8 +123,18 @@ export default function CalculateurTDEE() {
               </div>
             </div>
 
+            {results?.horsAge && (
+              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <p className="text-sm font-medium" style={{ color: "#dc2626" }}>
+                  Ce calculateur est prévu pour les adultes de 18 à 80 ans : la formule Mifflin-St Jeor
+                  a été établie sur des personnes de 19 à 78 ans. En dehors de cette tranche, demandez
+                  conseil à un professionnel de santé.
+                </p>
+              </div>
+            )}
+
             {/* Results */}
-            {results && (
+            {results && !results.horsAge && (
               <>
                 <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Votre TDEE</p>
@@ -142,7 +158,7 @@ export default function CalculateurTDEE() {
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Perte de poids</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#f59e0b" }}>{fmt(results.perte)}</p>
-                    <p className="text-xs" style={{ color: "var(--muted)" }}>kcal (-500)</p>
+                    <p className="text-xs" style={{ color: "var(--muted)" }}>kcal (-{fmt(results.deficit)})</p>
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prise de masse</p>
@@ -151,9 +167,18 @@ export default function CalculateurTDEE() {
                   </div>
                 </div>
 
+                {results.plancher && (
+                  <p className="rounded-2xl border p-4 text-sm leading-relaxed" style={{ borderColor: "#f59e0b", background: "rgba(245,158,11,0.05)", color: "var(--foreground)" }}>
+                    L&apos;objectif de perte de poids est limité à votre métabolisme de base : un apport
+                    inférieur n&apos;est pas proposé par cet outil. Le déficit est donc réduit à
+                    {" "}{fmt(results.deficit)} kcal/jour. Pour perdre du poids dans votre situation,
+                    faites-vous accompagner par un médecin ou un diététicien-nutritionniste.
+                  </p>
+                )}
+
                 {/* Macros */}
                 <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Répartition macros suggérée (maintien)</h2>
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Exemple de répartition « sportif » 30/40/30 (maintien)</h2>
                   <div className="mt-4 grid grid-cols-3 gap-4">
                     <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-alt)" }}>
                       <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Protéines (30%)</p>
@@ -171,6 +196,11 @@ export default function CalculateurTDEE() {
                       <p className="text-xs" style={{ color: "var(--muted)" }}>{fmt(results.tdee * 0.3)} kcal</p>
                     </div>
                   </div>
+                  <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+                    Simple exemple orienté sport. Les repères de l&apos;ANSES pour la population
+                    générale sont : protéines 10 à 20 %, lipides 35 à 40 %, glucides 40 à 55 % de
+                    l&apos;apport énergétique.
+                  </p>
                 </div>
               </>
             )}
@@ -180,12 +210,12 @@ export default function CalculateurTDEE() {
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Qu&apos;est-ce que le TDEE ?</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p>Le TDEE (Total Daily Energy Expenditure) représente la dépense énergétique totale quotidienne, c&apos;est-à-dire le nombre de calories que votre corps brûle en 24 heures. Il comprend le métabolisme de base (BMR), la thermogenèse alimentaire et l&apos;activité physique.</p>
-                <p><strong className="text-[var(--foreground)]">Formule Mifflin-St Jeor</strong> : considérée comme la plus précise pour estimer le métabolisme de base.</p>
+                <p><strong className="text-[var(--foreground)]">Formule Mifflin-St Jeor</strong> : l&apos;une des équations les plus utilisées pour estimer le métabolisme de base (forme arrondie des coefficients ci-dessous).</p>
                 <ul className="ml-4 list-disc space-y-1">
                   <li><strong className="text-[var(--foreground)]">Homme</strong> : BMR = 10 x poids (kg) + 6,25 x taille (cm) - 5 x âge + 5</li>
                   <li><strong className="text-[var(--foreground)]">Femme</strong> : BMR = 10 x poids (kg) + 6,25 x taille (cm) - 5 x âge - 161</li>
                 </ul>
-                <p>Le BMR est ensuite multiplié par un facteur d&apos;activité (de 1,2 pour sédentaire à 1,9 pour très actif) pour obtenir le TDEE. Pour perdre du poids, on vise un déficit de 500 kcal/jour (environ 0,5 kg/semaine). Pour prendre de la masse, un surplus de 500 kcal/jour.</p>
+                <p>Le BMR est ensuite multiplié par un facteur d&apos;activité (de 1,2 pour sédentaire à 1,9 pour très actif) pour obtenir le TDEE. Pour perdre du poids, on vise un déficit de 500 kcal/jour (environ 0,5 kg/semaine), sans descendre sous le métabolisme de base. Pour prendre de la masse, un surplus de 500 kcal/jour.</p>
               </div>
             </div>
 
@@ -201,7 +231,7 @@ export default function CalculateurTDEE() {
 
             <ToolHowToSection
               title="Comment utiliser ce calculateur TDEE"
-              description="Estimez vos besoins caloriques journaliers en trois étapes, avec la formule Mifflin-St Jeor (la plus précise selon l'American Dietetic Association)."
+              description="Estimez vos besoins caloriques journaliers en trois étapes, avec la formule Mifflin-St Jeor, l'une des équations de référence pour le métabolisme de base."
               steps={[
                 {
                   name: "Renseignez vos données morphologiques",
@@ -216,7 +246,7 @@ export default function CalculateurTDEE() {
                 {
                   name: "Lisez vos objectifs (maintien, perte, prise)",
                   text:
-                    "L'outil affiche le TDEE de maintien, le TDEE - 500 kcal pour une perte de poids saine d'environ 0,5 kg/semaine, et le TDEE + 500 kcal pour une prise de masse. La répartition macros suggérée (30% protéines / 40% glucides / 30% lipides) est un équilibre standard, à adapter avec un diététicien selon vos objectifs.",
+                    "L'outil affiche le TDEE de maintien, le TDEE - 500 kcal pour une perte de poids d'environ 0,5 kg/semaine (sans jamais descendre sous le métabolisme de base), et le TDEE + 500 kcal pour une prise de masse. La répartition 30 % protéines / 40 % glucides / 30 % lipides est un exemple orienté sport ; les repères ANSES pour la population générale sont 10-20 % de protéines, 35-40 % de lipides et 40-55 % de glucides.",
                 },
               ]}
             />
@@ -249,7 +279,7 @@ export default function CalculateurTDEE() {
                     Prise de masse en musculation
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Homme 25 ans, 75 kg, 180 cm, actif (4 entraînements/sem) : TDEE environ 3 000
+                    Homme 25 ans, 75 kg, 180 cm, modéré (4 entraînements/sem) : TDEE environ 2 700
                     kcal. Pour prendre de la masse musculaire, surplus de 300-500 kcal/jour avec un
                     apport protéique de 1,6 à 2 g/kg de poids (soit 120-150 g/jour ici). Une prise
                     saine vise 0,2 à 0,4 kg/semaine.
@@ -293,11 +323,12 @@ export default function CalculateurTDEE() {
 
               <div className="mt-4 space-y-4 leading-relaxed" style={{ color: "var(--foreground)" }}>
                 <p>
-                  <strong>La formule Mifflin-St Jeor (1990) est la plus précise selon l&apos;ADA</strong>
-                  (American Dietetic Association). Elle remplace l&apos;ancienne Harris-Benedict
-                  (1919, surestime de 5%) et la formule Katch-McArdle (nécessite la masse maigre,
-                  rarement disponible). Marge d&apos;erreur d&apos;environ 10% sur des sujets sains
-                  non-obèses, ce qui reste une estimation.
+                  <strong>La formule Mifflin-St Jeor (1990) est souvent recommandée</strong> pour les
+                  adultes. Établie sur 498 personnes de 19 à 78 ans, elle est jugée plus fiable que
+                  l&apos;ancienne Harris-Benedict (1919), qui surestimait le métabolisme d&apos;environ
+                  5 % dans cette étude, et que la formule Katch-McArdle (nécessite la masse maigre,
+                  rarement disponible). Elle reste une estimation : l&apos;écart individuel peut être
+                  notable.
                 </p>
                 <p>
                   <strong>TDEE = BMR x Facteur d&apos;activité (FA).</strong> FA = 1,2 (sédentaire,
@@ -308,7 +339,7 @@ export default function CalculateurTDEE() {
                 </p>
                 <p>
                   <strong>Un déficit calorique sain est de 500 kcal/jour</strong>, soit environ
-                  0,5 kg/semaine de perte (1 kg de graisse = 7 700 kcal). Au-delà de 1 000
+                  0,5 kg/semaine de perte (1 kg de graisse = 7 700 kcal). Le calculateur ne propose jamais un objectif sous votre métabolisme de base. Au-delà de 1 000
                   kcal/jour de déficit, le corps active des mécanismes de protection : perte de
                   masse musculaire, ralentissement du métabolisme (effet yoyo), troubles
                   hormonaux. Pour une perte durable, viser 0,5 à 1% du poids corporel par semaine.
@@ -340,12 +371,12 @@ export default function CalculateurTDEE() {
                 {
                   question: "Pourquoi la répartition 30/40/30 pour les macros ?",
                   answer:
-                    "La répartition 30% protéines, 40% glucides, 30% lipides est un équilibre couramment recommandé pour la population générale active. Les protéines soutiennent la masse musculaire, les glucides fournissent l'énergie pour l'effort, et les lipides sont essentiels aux hormones et à l'absorption des vitamines liposolubles. Cette répartition peut être ajustée avec un diététicien selon les objectifs (perte, prise, sport).",
+                    "La répartition 30 % protéines, 40 % glucides, 30 % lipides est un exemple courant chez les sportifs, pas une recommandation officielle. Pour la population générale, l'ANSES recommande 10 à 20 % de protéines, 35 à 40 % de lipides et 40 à 55 % de glucides. Les protéines soutiennent la masse musculaire, les glucides fournissent l'énergie pour l'effort, et les lipides sont essentiels aux hormones et à l'absorption des vitamines liposolubles. Cette répartition peut être ajustée avec un diététicien selon les objectifs (perte, prise, sport).",
                 },
                 {
                   question: "La formule Mifflin-St Jeor est-elle précise ?",
                   answer:
-                    "La formule Mifflin-St Jeor (1990) est considérée comme la plus précise des équations prédictives du BMR par l'American Dietetic Association, avec une marge d'erreur d'environ 10%. Elle est plus fiable que l'ancienne formule de Harris-Benedict (qui surestime souvent). Elle reste une estimation : génétique, composition corporelle et conditions médicales peuvent influencer le métabolisme réel.",
+                    "La formule Mifflin-St Jeor (1990) est l'une des équations prédictives du BMR les plus utilisées chez l'adulte (établie sur des personnes de 19 à 78 ans). Dans l'étude d'origine, l'ancienne formule de Harris-Benedict surestimait le métabolisme d'environ 5 %. Elle reste une estimation : génétique, composition corporelle et conditions médicales peuvent influencer le métabolisme réel.",
                 },
                 {
                   question: "Comment choisir son niveau d'activité physique ?",
@@ -355,7 +386,7 @@ export default function CalculateurTDEE() {
                 {
                   question: "Faut-il manger ses macros exactes chaque jour ?",
                   answer:
-                    "Non. Vise une moyenne hebdomadaire plutôt qu'une exactitude quotidienne. Les variations de plus ou moins 10-15% sur une journée sont normales et n'ont aucun impact. L'important est la cohérence sur 1-2 semaines. Pour la perte de poids, l'apport calorique total compte plus que la répartition exacte des macros.",
+                    "Non. Visez une moyenne hebdomadaire plutôt qu'une exactitude quotidienne. Les variations de plus ou moins 10-15% sur une journée sont normales et n'ont aucun impact. L'important est la cohérence sur 1-2 semaines. Pour la perte de poids, l'apport calorique total compte plus que la répartition exacte des macros.",
                 },
                 {
                   question: "Mes données saisies sont-elles privées ?",

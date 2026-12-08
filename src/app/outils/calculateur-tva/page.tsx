@@ -346,9 +346,11 @@ export default function CalculateurTVA() {
                   <strong>Franchise en base TVA.</strong> Sous les seuils de l&apos;art. 293 B du CGI
                   (en 2026 : 85 000 € pour la vente et l&apos;hébergement, 37 500 € pour les prestations
                   de services, avec seuils majorés de 93 500 € et 41 250 €), micro-entrepreneurs et
-                  petites entreprises sont dispensés de facturer la TVA. Au-delà des seuils, le passage à la TVA est obligatoire.
-                  La mention &quot;TVA non applicable, art. 293 B du CGI&quot; doit alors figurer sur les
-                  factures.
+                  petites entreprises sont dispensés de facturer la TVA : leurs factures portent alors la
+                  mention &quot;TVA non applicable, art. 293 B du CGI&quot;. Au-delà, la TVA devient
+                  obligatoire : depuis 2025, dépasser le seuil majoré rend la TVA exigible dès le jour du
+                  dépassement, tandis que dépasser seulement le seuil de base la rend exigible au 1er janvier
+                  de l&apos;année suivante.
                   Pour savoir si vous êtes concerné et à quelle date la TVA devient due, utilisez le{" "}
                   <Link href="/outils/franchise-tva" className="font-semibold underline" style={{ color: "var(--primary)" }}>
                     calculateur de franchise en base de TVA
@@ -374,7 +376,7 @@ export default function CalculateurTVA() {
                 {
                   question: "Quel taux de TVA pour la restauration ?",
                   answer:
-                    "Le taux normal en restauration est 10 % pour la consommation sur place et à emporter. L'alcool consommé sur place reste à 20 %. La restauration scolaire et certains repas livres en lien avec une prestation de services (traiteur) peuvent être à 5,5 % ou 10 % selon le cas.",
+                    "Le taux normal en restauration est 10 % pour la consommation sur place et pour les plats à emporter ou livrés destinés à une consommation immédiate. À emporter, les produits alimentaires non destinés à une consommation immédiate relèvent en principe de 5,5 %. L'alcool reste à 20 %. La restauration scolaire et certains repas livrés en lien avec une prestation de services (traiteur) peuvent être à 5,5 % ou 10 % selon le cas.",
                 },
                 {
                   question: "Quel taux de TVA pour des travaux dans un logement ?",
@@ -384,12 +386,12 @@ export default function CalculateurTVA() {
                 {
                   question: "Suis-je obligé de facturer la TVA en tant qu'auto-entrepreneur ?",
                   answer:
-                    "Non, tant que vous êtes sous les seuils de franchise en base TVA (en 2026 : 85 000 € en vente / hébergement, 37 500 € en prestations de services, seuils majorés 93 500 / 41 250 €). Au-delà, la TVA devient obligatoire et vous devez la facturer, la collecter et la reverser via vos déclarations périodiques.",
+                    "Non, tant que vous êtes sous les seuils de franchise en base TVA (en 2026 : 85 000 € en vente / hébergement, 37 500 € en prestations de services, seuils majorés 93 500 / 41 250 €). Au-delà, la TVA devient obligatoire et vous devez la facturer, la collecter et la reverser via vos déclarations périodiques : dès le jour du dépassement du seuil majoré, ou au 1er janvier suivant si seul le seuil de base est dépassé.",
                 },
                 {
                   question: "Que faire en cas d'arrondi différent sur ma facture ?",
                   answer:
-                    "Les écarts d'un ou deux centimes sont normaux et liés aux méthodes d'arrondi. Le Code général des impôts tolère une différence par arrondi de 0,01 € par ligne. Pour les marchés publics ou les factures B2B importantes, l'arrondi commercial (au plus près) est la règle la plus courante.",
+                    "Les écarts d'un ou deux centimes sont normaux et liés aux méthodes d'arrondi (par ligne ou sur le total de la facture). Pour les marchés publics ou les factures B2B importantes, l'arrondi commercial (au plus près) est la règle la plus courante.",
                 },
                 {
                   question: "La TVA s'applique-t-elle aux ventes hors France ?",

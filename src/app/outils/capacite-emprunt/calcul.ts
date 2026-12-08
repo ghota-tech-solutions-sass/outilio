@@ -7,15 +7,17 @@
 //   https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers
 //   * taux d'effort ≤ 35 % : charges annuelles d'emprunt (assurance emprunteur comprise) / revenus
 //     annuels nets avant impôt ;
-//   * maturité ≤ 25 ans (27 ans si différé d'amortissement lié à une livraison différée, neuf/VEFA) ;
-//   * 20 % de la production trimestrielle peut déroger, prioritairement résidence principale
-//     et primo-accédants.
+//   * maturité ≤ 25 ans (27 ans avec un différé d'amortissement de 2 ans au plus : VEFA, contrat de
+//     construction, contrat de promotion, ou ancien avec travaux ≥ 10 % du coût total de l'opération,
+//     seuil abaissé de 25 % à 10 % par le HCSF le 4/12/2023) ;
+//   * 20 % de la production trimestrielle peut déroger : au moins 80 % de cette flexibilité pour
+//     l'acquisition de la résidence principale, dont au moins 30 % de la flexibilité pour les primo-accédants.
 // - Revenus locatifs : l'article 4 de la décision retient les loyers bruts diminués d'une décote
 //   de risque fixée par le prêteur. La pondération à 70 % est la pratique bancaire courante,
 //   pas une règle réglementaire.
-// - Taux par défaut : moyennes de l'Observatoire Crédit Logement/CSA, août 2026
-//   (15 ans 3,14 %, 20 ans 3,27 %, 25 ans 3,35 %) :
-//   https://lobservatoire.creditlogement.fr/publications/analyse-marche-immobilier-aout-2026/
+// - Taux par défaut : moyennes de l'Observatoire Crédit Logement/CSA, novembre 2026
+//   (15 ans 3,44 %, 20 ans 3,69 %, 25 ans 3,72 %) :
+//   https://lobservatoire.creditlogement.fr/publications/analyse-marche-immobilier-novembre-2026/
 // - Frais de notaire : ordres de grandeur indicatifs (≈ 7,5 % dans l'ancien, ≈ 2,5 % dans le neuf),
 //   à affiner avec /outils/calculateur-frais-notaire.
 // - Reste à vivre : aucune norme réglementaire, chaque banque applique sa propre grille.
@@ -28,7 +30,7 @@ export const FRAIS_NOTAIRE_NEUF = 0.025;
 export const RAV_ADULTE = 800;
 export const RAV_ENFANT = 300;
 
-export const TAUX_MOYENS_2026: Record<number, number> = { 15: 3.14, 20: 3.27, 25: 3.35 };
+export const TAUX_MOYENS_2026: Record<number, number> = { 15: 3.44, 20: 3.69, 25: 3.72 };
 
 /** Convertit une saisie utilisateur (virgule française acceptée) en nombre ≥ 0. */
 export function parseNum(v: string): number {

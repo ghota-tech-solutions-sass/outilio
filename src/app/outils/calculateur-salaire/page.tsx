@@ -10,30 +10,43 @@ import { impotRevenu } from "@/lib/impot";
 const RATES: Record<string, { label: string; rate: number }> = {
   "non-cadre": { label: "Non-cadre (privé)", rate: 0.22 },
   cadre: { label: "Cadre (privé)", rate: 0.25 },
-  public: { label: "Fonction publique", rate: 0.17 },
+  // Fonction publique : ~19 % (Insee Première n° 2100, FPE 2024 : 758 € de cotisations salariales
+  // y compris CSG/CRDS pour 4 025 € brut). Taux approximatif, variable selon la part de primes.
+  public: { label: "Fonction publique", rate: 0.19 },
 };
 
-// SMIC 2026 brut mensuel (35h) - en vigueur depuis le 1er juin 2026 (12,31 EUR/h)
-const SMIC_BRUT_2026 = 1867.02;
-const SMIC_NET_2026 = 1477.93;
+// SMIC 2026 brut mensuel (35h) - en vigueur depuis le 1er décembre 2026 (12,51 EUR/h)
+// Décret n° 2026-1082 du 25/11/2026 - https://www.service-public.gouv.fr/particuliers/vosdroits/F2300
+const SMIC_BRUT_2026 = 1897.35;
+const SMIC_NET_2026 = 1501.94;
+
+// Repères Insee (Insee Première n° 2079, secteur privé 2024, net mensuel en EQTP)
+const NET_MEDIAN_PRIVE = 2190;
+const NET_D9_PRIVE = 4334; // seuil des 10 % les mieux payés
+
+// CSG non déductible (2,4 %) + CRDS (0,5 %) sur 98,25 % du brut : réintégrées au net imposable
+// https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
+const CSG_CRDS_NON_DEDUCTIBLE = (0.024 + 0.005) * 0.9825;
 
 // Abattement forfaitaire de 10% pour frais professionnels (revenus 2025)
 const ABATTEMENT_TAUX = 0.1;
 const ABATTEMENT_MIN = 509;
 const ABATTEMENT_MAX = 14555;
 
+// Brut « Médian » et « Top 10% » : dérivés des repères Insee nets / 0,78 (ratio non-cadre de l'outil),
+// pas des montants bruts publiés par l'Insee.
 const PRESETS_BRUT = [
   { label: "SMIC", value: SMIC_BRUT_2026 },
-  { label: "Médian", value: 2820 },
+  { label: "Médian", value: 2810 },
   { label: "Cadre", value: 5333 },
-  { label: "Top 10%", value: 10670 },
+  { label: "Top 10%", value: 5560 },
 ];
 
 const PRESETS_NET = [
   { label: "SMIC", value: SMIC_NET_2026 },
-  { label: "Médian", value: 2200 },
+  { label: "Médian", value: NET_MEDIAN_PRIVE },
   { label: "Cadre", value: 4000 },
-  { label: "Top 10%", value: 8000 },
+  { label: "Top 10%", value: NET_D9_PRIVE },
 ];
 
 export default function CalculateurSalaire() {
@@ -61,9 +74,10 @@ export default function CalculateurSalaire() {
   const isHighMonthly = val > 15000;
 
   const annualNet = net * 12;
-  // Revenu imposable = net annuel apres abattement de 10% (plafonne)
-  const abattement = Math.min(Math.max(annualNet * ABATTEMENT_TAUX, ABATTEMENT_MIN), ABATTEMENT_MAX);
-  const annualTaxable = Math.max(0, annualNet - Math.min(abattement, annualNet));
+  // Net imposable = net + CSG non deductible + CRDS, puis abattement de 10% (plafonne)
+  const annualNetImposable = annualNet + brut * 12 * CSG_CRDS_NON_DEDUCTIBLE;
+  const abattement = Math.min(Math.max(annualNetImposable * ABATTEMENT_TAUX, ABATTEMENT_MIN), ABATTEMENT_MAX);
+  const annualTaxable = Math.max(0, annualNetImposable - Math.min(abattement, annualNetImposable));
   const nbParts = parseFloat(parts) || 1;
   // IR au bareme 2026 (revenus 2025) : quotient familial, plafonnement et decote (src/lib/impot.ts)
   const ir = impotRevenu({ revenuImposable: annualTaxable, parts: nbParts, couple, parentIsole: parentIsole && !couple && nbParts >= 1.5 });
@@ -335,7 +349,7 @@ export default function CalculateurSalaire() {
                       {tmi === 0 && "Vous n'êtes pas imposable."}
                       {tmi === 11 && "Tranche basse — chaque euro additionnel est taxé à 11%."}
                       {tmi === 30 && "Tranche intermédiaire — optimisez vos déductions (PER, dons)."}
-                      {tmi === 41 && "Tranche haute — pensez au PER, dispositifs Pinel, FCPI/FIP."}
+                      {tmi === 41 && "Tranche haute — pensez au PER, FCPI/FIP."}
                       {tmi === 45 && "Tranche maximale — stratégie patrimoniale recommandée."}
                     </p>
                   </div>
@@ -347,10 +361,10 @@ export default function CalculateurSalaire() {
                       {vsSmic >= 0 ? "+" : ""}{vsSmic.toFixed(0)}%
                     </p>
                     <p className="mt-1 text-[11px]" style={{ color: "var(--muted)" }}>
-                      {vsSmic > 200 && "Vous êtes parmi le top 10% des salaires français."}
-                      {vsSmic > 50 && vsSmic <= 200 && "Au-dessus du salaire médian (~2 200 € net)."}
-                      {vsSmic >= 0 && vsSmic <= 50 && `Au-dessus du SMIC net (${fmt(SMIC_NET_2026)} €).`}
-                      {vsSmic < 0 && `En-dessous du SMIC net (${fmt(SMIC_NET_2026)} €).`}
+                      {net >= NET_D9_PRIVE && "Parmi les 10 % les mieux payés du privé (plus de 4 334 € net, Insee 2024)."}
+                      {net >= NET_MEDIAN_PRIVE && net < NET_D9_PRIVE && "Au-dessus du salaire médian du privé (2 190 € net, Insee 2024)."}
+                      {net < NET_MEDIAN_PRIVE && vsSmic >= 0 && `Au-dessus du SMIC net (${fmt(SMIC_NET_2026)} €).`}
+                      {net < NET_MEDIAN_PRIVE && vsSmic < 0 && `En-dessous du SMIC net (${fmt(SMIC_NET_2026)} €).`}
                     </p>
                   </div>
                 </div>
@@ -409,7 +423,7 @@ export default function CalculateurSalaire() {
                 {
                   name: "Choisir votre statut",
                   text:
-                    "Non-cadre privé (~22 % de charges salariales), cadre privé (~25 %), fonction publique (~17 %). Les écarts proviennent principalement de la retraite complémentaire AGIRC-ARRCO (cadres) et des régimes spécifiques de la fonction publique.",
+                    "Non-cadre privé (~22 % de charges salariales), cadre privé (~25 %), fonction publique (~19 %, approximatif). Cadres et non-cadres cotisent tous à l'AGIRC-ARRCO : l'écart vient surtout de la cotisation APEC, de la contribution d'équilibre technique (CET), de la prévoyance cadre et de la tranche 2 au-delà du plafond de la Sécurité sociale. La fonction publique relève de régimes spécifiques.",
                 },
                 {
                   name: "Saisir votre salaire brut",
@@ -419,7 +433,7 @@ export default function CalculateurSalaire() {
                 {
                   name: "Renseigner votre situation fiscale",
                   text:
-                    "Nombre de parts fiscales (1 pour célibataire, 2 pour couple, +0,5 ou +1 par enfant à charge selon le rang). Indiquez aussi si vous êtes seul ou en couple marié ou pacsé. Le calculateur estime l'impôt annuel en appliquant le barème progressif 2026 sur le revenu net imposable (après abattement de 10% pour frais professionnels), avec le quotient familial, son plafonnement (y compris la case T des parents isolés) et la décote pour les revenus modestes.",
+                    "Nombre de parts fiscales (1 pour célibataire, 2 pour couple, +0,5 ou +1 par enfant à charge selon le rang). Indiquez aussi si vous êtes seul ou en couple marié ou pacsé. Le calculateur estime l'impôt annuel en appliquant le barème progressif 2026 sur le revenu net imposable (net + CSG non déductible et CRDS, puis abattement de 10% pour frais professionnels), avec le quotient familial, son plafonnement (y compris la case T des parents isolés) et la décote pour les revenus modestes.",
                 },
                 {
                   name: "Lire le résultat",
@@ -448,11 +462,12 @@ export default function CalculateurSalaire() {
                 <ul className="ml-6 list-disc space-y-1" style={{ color: "var(--muted)" }}>
                   <li><strong style={{ color: "var(--foreground)" }}>Non-cadre privé</strong> : ~22 % de charges (coefficient 0,78)</li>
                   <li><strong style={{ color: "var(--foreground)" }}>Cadre privé</strong> : ~25 % de charges (coefficient 0,75)</li>
-                  <li><strong style={{ color: "var(--foreground)" }}>Fonction publique</strong> : ~17 % de charges (coefficient 0,83)</li>
+                  <li><strong style={{ color: "var(--foreground)" }}>Fonction publique</strong> : ~19 % de charges (coefficient 0,81, approximatif)</li>
                 </ul>
                 <p>
                   <strong>Formule simplifiée</strong> : Salaire net = Salaire brut x (1 - taux de cotisations).
-                  Exemple : 3 000 € brut non-cadre = 2 340 € net avant impôt.
+                  Exemple : 3 000 € brut non-cadre = 2 340 € net avant impôt. Au SMIC, le taux réel est
+                  plus faible (environ 21 %) : 1 897,35 € brut donnent 1 501,94 € net (service-public.gouv.fr).
                 </p>
                 <p>
                   <strong>Le PAS depuis 2019.</strong> L&apos;impôt sur le revenu est prélevé
@@ -475,12 +490,12 @@ export default function CalculateurSalaire() {
                 {
                   question: "Comment calculer son salaire net en 2026 ?",
                   answer:
-                    "En 2026, pour obtenir votre salaire net à partir du brut, appliquez le taux de cotisations salariales correspondant à votre statut. Pour un salarié non-cadre du secteur privé, déduisez environ 22 % du salaire brut. Pour un cadre, comptez environ 25 %. Les fonctionnaires ont un taux plus faible, autour de 17 %. Le prélèvement à la source de l'impôt sur le revenu est ensuite retranché pour obtenir le net 'en poche'.",
+                    "En 2026, pour obtenir votre salaire net à partir du brut, appliquez le taux de cotisations salariales correspondant à votre statut. Pour un salarié non-cadre du secteur privé, déduisez environ 22 % du salaire brut. Pour un cadre, comptez environ 25 %. Les fonctionnaires ont un taux plus faible, autour de 19 % (approximatif, selon la part de primes). Le prélèvement à la source de l'impôt sur le revenu est ensuite retranché pour obtenir le net 'en poche'.",
                 },
                 {
                   question: "Quelle différence entre salaire brut et net ?",
                   answer:
-                    "Le salaire brut est la rémunération totale avant toute déduction. Le salaire net est ce que vous percevez réellement après déduction des cotisations salariales (assurance maladie, retraite, chômage, CSG, CRDS). En France, la différence représente entre 17 % et 25 % du brut selon votre statut. Depuis 2019, le net 'après impôt' figurant sur votre fiche de paie tient également compte du prélèvement à la source.",
+                    "Le salaire brut est la rémunération totale avant toute déduction. Le salaire net est ce que vous percevez réellement après déduction des cotisations salariales (assurance maladie, retraite, chômage, CSG, CRDS). En France, la différence représente environ 19 % à 25 % du brut selon votre statut. Depuis 2019, le net 'après impôt' figurant sur votre fiche de paie tient également compte du prélèvement à la source.",
                 },
                 {
                   question: "Quel est le taux de charges salariales en 2026 ?",
@@ -495,7 +510,7 @@ export default function CalculateurSalaire() {
                 {
                   question: "Pourquoi mon salaire net diminue-t-il quand je passe cadre ?",
                   answer:
-                    "Le statut cadre s'accompagne de cotisations supplémentaires, notamment la retraite complémentaire AGIRC-ARRCO et la prévoyance cadre. À salaire brut égal, un cadre touche donc légèrement moins en net qu'un non-cadre, mais bénéficie en contrepartie d'une meilleure retraite et de protections sociales étendues.",
+                    "Le statut cadre s'accompagne de cotisations supplémentaires, notamment la cotisation APEC, la contribution d'équilibre technique (CET) et la prévoyance cadre, ainsi que la tranche 2 de retraite complémentaire au-delà du plafond de la Sécurité sociale (cadres et non-cadres cotisent tous à l'AGIRC-ARRCO). À salaire brut égal, un cadre touche donc légèrement moins en net qu'un non-cadre, mais bénéficie en contrepartie d'une meilleure retraite et de protections sociales étendues.",
                 },
                 {
                   question: "Comment calculer son salaire annuel net ?",

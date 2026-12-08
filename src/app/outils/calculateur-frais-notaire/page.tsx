@@ -19,12 +19,23 @@ const PRESETS_PRIX = [
 
 // Emoluments du notaire - bareme proportionnel degressif par tranches
 // (article A444-91 du Code de commerce, arrete du 28/02/2020, proroge)
-const TRANCHES_EMOLUMENTS = [
-  { min: 0, max: 6500, taux: 0.0387 },
-  { min: 6500, max: 17000, taux: 0.01596 },
-  { min: 17000, max: 60000, taux: 0.01064 },
-  { min: 60000, max: Infinity, taux: 0.00799 },
-];
+// Source des taux : service-public.fr F17701
+// https://www.service-public.gouv.fr/particuliers/vosdroits/F17701 (lu le 08/12/2026)
+// Metropole : en vigueur depuis le 01/01/2021. Outre-mer : baremes propres applicables depuis le 01/03/2024.
+const BORNES_EMOLUMENTS = [0, 6500, 17000, 60000, Infinity];
+const TAUX_EMOLUMENTS_METROPOLE = [0.0387, 0.01596, 0.01064, 0.00799];
+const TAUX_EMOLUMENTS_OUTRE_MER: Record<string, number[]> = {
+  "971": [0.0476, 0.01963, 0.01309, 0.00983], // Guadeloupe
+  "972": [0.04799, 0.01979, 0.01319, 0.00991], // Martinique
+  "973": [0.04644, 0.01915, 0.01277, 0.00959], // Guyane
+  "974": [0.05263, 0.02171, 0.01447, 0.01087], // La Reunion
+  "976": [0.05263, 0.02171, 0.01447, 0.01087], // Mayotte
+};
+
+function getTranchesEmoluments(codeDept: string): { min: number; max: number; taux: number }[] {
+  const taux = TAUX_EMOLUMENTS_OUTRE_MER[codeDept] ?? TAUX_EMOLUMENTS_METROPOLE;
+  return taux.map((t, i) => ({ min: BORNES_EMOLUMENTS[i], max: BORNES_EMOLUMENTS[i + 1], taux: t }));
+}
 
 // TVA sur emoluments : 20% en metropole, 8,5% en Guadeloupe, Martinique et a La Reunion,
 // non applicable en Guyane et a Mayotte (art. 294 et 296 CGI)
@@ -43,13 +54,21 @@ const TAUX_COMMUNAL = 0.012; // 1.20%
 const TAUX_ASSIETTE_ETAT = 0.0237; // 2.37% du taux departemental
 
 // Droits de mutation - Neuf (taxe de publicite fonciere)
+// A confirmer : le taux est applique au prix saisi ; l'assiette exacte (prix HT ou TTC) n'a pas ete verifiee.
 const TAUX_TPF_NEUF = 0.00715; // 0.715%
 
-// Debours forfaitaires estimes
-const DEBOURS_FORFAIT = 1400; // environ 1 400 EUR (documents urbanisme, cadastre, hypotheques)
+// Debours forfaitaires estimes (aucun bareme officiel : ordre de grandeur indicatif ;
+// la contribution de securite immobiliere est comptee a part, voir ci-dessous)
+const DEBOURS_FORFAIT = 1400; // environ 1 400 EUR (documents urbanisme, cadastre, etats hypothecaires)
 
 // Contribution de securite immobiliere (ex-salaire du conservateur)
 const TAUX_SECURITE_IMMOBILIERE = 0.001; // 0.10% du prix
+
+// Taux DMTO : tableau DGFiP au 01/06/2026 (derniere version publiee trouvee ; des deliberations
+// departementales posterieures ne sont pas exclues).
+// https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/notaires/dmto/dmto_2026-06.pdf
+// Non gere : abattements (ex. Calvados, abattement de 46 000 EUR au titre de l'art. 1594 F ter 5e al.,
+// champ d'application non verifie) et taux reduits des ventes par lots (art. 1594 F sexies).
 
 // Departements a taux reduit (3.80%) - source: tableau DGFiP au 01/06/2026
 const DEPARTEMENTS_TAUX_REDUIT: Record<string, number> = {
@@ -70,6 +89,12 @@ const DEPARTEMENTS_NON_MAJORES = [
   "971", // Guadeloupe
   "976", // Mayotte (depuis le 01/06/2026)
 ];
+
+// Taux reduit pour les biens constituant une premiere propriete de l'acquereur
+// (art. 1594 F septies CGI, colonne dediee du tableau DGFiP au 01/06/2026 : seule la Savoie)
+const DEPARTEMENTS_TAUX_PRIMO: Record<string, number> = {
+  "73": 0.04, // Savoie
+};
 
 const TAUX_DEPARTEMENTAL_NORMAL = 0.045;
 
@@ -186,6 +211,9 @@ function getTauxDepartemental(codeDept: string, primoAccedant = false): number {
   if (DEPARTEMENTS_TAUX_REDUIT[codeDept] !== undefined) {
     return DEPARTEMENTS_TAUX_REDUIT[codeDept];
   }
+  if (primoAccedant && DEPARTEMENTS_TAUX_PRIMO[codeDept] !== undefined) {
+    return DEPARTEMENTS_TAUX_PRIMO[codeDept];
+  }
   if (DEPARTEMENTS_NON_MAJORES.includes(codeDept)) {
     return TAUX_DEPARTEMENTAL_NORMAL; // 4.50%
   }
@@ -193,11 +221,11 @@ function getTauxDepartemental(codeDept: string, primoAccedant = false): number {
   return primoAccedant ? TAUX_DEPARTEMENTAL_NORMAL : 0.05;
 }
 
-function calculerEmoluments(prix: number): { total: number; details: { tranche: string; base: number; taux: number; montant: number }[] } {
+function calculerEmoluments(prix: number, codeDept: string): { total: number; details: { tranche: string; base: number; taux: number; montant: number }[] } {
   let total = 0;
   const details: { tranche: string; base: number; taux: number; montant: number }[] = [];
 
-  for (const t of TRANCHES_EMOLUMENTS) {
+  for (const t of getTranchesEmoluments(codeDept)) {
     if (prix <= t.min) break;
     const base = Math.min(prix, t.max) - t.min;
     const montant = base * t.taux;
@@ -239,8 +267,8 @@ interface ResultatFraisNotaire {
 }
 
 function calculerFraisNotaire(prix: number, typeBien: "ancien" | "neuf", codeDept: string, primoAccedant = false): ResultatFraisNotaire {
-  // Emoluments du notaire (identiques ancien/neuf)
-  const emol = calculerEmoluments(prix);
+  // Emoluments du notaire (identiques ancien/neuf, bareme selon le territoire)
+  const emol = calculerEmoluments(prix, codeDept);
   const emolumentsHT = emol.total;
   const tvaTaux = getTauxTVA(codeDept);
   const tvaEmoluments = emolumentsHT * tvaTaux;
@@ -628,7 +656,7 @@ export default function CalculateurFraisNotaire() {
                     <span>
                       Primo-accédant achetant sa résidence principale
                       <span className="block text-xs" style={{ color: "var(--muted)" }}>
-                        Exonéré de la majoration de 0,5 point : taux départemental plafonné à 4,50 %.
+                        Exonéré de la majoration de 0,5 point : taux départemental plafonné à 4,50 % (4,00 % en Savoie, taux réduit « première propriété »).
                       </span>
                     </span>
                   </label>
@@ -636,6 +664,12 @@ export default function CalculateurFraisNotaire() {
               </div>
             </div>
 
+            {prixNum <= 0 ? (
+              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <p style={{ color: "var(--muted)" }}>Saisissez le prix d&apos;achat du bien pour estimer les frais de notaire.</p>
+              </div>
+            ) : (
+            <>
             {/* Resultats principaux */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <StatBox label="Frais totaux" value={`${fmt(result.totalFrais)} \u20AC`} primary />
@@ -705,6 +739,8 @@ export default function CalculateurFraisNotaire() {
                 </div>
               </div>
             </div>
+            </>
+            )}
 
             {/* Cross-link CTAs */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
@@ -733,6 +769,8 @@ export default function CalculateurFraisNotaire() {
               </div>
             </div>
 
+            {prixNum > 0 && (
+            <>
             {/* Detail des droits de mutation */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
@@ -892,6 +930,8 @@ export default function CalculateurFraisNotaire() {
                 </table>
               </div>
             </div>
+            </>
+            )}
 
             <ToolHowToSection
               title="Comment estimer vos frais de notaire en 4 étapes"
@@ -905,12 +945,12 @@ export default function CalculateurFraisNotaire() {
                 {
                   name: "Choisir ancien ou neuf",
                   text:
-                    "Bien ANCIEN (revenu vendu plus de 5 ans après construction ou après première mutation) : frais ~7 à 8 % du prix. Bien NEUF (VEFA, première mutation moins de 5 ans après construction) : frais ~2 à 3 % du prix grâce au taux réduit de TPF (0,715 %), la TVA est payée par le promoteur.",
+                    "Bien NEUF : immeuble achevé depuis moins de 5 ans et pas encore revendu par un particulier (VEFA, achat auprès d'un promoteur) : frais ~2 à 3 % du prix grâce au taux réduit de TPF (0,715 %), la TVA est payée par le promoteur. Bien ANCIEN : tous les autres cas (achevé depuis plus de 5 ans, ou déjà revendu par un particulier) : frais ~7 à 8 % du prix.",
                 },
                 {
                   name: "Sélectionner le département",
                   text:
-                    "Le taux départemental varie : 5,00 % dans la majorité des départements depuis avril 2025, 4,50 % dans 11 départements (et pour les primo-accédants achetant leur résidence principale), 3,80 % dans l'Indre. Choisissez votre département pour un calcul précis.",
+                    "Le taux départemental varie : 5,00 % dans la majorité des départements depuis avril 2025, 4,50 % dans 11 départements (et pour les primo-accédants achetant leur résidence principale), 4,00 % pour les primo-accédants en Savoie, 3,80 % dans l'Indre (tableau DGFiP au 1er juin 2026). Choisissez votre département pour un calcul précis.",
                 },
                 {
                   name: "Lire le détail",
@@ -938,13 +978,13 @@ export default function CalculateurFraisNotaire() {
                 <p>
                   <strong>1. Les droits de mutation (DMTO)</strong> : c&apos;est la part fiscale,
                   reversée à l&apos;État et aux collectivités. Pour un bien ancien, ils
-                  représentent environ 5,80 % à 6,32 % du prix selon le département. Pour un bien
+                  représentent environ 5,09 % (Indre) à 6,32 % du prix selon le département. Pour un bien
                   neuf, seule la taxe de publicité foncière au taux réduit de 0,715 % s&apos;applique.
                 </p>
                 <p>
                   <strong>2. Les émoluments du notaire</strong> : c&apos;est la rémunération du
                   notaire, calculée selon un barème proportionnel dégressif fixé par décret. Ils
-                  représentent environ 1 % du prix de vente, auxquels s&apos;ajoute la TVA (20 % en métropole, 8,5 % ou 0 % en outre-mer).
+                  représentent environ 1 % du prix de vente en métropole (barème plus élevé en outre-mer depuis le 1er mars 2024), auxquels s&apos;ajoute la TVA (20 % en métropole, 8,5 % ou 0 % en outre-mer).
                 </p>
                 <p>
                   <strong>3. Les débours et formalités</strong> : ce sont les frais avancés par le
@@ -955,7 +995,7 @@ export default function CalculateurFraisNotaire() {
                   <strong>Hausse 2025-2028 :</strong> La loi de finances 2025 autorise les
                   départements à majorer de 0,5 point le taux départemental (de 4,50 % à 5 %)
                   pour les actes signés du 1er avril 2025 au 31 mars 2028. La majorité des départements ont voté cette hausse.
-                  Les primo-accédants en sont exemptés.
+                  Les primo-accédants achetant leur résidence principale en sont exemptés (et la Savoie leur applique un taux réduit de 4,00 %).
                 </p>
                 <p>
                   <strong>Source.</strong> Code général des impôts art. 1594 D et 1594 H, décrets
@@ -981,7 +1021,7 @@ export default function CalculateurFraisNotaire() {
                 {
                   question: "Les frais de notaire sont-ils négociables ?",
                   answer:
-                    "Les émoluments du notaire (sa rémunération) sont fixés par décret donc non négociables sur les premiers 100 000 €. Depuis 2021, le notaire peut accorder une remise jusqu'à 20 % sur les émoluments calculés sur la partie du prix excédant 100 000 € (art. R444-10 du Code de commerce). Les DMTO (partie fiscale) ne sont pas négociables.",
+                    "Les émoluments du notaire (sa rémunération) sont fixés par un tarif réglementé. Pour les transactions d'un montant élevé, le Code de commerce permet au notaire d'accorder une remise sur une partie de ses émoluments, dans des limites et conditions fixées par les textes, à condition de l'appliquer de la même façon à tous ses clients. Renseignez-vous auprès de votre notaire. Les DMTO (partie fiscale) ne sont pas négociables.",
                 },
                 {
                   question: "Quand paie-t-on les frais de notaire ?",
@@ -996,12 +1036,12 @@ export default function CalculateurFraisNotaire() {
                 {
                   question: "Les primo-accédants bénéficient-ils d'une réduction ?",
                   answer:
-                    "Depuis avril 2025, les primo-accédants achetant leur résidence principale sont exemptés de la majoration de 0,5 point du taux départemental. Le taux applicable reste à 4,50 % au lieu de 5 % dans les départements concernés. Économie typique : ~1 500 € pour un bien à 300 000 €.",
+                    "Depuis avril 2025, les primo-accédants achetant leur résidence principale sont exemptés de la majoration de 0,5 point du taux départemental. Le taux applicable reste à 4,50 % au lieu de 5 % dans les départements concernés. La Savoie applique même un taux réduit de 4,00 % aux biens constituant une première propriété (tableau DGFiP au 1er juin 2026). Économie typique : ~1 500 € pour un bien à 300 000 € (~3 100 € en Savoie).",
                 },
                 {
                   question: "Que valent les débours dans les frais de notaire ?",
                   answer:
-                    "Les débours et frais de formalités représentent en général 800 à 1 200 €, fixes pour la plupart : extrait cadastral, état hypothécaire, copie du titre, contributions de sécurité immobilière, frais d'enregistrement. Le calculateur applique une moyenne réaliste.",
+                    "Les débours sont les sommes avancées par le notaire pour votre compte : extrait cadastral, état hypothécaire, documents d'urbanisme, copie du titre. Il n'existe pas de barème officiel : le calculateur retient un forfait indicatif de 1 400 €. La contribution de sécurité immobilière (0,10 % du prix, minimum 15 €) est un impôt distinct, ajoutée à part dans le calcul.",
                 },
                 {
                   question: "Le calculateur garde-t-il mes données ?",
@@ -1018,7 +1058,7 @@ export default function CalculateurFraisNotaire() {
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Ancien vs Neuf</h3>
               <ul className="mt-3 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
-                <li><strong className="text-[var(--foreground)]">Ancien</strong> : DMTO ~6,32% (dept. majoré) ou ~5,81% (dept. non majoré)</li>
+                <li><strong className="text-[var(--foreground)]">Ancien</strong> : DMTO ~6,32% (dept. majoré), ~5,81% (dept. non majoré), ~5,09% (Indre)</li>
                 <li><strong className="text-[var(--foreground)]">Neuf / VEFA</strong> : TPF 0,715% seulement (TVA payée par le vendeur)</li>
                 <li><strong className="text-[var(--foreground)]">Total ancien</strong> : ~8% du prix</li>
                 <li><strong className="text-[var(--foreground)]">Total neuf</strong> : ~2-3% du prix</li>
@@ -1029,7 +1069,9 @@ export default function CalculateurFraisNotaire() {
               <div className="mt-3 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">5,00%</strong> : majorité des départements (depuis avril 2025)</p>
                 <p><strong className="text-[var(--foreground)]">4,50%</strong> : Hautes-Alpes, Alpes-Maritimes, Ardèche, Charente, Drôme, Lozère, Oise, Hautes-Pyrénées, Saône-et-Loire, Guadeloupe, Mayotte</p>
+                <p><strong className="text-[var(--foreground)]">4,00%</strong> : primo-accédants en Savoie (taux « première propriété »)</p>
                 <p><strong className="text-[var(--foreground)]">3,80%</strong> : Indre</p>
+                <p className="text-xs">Source : tableau DGFiP au 1er juin 2026.</p>
               </div>
             </div>
             <AdPlaceholder className="h-[600px]" />

@@ -23,11 +23,26 @@ function calcImpot(revenu: number, parts: number, couple: boolean, parentIsole =
   return impotRevenu({ revenuImposable: revenu, parts, couple, parentIsole }).impotNet;
 }
 
-/* ─── Abattement forfaitaire 10 % frais professionnels (salaires, remunerations art. 62) ─── */
+/* ─── Revenu imposable : CSG non deductible + CRDS reintegrees, puis abattement 10 % ─── */
+// CSG non deductible 2,4 % + CRDS 0,5 % : https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
 // Plafond annuel de l'abattement non modelise (sans effet sous ~140 000 EUR de remuneration nette)
-function imposableSalaire(net: number) {
-  return Math.max(0, net * 0.9);
+const CSG_CRDS_NON_DEDUCTIBLE = 0.024 + 0.005;
+// Salarie (CDI, president de SASU) : assiette CSG/CRDS = 98,25 % du brut
+function imposableSalaire(net: number, brut: number) {
+  return Math.max(0, (net + brut * 0.9825 * CSG_CRDS_NON_DEDUCTIBLE) * 0.9);
 }
+// Gerant TNS (EURL, art. 62) : hypothese simplificatrice, assiette CSG/CRDS = remuneration +
+// cotisations obligatoires (F2971 pour les taux) ; les ajustements d'assiette propres aux TNS
+// ne sont pas modelises. Abattement de 10 % comme pour les salaires.
+function imposableTNS(net: number, cotisations: number) {
+  return Math.max(0, (net + (net + cotisations) * CSG_CRDS_NON_DEDUCTIBLE) * 0.9);
+}
+
+/* ─── Micro BNC : plafond 2026 et franchise en base de TVA (prestations de services) ─── */
+// https://entreprendre.service-public.gouv.fr/vosdroits/F32353 ; https://entreprendre.service-public.gouv.fr/vosdroits/F21746
+const PLAFOND_MICRO_BNC = 83600;
+const SEUIL_FRANCHISE_TVA = 37500;
+const SEUIL_FRANCHISE_TVA_MAJORE = 41250;
 
 /* ─── IS Barème ─── */
 function calcIS(benefice: number) {
@@ -47,7 +62,7 @@ interface CDIParams {
 }
 function calcCDI(p: CDIParams) {
   const netAvantImpot = p.brutAnnuel * (1 - p.tauxChargesSalariales);
-  const impot = calcImpot(imposableSalaire(netAvantImpot), p.parts, p.couple, p.parentIsole);
+  const impot = calcImpot(imposableSalaire(netAvantImpot, p.brutAnnuel), p.parts, p.couple, p.parentIsole);
   return {
     brutAnnuel: p.brutAnnuel,
     coutEmployeur: p.brutAnnuel * (1 + p.tauxChargesPatronales),
@@ -84,8 +99,17 @@ function calcMicro(p: MicroParams) {
   const impot = calcImpot(revenuImposable, p.parts, p.couple, p.parentIsole);
   // Net reel = CA - cotisations - impot
   const netApresImpot = ca - cotisations - impot;
+  // Au-dela du plafond micro BNC, la micro-entreprise n'est pas une option (comme calcMicro du comparateur de statuts)
+  const eligible = ca <= PLAFOND_MICRO_BNC;
+  const franchiseTVA =
+    ca <= SEUIL_FRANCHISE_TVA
+      ? "Franchise TVA (CA ≤ 37 500 €)"
+      : ca <= SEUIL_FRANCHISE_TVA_MAJORE
+        ? "Franchise TVA possible (seuil majoré 41 250 €, si CA N-1 ≤ 37 500 €)"
+        : null;
   return {
     ca,
+    eligible,
     cotisations,
     netAvantImpot,
     revenuImposable,
@@ -94,7 +118,7 @@ function calcMicro(p: MicroParams) {
     netMensuel: netApresImpot / 12,
     avantages: [
       "Simplicité administrative",
-      "Franchise TVA (< 37 500 €)",
+      ...(franchiseTVA ? [franchiseTVA] : []),
       "Abattement forfaitaire 34%",
       "Comptabilité minimale",
       "Liberté totale",
@@ -140,13 +164,14 @@ function calcSASU(p: SASUParams) {
   // Taxe PUMa (cotisation subsidiaire maladie) : revenus d'activite < 20% du PASS
   // et revenus du capital > 50% du PASS.
   // CSM = 6,5% x (dividendes - 50% PASS) x (1 - remuneration / (20% PASS))
+  // Art. D380-1 CSS : revenus du capital retenus dans la limite de 8 PASS ; R = salaire brut (simplification)
   const seuilPuma = PASS_2026 * 0.20; // 9 612 EUR en 2026
   const taxePuma = remunerationBrute < seuilPuma
-    ? 0.065 * Math.max(0, dividendesBruts - PASS_2026 * 0.5) * (1 - remunerationBrute / seuilPuma)
+    ? 0.065 * Math.max(0, Math.min(dividendesBruts, 8 * PASS_2026) - PASS_2026 * 0.5) * (1 - remunerationBrute / seuilPuma)
     : 0;
 
-  // IR sur la remuneration nette (apres abattement de 10%)
-  const impotRemuneration = calcImpot(imposableSalaire(remunerationNette), p.parts, p.couple, p.parentIsole);
+  // IR sur la remuneration nette (+ CSG non deductible/CRDS, apres abattement de 10%)
+  const impotRemuneration = calcImpot(imposableSalaire(remunerationNette, remunerationBrute), p.parts, p.couple, p.parentIsole);
 
   // Total net
   const totalNet = remunerationNette - impotRemuneration + dividendesNets - taxePuma;
@@ -228,8 +253,8 @@ function calcEURL(p: EURLParams) {
   const prelDividendes = prelFranchise + prelAuDessus;
   const dividendesNets = dividendesBruts - prelDividendes;
 
-  // IR sur la remuneration (apres abattement de 10%)
-  const impotRemuneration = calcImpot(imposableSalaire(remunerationNette), p.parts, p.couple, p.parentIsole);
+  // IR sur la remuneration (+ CSG non deductible/CRDS, apres abattement de 10%)
+  const impotRemuneration = calcImpot(imposableTNS(remunerationNette, cotisationsTNS), p.parts, p.couple, p.parentIsole);
 
   const totalNet = remunerationNette - impotRemuneration + dividendesNets;
 
@@ -304,7 +329,10 @@ export default function FreelanceVsCDI() {
   const partsNum = parseFloat(parts) || 1;
   const parentIsole = parentIsoleChoisi && !couple && partsNum >= 1.5;
   const tjmNum = parseFloat(tjm) || 0;
-  const joursNum = parseInt(joursAn) || 200;
+  // Un champ vide ou 0 n'est plus remplace silencieusement par 200 : un message s'affiche
+  const joursParsed = parseInt(joursAn);
+  const joursNum = Number.isFinite(joursParsed) ? Math.max(0, joursParsed) : 0;
+  const joursInvalides = joursNum <= 0;
 
   /* ── CDI ── */
   const cdi = useMemo(
@@ -517,6 +545,7 @@ export default function FreelanceVsCDI() {
       netAnnuel: cdi.netApresImpot,
       netMensuel: cdi.netMensuel,
       color: "var(--primary)",
+      eligible: true,
     },
     {
       key: "micro",
@@ -524,6 +553,7 @@ export default function FreelanceVsCDI() {
       netAnnuel: micro.netApresImpot,
       netMensuel: micro.netMensuel,
       color: "var(--accent)",
+      eligible: micro.eligible,
     },
     {
       key: "sasu",
@@ -531,6 +561,7 @@ export default function FreelanceVsCDI() {
       netAnnuel: sasu.totalNet,
       netMensuel: sasu.netMensuel,
       color: "var(--accent)",
+      eligible: true,
     },
     {
       key: "eurl",
@@ -538,9 +569,11 @@ export default function FreelanceVsCDI() {
       netAnnuel: eurl.totalNet,
       netMensuel: eurl.netMensuel,
       color: "var(--accent)",
+      eligible: true,
     },
   ];
-  const bestNet = Math.max(...compareCards.map((c) => c.netAnnuel));
+  // La micro au-dela du plafond est exclue du classement
+  const bestNet = Math.max(...compareCards.filter((c) => c.eligible).map((c) => c.netAnnuel));
 
   /* ── Bars data ── */
   const cdiCharges = cdi.coutEmployeur - cdi.netAvantImpot;
@@ -562,7 +595,7 @@ export default function FreelanceVsCDI() {
       net: cdi.netApresImpot,
     },
     {
-      label: "Micro",
+      label: micro.eligible ? "Micro" : "Micro (non éligible)",
       total: micro.ca,
       charges: micro.cotisations,
       impot: micro.impotAnnuel,
@@ -605,7 +638,7 @@ export default function FreelanceVsCDI() {
           >
             <span style={{ color: "var(--primary)" }}>Freelance</span> vs CDI
           </h1>
-          {diff > 0 && (
+          {diff > 0 && !joursInvalides && (statut !== "micro" || micro.eligible) && (
             <p
               className="animate-fade-up stagger-2 mt-3 text-sm font-semibold"
               style={{ color: "var(--accent)" }}
@@ -676,6 +709,19 @@ export default function FreelanceVsCDI() {
                 min="1"
               />
             </div>
+            {joursInvalides && (
+              <p className="rounded-lg border-l-4 px-3 py-2 text-xs font-semibold" style={{ borderColor: "#dc2626", background: "var(--surface-alt)", color: "#dc2626" }}>
+                Saisissez un nombre de jours travaillés par an supérieur à 0 : avec 0 jour, le chiffre
+                d&apos;affaires freelance est nul.
+              </p>
+            )}
+            {!micro.eligible && !joursInvalides && (
+              <p className="rounded-lg border-l-4 px-3 py-2 text-xs" style={{ borderColor: "#dc2626", background: "var(--surface-alt)", color: "var(--foreground)" }}>
+                Avec {fmt(micro.ca)} &euro; de CA, la micro-entreprise n&apos;est pas possible (plafond micro BNC
+                2026 : {fmt(PLAFOND_MICRO_BNC)} &euro;) : elle est exclue du classement. Le CA dépasse aussi le
+                seuil de franchise de TVA, la TVA doit donc être facturée.
+              </p>
+            )}
             {!couple && partsNum >= 1.5 && (
               <label className="-mt-2 flex items-start gap-2 text-sm" style={{ color: "var(--foreground)" }}>
                 <input
@@ -1121,7 +1167,7 @@ export default function FreelanceVsCDI() {
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {compareCards.map((c) => {
                 const diffVsCDI = c.netAnnuel - cdi.netApresImpot;
-                const isBest = c.netAnnuel === bestNet;
+                const isBest = c.eligible && c.netAnnuel === bestNet;
                 const isCDI = c.key === "cdi";
                 return (
                   <div
@@ -1168,7 +1214,13 @@ export default function FreelanceVsCDI() {
                     >
                       {fmt(c.netMensuel)} &euro;/mois
                     </p>
-                    {!isCDI && (
+                    {!c.eligible && (
+                      <p className="mt-2 text-xs font-semibold" style={{ color: "#dc2626" }}>
+                        Non éligible : CA de {fmt(micro.ca)} &euro; au-delà du plafond micro BNC de{" "}
+                        {fmt(PLAFOND_MICRO_BNC)} &euro;
+                      </p>
+                    )}
+                    {!isCDI && c.eligible && (
                       <p
                         className="mt-2 text-xs font-semibold"
                         style={{
@@ -1310,19 +1362,27 @@ export default function FreelanceVsCDI() {
               >
                 Différence mensuelle
               </p>
-              <p
-                className="mt-2 text-3xl font-bold"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  color: diff >= 0 ? "var(--primary)" : "#dc2626",
-                }}
-              >
-                {diff >= 0 ? "+" : ""}
-                {fmt(diff)} &euro;/mois
-              </p>
-              <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
-                en faveur {diff >= 0 ? `du freelance (${statutLabels[statut]})` : "du CDI"}
-              </p>
+              {statut === "micro" && !micro.eligible ? (
+                <p className="mt-2 text-lg font-bold" style={{ color: "#dc2626" }}>
+                  Micro-entreprise non éligible (CA au-delà de {fmt(PLAFOND_MICRO_BNC)} &euro;)
+                </p>
+              ) : (
+                <>
+                  <p
+                    className="mt-2 text-3xl font-bold"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      color: diff >= 0 ? "var(--primary)" : "#dc2626",
+                    }}
+                  >
+                    {diff >= 0 ? "+" : ""}
+                    {fmt(diff)} &euro;/mois
+                  </p>
+                  <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
+                    en faveur {diff >= 0 ? `du freelance (${statutLabels[statut]})` : "du CDI"}
+                  </p>
+                </>
+              )}
               <div
                 className="mt-4 rounded-xl p-4"
                 style={{ background: "var(--surface-alt)" }}
@@ -1334,9 +1394,15 @@ export default function FreelanceVsCDI() {
                     className="text-[var(--foreground)]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
-                    {tjmEquivalent} &euro;/jour
+                    {joursInvalides ? "—" : `${tjmEquivalent} €/jour`}
                   </strong>
                 </p>
+                {statut === "micro" && !joursInvalides && tjmEquivalent * joursNum > PLAFOND_MICRO_BNC && (
+                  <p className="mt-2 text-xs font-semibold" style={{ color: "#dc2626" }}>
+                    Ce TJM correspond à {fmt(tjmEquivalent * joursNum)} &euro; de CA, au-delà du plafond micro BNC
+                    ({fmt(PLAFOND_MICRO_BNC)} &euro;) : non atteignable en micro-entreprise.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -1494,7 +1560,7 @@ export default function FreelanceVsCDI() {
                 {
                   question: "Quel TJM pour gagner autant qu'en CDI ?",
                   answer:
-                    "Cela dépend de votre statut juridique et de votre salaire CDI de référence. En moyenne, pour un salaire brut annuel de 45 000 € en CDI, il faut facturer entre 350 et 500 €/jour en freelance pour obtenir un revenu net équivalent. Utilisez le simulateur pour un calcul précis adapté à votre situation et au nombre de jours facturés par an.",
+                    "Cela dépend de votre statut juridique et de votre salaire CDI de référence. Avec les paramètres par défaut du simulateur (200 jours facturés, 1 part fiscale), un salaire brut annuel de 45 000 € en CDI (environ 32 170 € net après impôt) est égalé à partir d'environ 231 €/jour en micro-entreprise, 303 €/jour en SASU et 308 €/jour en EURL. Ce TJM d'équilibre n'inclut aucune marge pour l'intercontrat : prévoyez-en une. Utilisez le simulateur pour un calcul précis adapté à votre situation et au nombre de jours facturés par an.",
                 },
                 {
                   question: "Micro-entreprise ou SASU : quel statut choisir ?",
@@ -1509,7 +1575,7 @@ export default function FreelanceVsCDI() {
                 {
                   question: "Combien de jours travaillés par an en freelance ?",
                   answer:
-                    "En moyenne, un freelance facture entre 180 et 220 jours par an. Le calcul : 365 jours - 104 weekends - 10 jours fériés - 25 jours de congés - 10-20 jours de prospection/admin/formation = 196-216 jours nets facturés. C'est cette base qu'il faut multiplier par votre TJM pour estimer votre CA annuel.",
+                    "En moyenne, un freelance facture entre 180 et 220 jours par an. Le calcul : 365 jours - 104 weekends - 10 jours fériés - 25 jours de congés - 10-20 jours de prospection/admin/formation = 206-216 jours nets facturés. C'est cette base qu'il faut multiplier par votre TJM pour estimer votre CA annuel.",
                 },
                 {
                   question: "Faut-il une assurance professionnelle obligatoire ?",

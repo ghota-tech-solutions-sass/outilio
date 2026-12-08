@@ -19,25 +19,29 @@ export default function CalculateurAlcoolemie() {
   const [poids, setPoids] = useState("75");
   const [sexe, setSexe] = useState<"homme" | "femme">("homme");
   const [heures, setHeures] = useState("1");
-  const [aJeun, setAJeun] = useState(false);
+  const [aJeun, setAJeun] = useState(true);
 
-  const p = parseFloat(poids) || 70;
+  const p = parseFloat(poids);
+  const poidsValide = Number.isFinite(p) && p >= 30;
   const h = parseFloat(heures) || 0;
 
   const totalAlcool = BOISSONS.reduce((sum, b) => sum + (verres[b.id] || 0) * b.alcoolGrammes, 0);
 
-  // Widmark formula
+  // Formule de Widmark. Elimination : on retient 0,10 g/L/h, bas de la fourchette
+  // usuelle 0,10-0,15 g/L/h (hypothese prudente : ne sous-estime pas le temps d'attente).
+  const ELIMINATION = 0.1;
   const coefficient = sexe === "homme" ? 0.68 : 0.55;
+  // Non a jeun : le repas etale l'absorption et abaisse le pic ; facteur indicatif, a jeun par defaut.
   const coeffJeun = aJeun ? 1.0 : 0.85;
-  const alcoolemie = Math.max(0, (totalAlcool * coeffJeun) / (p * coefficient) - h * 0.15);
+  const alcoolemie = poidsValide ? Math.max(0, (totalAlcool * coeffJeun) / (p * coefficient) - h * ELIMINATION) : 0;
 
-  const tempsRetourZero = alcoolemie > 0 ? alcoolemie / 0.15 : 0;
-  const minutesTotalRetour = Math.ceil(tempsRetourZero * 60);
-  const heuresRetour = Math.floor(minutesTotalRetour / 60);
-  const minutesRetour = minutesTotalRetour % 60;
+  const fmtDuree = (seuil: number) => {
+    const minutes = alcoolemie > seuil ? Math.ceil(((alcoolemie - seuil) / ELIMINATION) * 60) : 0;
+    return `${Math.floor(minutes / 60)}h${(minutes % 60).toString().padStart(2, "0")}`;
+  };
 
-  const couleur = alcoolemie === 0 ? "var(--primary)" : alcoolemie < 0.5 ? "#f59e0b" : "#dc2626";
-  const statut = alcoolemie === 0 ? "Sobre" : alcoolemie < 0.2 ? "Léger" : alcoolemie < 0.5 ? "Limite légale" : alcoolemie < 0.8 ? "Au-dessus de la limite" : "Dangereux";
+  const couleur = !poidsValide ? "var(--muted)" : alcoolemie === 0 ? "var(--primary)" : alcoolemie < 0.5 ? "#f59e0b" : "#dc2626";
+  const statut = alcoolemie === 0 ? "Aucun alcool estimé" : alcoolemie < 0.2 ? "Alcool présent" : alcoolemie < 0.5 ? "Interdit pour permis probatoire, apprentis, transport en commun" : alcoolemie < 0.8 ? "Au-dessus de la limite (contravention)" : "Délit (0,8 g/L ou plus)";
 
   const totalVerres = Object.values(verres).reduce((s, v) => s + v, 0);
 
@@ -122,12 +126,14 @@ export default function CalculateurAlcoolemie() {
             <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Alcoolémie estimée</p>
               <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: couleur }}>
-                {alcoolemie.toFixed(2)}
+                {poidsValide ? alcoolemie.toFixed(2) : "\u2014"}
               </p>
-              <p className="mt-1 text-lg font-semibold" style={{ color: couleur }}>{statut}</p>
-              <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>g/L de sang</p>
+              <p className="mt-1 text-lg font-semibold" style={{ color: couleur }}>{poidsValide ? statut : "Saisissez un poids d’au moins 30 kg"}</p>
+              <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
+                g/L de sang{poidsValide && <> (soit environ {(alcoolemie / 2).toFixed(2)} mg/L d&apos;air expiré)</>}
+              </p>
 
-              {totalVerres > 0 && (
+              {poidsValide && totalVerres > 0 && (
                 <div className="mt-6 grid grid-cols-3 gap-4">
                   <div>
                     <p className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{totalVerres}</p>
@@ -139,11 +145,23 @@ export default function CalculateurAlcoolemie() {
                   </div>
                   <div>
                     <p className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: alcoolemie > 0 ? "#f59e0b" : "var(--primary)" }}>
-                      {heuresRetour}h{minutesRetour.toString().padStart(2, "0")}
+                      {fmtDuree(0)}
                     </p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>pour revenir à 0</p>
                   </div>
                 </div>
+              )}
+              {poidsValide && totalVerres > 0 && alcoolemie > 0 && (
+                <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+                  {alcoolemie > 0.2 && (
+                    <>
+                      Selon cette estimation (élimination prudente de 0,10 g/L/h ; fourchette usuelle 0,10 à 0,15 g/L/h) :
+                      {alcoolemie > 0.5 && <> au moins {fmtDuree(0.5)} pour passer sous 0,5 g/L,</>} au moins {fmtDuree(0.2)} pour
+                      passer sous 0,2 g/L.{" "}
+                    </>
+                  )}
+                  Ce n&apos;est pas une autorisation de conduire : seul un éthylotest mesure votre taux réel.
+                </p>
               )}
             </div>
 
@@ -151,7 +169,7 @@ export default function CalculateurAlcoolemie() {
             <div className="rounded-2xl border-2 p-6" style={{ borderColor: "#f59e0b", background: "rgba(245,158,11,0.05)" }}>
               <p className="text-sm font-bold" style={{ color: "#f59e0b" }}>Avertissement</p>
               <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Ce calculateur est un outil <strong className="text-[var(--foreground)]">purement éducatif</strong>. Les résultats sont des estimations basées sur la formule de Widmark et peuvent varier significativement selon le métabolisme, les médicaments, l&apos;alimentation et d&apos;autres facteurs. <strong className="text-[var(--foreground)]">Ne conduisez jamais</strong> en vous basant sur ces résultats. La limite légale en France est de 0,5 g/L (0,2 g/L pour les jeunes conducteurs).
+                Ce calculateur est un outil <strong className="text-[var(--foreground)]">purement éducatif</strong>. Les résultats sont des estimations basées sur la formule de Widmark et peuvent varier significativement selon le métabolisme, les médicaments, l&apos;alimentation et d&apos;autres facteurs. <strong className="text-[var(--foreground)]">Ne conduisez jamais</strong> en vous basant sur ces résultats. La limite légale en France est de 0,5 g/L (0,2 g/L pour les permis probatoires, les conducteurs en apprentissage, les conducteurs de transport en commun et ceux soumis à un éthylotest anti-démarrage).
               </p>
             </div>
 
@@ -172,7 +190,7 @@ export default function CalculateurAlcoolemie() {
                 {
                   name: "Indiquer le temps écoulé",
                   text:
-                    "Saisissez le nombre d'heures depuis votre premier verre. L'organisme élimine en moyenne 0,15 g/L par heure, mais cette vitesse varie de 0,1 à 0,2 g/L/h selon les individus. Cette variation peut faire passer ou rester au-dessus de la limite légale.",
+                    "Saisissez le nombre d'heures depuis votre premier verre. L'organisme élimine généralement entre 0,10 et 0,15 g/L par heure selon les individus. Le calculateur retient 0,10 g/L/h, hypothèse prudente qui évite de sous-estimer le temps d'attente. Cette variation peut faire passer ou rester au-dessus de la limite légale.",
                 },
                 {
                   name: "Lire le résultat avec prudence",
@@ -196,16 +214,19 @@ export default function CalculateurAlcoolemie() {
               <div className="mt-4 space-y-4 leading-relaxed" style={{ color: "var(--foreground)" }}>
                 <p>
                   <strong>0,5 g/L de sang (0,25 mg/L d&apos;air expiré).</strong> Limite légale pour la
-                  conduite des conducteurs expérimentés (permis de plus de 3 ans). En cas de dépassement,
-                  amende forfaitaire 135 € + 6 points retirés + immobilisation possible. Au-dessus de
-                  0,8 g/L, c&apos;est un délit : 4 500 € d&apos;amende, 2 ans de prison, 6 points et
-                  suspension du permis.
+                  conduite hors période probatoire. Entre 0,5 et 0,8 g/L, c&apos;est une contravention :
+                  amende forfaitaire 135 € + 6 points retirés + immobilisation possible. À partir de
+                  0,8 g/L (0,4 mg/L d&apos;air expiré), c&apos;est un délit : jusqu&apos;à 9 000 €
+                  d&apos;amende et 3 ans de prison, 6 points retirés, suspension ou annulation du permis
+                  jusqu&apos;à 5 ans.
                 </p>
                 <p>
-                  <strong>0,2 g/L pour les jeunes conducteurs.</strong> Permis probatoire de moins de 3
-                  ans, conducteurs en période d&apos;apprentissage et chauffeurs de transport en commun.
-                  Une seule bière peut faire dépasser ce seuil chez certains profils. La sanction est
-                  identique pour tout dépassement.
+                  <strong>0,2 g/L (0,1 mg/L d&apos;air expiré) pour les jeunes conducteurs.</strong> Permis
+                  probatoire (3 ans, ou 2 ans après un apprentissage anticipé de la conduite), conducteurs
+                  en période d&apos;apprentissage et chauffeurs de transport en commun. Une seule bière
+                  peut faire dépasser ce seuil chez certains profils. Entre 0,2 et 0,8 g/L, c&apos;est une
+                  contravention de 4e classe (amende forfaitaire 135 €, 6 points retirés) ; à partir de
+                  0,8 g/L, c&apos;est le même délit que pour les autres conducteurs.
                 </p>
                 <p>
                   <strong>0,2 g/L aussi pour certains conducteurs.</strong> Le seuil abaissé s&apos;applique
@@ -234,7 +255,7 @@ export default function CalculateurAlcoolemie() {
                 {
                   question: "Combien de temps pour éliminer 1 verre d'alcool ?",
                   answer:
-                    "L'organisme élimine en moyenne 0,15 g/L par heure, soit environ 1 verre standard (10 g d'alcool) par heure et demie. Le foie ne peut pas accélérer cette élimination : ni café, ni douche froide, ni sport ne réduisent l'alcoolémie - seul le temps fonctionne.",
+                    "L'organisme élimine environ 0,10 à 0,15 g/L par heure. Un verre standard (10 g d'alcool) fait monter l'alcoolémie d'environ 0,2 g/L chez un homme de 70 kg (davantage chez une femme ou une personne plus légère) : comptez donc environ 2 heures par verre. Le foie ne peut pas accélérer cette élimination : ni café, ni douche froide, ni sport ne réduisent l'alcoolémie - seul le temps fonctionne.",
                 },
                 {
                   question: "Pourquoi le calcul est-il différent homme/femme ?",
@@ -244,12 +265,12 @@ export default function CalculateurAlcoolemie() {
                 {
                   question: "Manger en buvant fait-il vraiment baisser l'alcoolémie ?",
                   answer:
-                    "Pas exactement : la quantité finale absorbée reste la même. En revanche, manger ralentit l'absorption intestinale, ce qui étale le pic d'alcoolémie dans le temps. C'est pourquoi le calculateur applique un facteur 0,85 si vous n'êtes PAS à jeun (vs 1,0 à jeun).",
+                    "Pas exactement : la quantité finale absorbée reste la même. En revanche, manger ralentit l'absorption intestinale, ce qui étale et abaisse le pic d'alcoolémie. Par prudence, le calculateur considère par défaut que vous êtes à jeun (facteur 1,0) ; si vous indiquez avoir mangé, il applique un facteur indicatif de 0,85 sur le pic.",
                 },
                 {
                   question: "Puis-je conduire si le résultat est en-dessous de 0,5 g/L ?",
                   answer:
-                    "L'outil étant indicatif et l'estimation pouvant varier de 30 % par rapport à la réalité, NE CONDUISEZ PAS en vous basant uniquement sur ce calcul. Si vous êtes proche de la limite, attendez ou prenez un taxi/Uber. La règle d'or : 'Si tu doutes, tu ne conduis pas.'",
+                    "L'outil étant indicatif et l'écart avec votre alcoolémie réelle pouvant être important (métabolisme, alimentation, médicaments), NE CONDUISEZ PAS en vous basant uniquement sur ce calcul. Si vous êtes proche de la limite, attendez ou prenez un taxi/Uber. La règle d'or : 'Si tu doutes, tu ne conduis pas.'",
                 },
                 {
                   question: "Que vaut un 'verre standard' ?",
@@ -259,7 +280,7 @@ export default function CalculateurAlcoolemie() {
                 {
                   question: "Combien de temps avant de conduire le lendemain ?",
                   answer:
-                    "Après une soirée avec 6 verres, comptez minimum 6 heures de sommeil + 2 à 3 heures avant de conduire. Beaucoup de contrôles routiers ont lieu le matin et révèlent des alcoolémies positives chez ceux qui pensaient avoir dessoûlé. Dans le doute, utilisez un alcootest ou attendez davantage.",
+                    "Après une soirée avec 6 verres, l'alcoolémie peut dépasser 1,2 g/L chez un homme de 70 kg et 1,8 g/L chez une femme de 60 kg : il faut alors compter 12 à 18 heures pour revenir à zéro, selon le profil. Le sommeil n'accélère pas l'élimination. Beaucoup de contrôles routiers ont lieu le matin et révèlent des alcoolémies positives chez ceux qui pensaient avoir dessoûlé. Dans le doute, utilisez un alcootest ou attendez davantage.",
                 },
                 {
                   question: "Mes données sont-elles confidentielles ?",

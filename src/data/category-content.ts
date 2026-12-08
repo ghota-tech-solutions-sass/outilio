@@ -459,7 +459,7 @@ Le texte que vous saisissez dans ces outils reste dans votre navigateur ; vous p
     ],
     guide: `Cette catégorie accompagne chaque étape de la vie professionnelle : comprendre sa fiche de paie, faire valoir ses heures, préparer un départ et chercher un nouveau poste.
 
-Le calculateur de salaire net / brut convertit dans les deux sens selon le statut. Les cotisations salariales représentent environ 22 % du brut pour un non-cadre et 25 % pour un cadre, qui cotise davantage pour la retraite complémentaire. Les tranches de cotisations dépendent du plafond annuel de la sécurité sociale, fixé à 48 060 € en 2026. Repère utile : le SMIC horaire brut est de 12,31 € depuis le 1er juin 2026, soit 1 867,02 € brut par mois pour 35 heures hebdomadaires. L'outil estime aussi le net après prélèvement à la source.
+Le calculateur de salaire net / brut convertit dans les deux sens selon le statut. Les cotisations salariales représentent environ 22 % du brut pour un non-cadre et 25 % pour un cadre, qui cotise davantage pour la retraite complémentaire. Les tranches de cotisations dépendent du plafond annuel de la sécurité sociale, fixé à 48 060 € en 2026. Repère utile : le SMIC horaire brut est de 12,51 € depuis le 1er décembre 2026, soit 1 897,35 € brut par mois pour 35 heures hebdomadaires. L'outil estime aussi le net après prélèvement à la source.
 
 Le calculateur d'heures de travail additionne les plages de chaque jour, déduit les pauses et compare le total à votre durée contractuelle. Sauf accord d'entreprise ou de branche différent, les heures au-delà de 35 heures sont majorées de 25 % de la 36e à la 43e heure, puis de 50 % au-delà. Tenir ce décompte soi-même est la meilleure preuve en cas de désaccord sur la paie.
 
@@ -472,7 +472,7 @@ Pour la recherche d'emploi, le générateur de CV propose deux modèles, classiq
       {
         question: "Quel est le SMIC en 2026 ?",
         answer:
-          "Depuis le 1er juin 2026, le SMIC horaire brut est de 12,31 €, soit 1 867,02 € brut par mois pour un temps plein de 35 heures (151,67 heures mensuelles). Le montant net dépend des cotisations applicables ; le calculateur de salaire net / brut donne l'estimation.",
+          "Depuis le 1er décembre 2026, le SMIC horaire brut est de 12,51 €, soit 1 897,35 € brut par mois pour un temps plein de 35 heures (151,67 heures mensuelles). Le montant net dépend des cotisations applicables ; le calculateur de salaire net / brut donne l'estimation.",
       },
       {
         question: "Comment sont payées les heures supplémentaires ?",

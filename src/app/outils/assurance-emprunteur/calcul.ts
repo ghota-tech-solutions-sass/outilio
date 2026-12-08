@@ -6,7 +6,8 @@
 // - Résiliation à tout moment (prêts en cours depuis le 1er septembre 2022, nouvelles offres depuis
 //   le 1er juin 2022) ; la résiliation prend effet 10 jours après réception par l'assureur de la
 //   décision d'acceptation du prêteur, ou à la date d'effet du nouveau contrat si elle est postérieure :
-//   art. L113-12-2 du Code des assurances
+//   art. L113-12-2 du Code des assurances (texte relu sur Légifrance le 08/12/2026,
+//   https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045271930)
 //   Résiliation « sans frais » ni pénalité : economie.gouv.fr, « Achat immobilier : pouvez-vous changer
 //   d'assurance emprunteur ? » https://www.economie.gouv.fr/particuliers/emprunter-et-sassurer/achat-immobilier-pouvez-vous-changer-dassurance-emprunteur
 //   https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045271930
@@ -26,7 +27,8 @@
 //   dont la banque retient au plus 11, plus 4 au plus pour la perte d'emploi ; ils figurent sur la
 //   fiche standardisée d'information (FSI). Bilan CCSF :
 //   https://www.banque-france.fr/en/node/32448
-// - Taux indicatifs par âge (moyennes non-fumeur observées en 2026, non contractuelles) :
+// - Taux indicatifs par âge (moyennes non-fumeur observées en 2026, non contractuelles ; sources
+//   commerciales, aucune source publique officielle n'existe pour ces moyennes) :
 //   Meilleurtaux, 25 ans 0,10 %, 35 ans 0,13 %, 45 ans 0,24 %, 55 ans 0,47 % ; fumeurs +50 à 100 %.
 //   https://www.meilleurtaux.com/assurance-de-pret/le-guide-de-l-assurance-de-pret/taux-assurance-pret-immobilier.html
 //   60 ans et plus : fourchette 0,50 à 0,90 % relevée par des comparateurs (sources secondaires).

@@ -203,7 +203,7 @@ export default function ChoisirStatutJuridique() {
     {
       label: "Trimestres de retraite validés",
       cell: (k) => `${resultats[k].trimestresRetraite} / 4`,
-      hint: `Base 2026 : ${eur(SEUIL_TRIMESTRE_2026)} de revenu soumis à cotisations par trimestre. Les dividendes SASU ne valident rien.`,
+      hint: `Base 2026 : ${eur(SEUIL_TRIMESTRE_2026)} de revenu soumis à cotisations par trimestre. Les dividendes SASU ne valident rien. Micro : estimation indicative (la validation dépend de seuils de CA propres à chaque activité).`,
     },
     { label: "Maladie", cell: (k) => QUALITATIF[k].maladie },
     { label: "Chômage", cell: (k) => QUALITATIF[k].chomage },

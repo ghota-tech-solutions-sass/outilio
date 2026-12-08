@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
 import ToolHowToSection from "@/components/ToolHowToSection";
@@ -12,7 +12,7 @@ const MILESTONES = [
   { week: 16, label: "Le sexe peut être déterminé" },
   { week: 20, label: "Mouvements ressentis par la maman" },
   { week: 22, label: "Échographie morphologique" },
-  { week: 24, label: "Viabilité du bébé" },
+  { week: 24, label: "Viabilité : seuil variable selon les équipes" },
   { week: 28, label: "Début du 3e trimestre" },
   { week: 32, label: "Échographie de croissance" },
   { week: 37, label: "Bébé à terme" },
@@ -46,24 +46,32 @@ function formatDate(d: Date): string {
   return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
 
-export default function CalculateurGrossesse() {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const defaultDate = addDays(today, -56); // ~8 weeks ago
-  const [lmp, setLmp] = useState(toInputDate(defaultDate));
+const noopSubscribe = () => () => {};
 
-  const lmpDate = parseLocalDate(lmp) ?? defaultDate;
-  const dueDate = addDays(lmpDate, 280);
-  const daysPregnant = diffDays(lmpDate, today);
+export default function CalculateurGrossesse() {
+  // Date du jour lue uniquement cote client : le HTML statique (date du build) ne la contient pas.
+  const todayKey = useSyncExternalStore(noopSubscribe, () => toInputDate(new Date()), () => "");
+  const today = parseLocalDate(todayKey);
+  const [lmpInput, setLmp] = useState<string | null>(null);
+  const lmp = lmpInput ?? (today ? toInputDate(addDays(today, -56)) : ""); // defaut : ~8 SA
+
+  const lmpDate = parseLocalDate(lmp);
+  const ready = today !== null && lmpDate !== null;
+  const base = lmpDate ?? new Date(2000, 0, 1);
+  const ref = today ?? base;
+  const dueDate = addDays(base, 280);
+  const daysPregnant = diffDays(base, ref);
   const weeksPregnant = Math.floor(Math.max(0, daysPregnant) / 7); // DDR future : 0 s 0 j
   const daysExtra = Math.max(0, daysPregnant) % 7;
-  // Trimestres en SA : T1 jusqu'a 14 SA + 6 j, T2 de 15 a 27 SA + 6 j, T3 a partir de 28 SA
+  // Trimestres en SA (convention indicative) : T1 jusqu'a 14 SA + 6 j, T2 de 15 a 27 SA + 6 j, T3 a partir de 28 SA
   const trimester = weeksPregnant < 15 ? 1 : weeksPregnant < 28 ? 2 : 3;
   const progress = Math.min(100, Math.max(0, (daysPregnant / 280) * 100));
-  const daysRemaining = diffDays(today, dueDate);
+  const daysRemaining = diffDays(ref, dueDate);
+  const ddrFuture = ready && daysPregnant < 0;
+  const ddrAncienne = ready && daysPregnant > 300;
 
-  const conceptionDate = addDays(lmpDate, 14);
-  const terme41 = addDays(lmpDate, 287);
+  const conceptionDate = addDays(base, 14);
+  const terme41 = addDays(base, 287);
 
   return (
     <>
@@ -88,8 +96,26 @@ export default function CalculateurGrossesse() {
               <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date des dernières règles</label>
               <input type="date" value={lmp} onChange={(e) => setLmp(e.target.value)}
                 className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+              {ddrFuture && (
+                <p className="mt-3 text-sm font-medium" style={{ color: "#dc2626" }}>
+                  Cette date est dans le futur : vérifiez la date des dernières règles saisie.
+                </p>
+              )}
+              {ddrAncienne && (
+                <p className="mt-3 text-sm font-medium" style={{ color: "#dc2626" }}>
+                  Cette date remonte à plus de 300 jours : elle ne correspond pas à une grossesse en
+                  cours. Vérifiez la saisie.
+                </p>
+              )}
+              {todayKey && !lmpDate && (
+                <p className="mt-3 text-sm" style={{ color: "var(--muted)" }}>
+                  Saisissez la date du premier jour de vos dernières règles.
+                </p>
+              )}
             </div>
 
+            {ready && (
+            <>
             {/* Results */}
             <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Date prévue d&apos;accouchement</p>
@@ -145,7 +171,7 @@ export default function CalculateurGrossesse() {
               <div className="mt-4 space-y-3">
                 {MILESTONES.map((m) => {
                   const mDate = addDays(lmpDate, m.week * 7);
-                  const passed = today >= mDate;
+                  const passed = ref >= mDate;
                   return (
                     <div key={m.week} className="flex items-center gap-3">
                       <div className="h-3 w-3 rounded-full" style={{ background: passed ? "var(--primary)" : "var(--border)" }} />
@@ -157,6 +183,8 @@ export default function CalculateurGrossesse() {
                 })}
               </div>
             </div>
+            </>
+            )}
 
             <div
               className="rounded-2xl border p-6"
@@ -221,18 +249,20 @@ export default function CalculateurGrossesse() {
                   DPA = DDR + 280 jours. Elle suppose un cycle régulier de 28 jours et une ovulation au
                   14e jour. Pour des cycles plus longs ou plus courts, l&apos;estimation est ajustée par
                   l&apos;échographie de datation. En France, le terme est souvent fixé à 41 SA
-                  (DDR + 287 jours) ; la durée réelle de gestation varie entre 280 et 290 jours.
+                  (DDR + 287 jours) ; une naissance est dite à terme entre 37 SA et 41 SA + 6 jours,
+                  soit 259 à 293 jours après la DDR.
                 </p>
                 <p>
-                  <strong>Les 5 % de bébés nés à la DPA.</strong> Seulement 5 % environ des naissances
-                  ont lieu exactement le jour prévu. Le terme va de 37 SA (terme précoce) à 42 SA (post
-                  terme), avec un pic autour de 40 SA. Après 41 SA, un suivi rapproché est mis en place.
+                  <strong>Peu de bébés naissent le jour prévu.</strong> Seule une petite minorité des
+                  naissances a lieu exactement à la DPA. Selon le CNGOF, le terme s&apos;étend de 37 SA à
+                  41 SA + 6 jours ; on parle de grossesse prolongée à partir de 41 SA (un suivi
+                  rapproché est alors mis en place) et de terme dépassé à partir de 42 SA.
                 </p>
                 <p>
                   <strong>Les 3 échographies recommandées en France.</strong> Échographie de datation
                   (11-13 SA) pour confirmer la DPA et détecter les anomalies précoces. Échographie
-                  morphologique (20-22 SA) pour examen détaillé des organes. Échographie de croissance
-                  (30-32 SA) pour évaluer la position du bébé et la croissance.
+                  morphologique (20-25 SA, souvent vers 22 SA) pour examen détaillé des organes.
+                  Échographie de croissance (30-35 SA, souvent vers 32 SA) pour évaluer la position du bébé et la croissance.
                 </p>
                 <p>
                   <strong>Sources médicales de référence.</strong> Haute Autorité de Santé (HAS), Collège
@@ -249,7 +279,7 @@ export default function CalculateurGrossesse() {
                 {
                   question: "Que signifie SA et combien de semaines dure une grossesse ?",
                   answer:
-                    "SA signifie 'Semaines d'Aménorrhée' : on compte depuis le premier jour des dernières règles. Une grossesse à terme va de 37 à 42 SA, soit environ 9 mois. Le calcul de Naegele place la DPA à 40 SA exactement ; en France, le terme est souvent fixé à 41 SA.",
+                    "SA signifie 'Semaines d'Aménorrhée' : on compte depuis le premier jour des dernières règles. Une grossesse est dite à terme de 37 SA à 41 SA + 6 jours, soit environ 9 mois ; elle est prolongée à partir de 41 SA et le terme est dépassé à partir de 42 SA. Le calcul de Naegele place la DPA à 40 SA exactement ; en France, le terme est souvent fixé à 41 SA.",
                 },
                 {
                   question: "Mon cycle est irrégulier, le calcul reste-t-il valable ?",
@@ -274,7 +304,7 @@ export default function CalculateurGrossesse() {
                 {
                   question: "Quels sont les rendez-vous médicaux remboursables en France ?",
                   answer:
-                    "Le suivi prénatal comprend 7 consultations mensuelles obligatoires, 3 échographies (12, 22, 32 SA) prises en charge à 100 % par l'Assurance maladie, et la préparation à la naissance (8 séances remboursées). Le tout est suivi par sage-femme, médecin généraliste ou gynécologue.",
+                    "Le suivi prénatal comprend 7 consultations mensuelles obligatoires et 3 échographies recommandées (vers 12, 22 et 32 SA) : celles réalisées jusqu'à la fin du 5e mois sont remboursées à 70 %, celle réalisée à partir du 1er jour du 6e mois est prise en charge à 100 %. S'y ajoutent l'entretien prénatal précoce (obligatoire) et 7 séances de préparation à la naissance et à la parentalité, pris en charge à 100 %. Le tout est suivi par sage-femme, médecin généraliste ou gynécologue.",
                 },
                 {
                   question: "Mes données sont-elles confidentielles ?",
