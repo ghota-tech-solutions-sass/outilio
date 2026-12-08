@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.3.1...v0.4.0) (2026-12-08)
+
+
+### Features
+
+* **outils:** franchise en base de TVA 2026 et mises à jour des dépendances ([#37](https://github.com/ghota-tech-solutions-sass/outilio/issues/37)) ([e900218](https://github.com/ghota-tech-solutions-sass/outilio/commit/e9002184ef82dada505486786765822e61db0836))
+
 ## [0.3.1](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.3.0...v0.3.1) (2026-11-09)
 
 
