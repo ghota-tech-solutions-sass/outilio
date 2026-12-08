@@ -11,6 +11,10 @@ updates:
       prefix: chore
       prefix-development: chore
       include: scope
+    ignore:
+      # typescript-eslint (via eslint-config-next) ne supporte pas encore TS 7 (peer <6.1.0).
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
     groups:
       production-dependencies:
         dependency-type: production

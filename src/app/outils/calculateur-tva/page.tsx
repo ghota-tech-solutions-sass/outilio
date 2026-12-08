@@ -349,6 +349,11 @@ export default function CalculateurTVA() {
                   petites entreprises sont dispensés de facturer la TVA. Au-delà des seuils, le passage à la TVA est obligatoire.
                   La mention &quot;TVA non applicable, art. 293 B du CGI&quot; doit alors figurer sur les
                   factures.
+                  Pour savoir si vous êtes concerné et à quelle date la TVA devient due, utilisez le{" "}
+                  <Link href="/outils/franchise-tva" className="font-semibold underline" style={{ color: "var(--primary)" }}>
+                    calculateur de franchise en base de TVA
+                  </Link>
+                  .
                 </p>
               </div>
             </section>

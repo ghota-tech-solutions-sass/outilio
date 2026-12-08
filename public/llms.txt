@@ -10,6 +10,7 @@ Outilis.fr est un site français (langue : fr-FR) édité par Ghota Tech Solutio
 - [Simulateur impôt sur le revenu 2026](https://outilis.fr/outils/simulateur-impot) : Barème 2026, TMI, décote, quotient familial, plafonnement.
 - [Simulateur prêt immobilier](https://outilis.fr/outils/calculateur-pret-immobilier) : Mensualité, assurance, tableau d'amortissement annuel. Repères HCSF 35 % et taux moyens 2026.
 - [Calculateur de TVA](https://outilis.fr/outils/calculateur-tva) : Conversion HT <-> TTC. Taux 20 %, 10 %, 5,5 %, 2,1 %. Franchise en base (85 000 € en vente, 37 500 € en services en 2026), autoliquidation.
+- [Franchise en base de TVA 2026](https://outilis.fr/outils/franchise-tva) : faut-il facturer la TVA ? Seuils 2026 de 85 000 € (ventes) et 37 500 € (services), seuils majorés 93 500 € et 41 250 €, TVA due au 1er janvier suivant ou dès le dépassement, année de création au prorata, activité mixte.
 - [Calculateur prêt auto](https://outilis.fr/outils/calculateur-pret-auto) : Mensualité, coût total, amortissement. TAEG 2026, rétractation 14 jours.
 - [Calculateur de pourcentage](https://outilis.fr/outils/calculateur-pourcentage) : 3 modes (X % de Y, variation, part). Pièges classiques expliqués.
 - [Calculateur d'épargne](https://outilis.fr/outils/calculateur-epargne) : Intérêts composés, projection graphique.
