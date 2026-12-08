@@ -25,8 +25,8 @@ export default function CalculateurPret() {
   const [tauxAssurance, setTauxAssurance] = useState("0.34");
 
   const dureeNum = parseFloat(duree);
-  // Duree en annees, decimales acceptees (12,5 ans = 150 mois) ; vide ou 0 : pas de calcul
-  const nbMois = Number.isFinite(dureeNum) && dureeNum > 0 ? Math.round(dureeNum * 12) : 0;
+  // Duree en annees, de 1 a 30, decimales acceptees (12,5 ans = 150 mois) ; vide ou hors bornes : pas de calcul
+  const nbMois = Number.isFinite(dureeNum) && dureeNum >= 1 && dureeNum <= 30 ? Math.round(dureeNum * 12) : 0;
   const empruntSaisi = (parseFloat(capital) || 0) - (parseFloat(apport) || 0);
 
   const result = useMemo(() => {
@@ -158,11 +158,13 @@ export default function CalculateurPret() {
             {!result && (
               <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p style={{ color: "var(--muted)" }}>
-                  {nbMois <= 0
-                    ? "Indiquez une durée de prêt supérieure à 0 (en années, par exemple 20)."
-                    : empruntSaisi <= 0
-                      ? "L'apport couvre le prix du bien : aucun montant à emprunter."
-                      : "Vérifiez le taux d'intérêt saisi."}
+                  {(parseFloat(capital) || 0) <= 0
+                    ? "Saisissez le prix du bien."
+                    : nbMois <= 0
+                      ? "Indiquez une durée de prêt entre 1 et 30 ans (par exemple 20)."
+                      : empruntSaisi <= 0
+                        ? "L'apport couvre le prix du bien : aucun montant à emprunter."
+                        : "Le taux d'intérêt ne peut pas être négatif."}
                 </p>
               </div>
             )}
@@ -179,7 +181,7 @@ export default function CalculateurPret() {
                 {/* Donut + repartition + cartes contextuelles */}
                 <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-                    Répartition du coût total
+                    Répartition du montant total remboursé
                   </h2>
                   <div className="mt-5 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
                     <div className="flex justify-center">
@@ -226,7 +228,7 @@ export default function CalculateurPret() {
                             Surcoût du crédit
                           </p>
                           <p className="mt-1 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: ratioSurcout >= 30 ? "#dc2626" : "var(--primary)" }}>
-                            {ratioSurcout.toFixed(1)}% du prix
+                            {ratioSurcout.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} % du prix
                           </p>
                           <p className="mt-1 text-[11px]" style={{ color: "var(--muted)" }}>
                             {ratioSurcout < 15 && "Coût maîtrisé — durée courte ou taux bas."}
@@ -319,7 +321,7 @@ export default function CalculateurPret() {
                 {
                   name: "Saisir le taux d'intérêt et la durée",
                   text:
-                    "Renseignez le taux nominal annuel (hors assurance). Taux moyens constatés en novembre 2026 : 3,44 % sur 15 ans, 3,69 % sur 20 ans et 3,72 % sur 25 ans (Observatoire Crédit Logement/CSA, novembre 2026). La durée maximale autorisée par le HCSF est de 25 ans, portée à 27 ans avec un différé d'amortissement de 2 ans au plus (achat dans le neuf, construction, ou ancien avec travaux représentant au moins 10 % du coût total de l'opération).",
+                    "Renseignez le taux nominal annuel (hors assurance). Taux moyens de novembre 2026 : 3,44 % sur 15 ans, 3,69 % sur 20 ans, 3,72 % sur 25 ans (Observatoire Crédit Logement/CSA). Durée maximale : 25 ans, ou 27 ans si le remboursement démarre plus tard (achat dans le neuf, construction, ancien avec gros travaux).",
                 },
                 {
                   name: "Ajouter l'assurance emprunteur",
@@ -329,7 +331,7 @@ export default function CalculateurPret() {
                 {
                   name: "Analyser le tableau d'amortissement",
                   text:
-                    "Le tableau détaille année par année la part capital remboursée et la part intérêts. Les intérêts pèsent le plus en début de prêt, puis leur part diminue à chaque échéance : avec 3,72 % sur 25 ans, ils représentent environ 60 % de la première mensualité, contre environ 40 % à 3,44 % sur 15 ans. C'est pourquoi un remboursement anticipé en début de prêt réduit fortement le coût total.",
+                    "Le tableau détaille année par année la part capital remboursée et la part intérêts. Les intérêts pèsent le plus en début de prêt, puis leur part diminue à chaque échéance : avec 3,72 % sur 25 ans, ils représentent environ 60 % de la première mensualité (hors assurance), contre environ 40 % à 3,44 % sur 15 ans. C'est pourquoi un remboursement anticipé en début de prêt réduit fortement le coût total.",
                 },
               ]}
             />
@@ -385,8 +387,8 @@ export default function CalculateurPret() {
                     Investisseur senior
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Au-delà de 55 ans, l&apos;assurance emprunteur peut atteindre 0,80 % à 1,20 %, doublant
-                    presque la mensualité assurance. Une délégation d&apos;assurance externe (loi Lemoine)
+                    Au-delà de 55 ans, l&apos;assurance emprunteur dépasse souvent 0,50 % et peut approcher
+                    0,90 % après 60 ans (moyennes de comparateurs). Une délégation d&apos;assurance externe (loi Lemoine)
                     peut économiser plusieurs milliers d&apos;euros sur la durée totale.
                   </p>
                 </div>
@@ -450,7 +452,7 @@ export default function CalculateurPret() {
                 {
                   question: "Quel salaire pour emprunter 200 000 € sur 20 ans en 2026 ?",
                   answer:
-                    "À 3,69 % sur 20 ans (taux moyen de novembre 2026, Observatoire Crédit Logement/CSA) avec une assurance 0,30 %, la mensualité est d'environ 1 230 €. Avec la règle HCSF de 35 % d'endettement, le revenu net mensuel nécessaire est d'environ 3 510 € (1 230 / 0,35).",
+                    "À 3,69 % sur 20 ans (taux moyen de novembre 2026, Observatoire Crédit Logement/CSA) avec une assurance 0,30 %, la mensualité est d'environ 1 230 €. Avec la règle HCSF de 35 % d'endettement, le revenu net mensuel nécessaire est d'environ 3 515 € (1 230 / 0,35).",
                 },
                 {
                   question: "Le simulateur prend-il en compte les frais de notaire ?",
@@ -497,9 +499,10 @@ export default function CalculateurPret() {
                 <li>Endettement max HCSF : 35 % (assurance comprise)</li>
                 <li>Durée max : 25 ans (27 ans avec différé : neuf, ou ancien avec travaux ≥ 10 %)</li>
                 <li>Apport recommandé : 10 à 20 % du prix</li>
-                <li>Taux moyens nov. 2026 : 3,44 % (15 ans), 3,69 % (20 ans), 3,72 % (25 ans), source Observatoire Crédit Logement/CSA</li>
+                <li>Taux moyens nov. 2026 : 3,44 % (15 ans), 3,69 % (20 ans), 3,72 % (25 ans)</li>
                 <li>Assurance moyenne : 0,15 à 0,55 % / an</li>
               </ul>
+              <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>Source : Observatoire Crédit Logement/CSA.</p>
             </div>
             <AdPlaceholder className="h-[600px]" />
           </aside>

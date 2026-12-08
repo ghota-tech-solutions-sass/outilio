@@ -11,12 +11,16 @@ export default function CalculateurEpargne() {
   const [tauxAnnuel, setTauxAnnuel] = useState("4");
   const [dureeAns, setDureeAns] = useState("10");
 
+  // Duree en annees entieres, bornee a 1-50 : toute correction est signalee sous les champs
+  const dureeSaisie = dureeAns.trim();
+  const dureeCalcul = Math.max(0, Math.min(50, Math.round(parseFloat(dureeSaisie) || 0)));
+  const dureeCorrigee = String(dureeCalcul) !== dureeSaisie;
+
   const result = useMemo(() => {
     const ci = parseFloat(capitalInitial) || 0;
     const vm = parseFloat(versementMensuel) || 0;
     const t = (parseFloat(tauxAnnuel) || 0) / 100;
-    // Duree en annees entieres, bornee a 1-50 (Math.round : "2.5" ne devient pas 2 en silence)
-    const n = Math.min(50, Math.round(parseFloat(dureeAns) || 0));
+    const n = dureeCalcul;
     if (n <= 0) return null;
 
     const tauxMensuel = t / 12;
@@ -49,7 +53,7 @@ export default function CalculateurEpargne() {
       totalInterets,
       data,
     };
-  }, [capitalInitial, versementMensuel, tauxAnnuel, dureeAns]);
+  }, [capitalInitial, versementMensuel, tauxAnnuel, dureeCalcul]);
 
   const fmt = (n: number) =>
     n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -99,6 +103,13 @@ export default function CalculateurEpargne() {
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
+              {dureeCorrigee && (
+                <p className="mt-3 text-sm" style={{ color: "#dc2626" }}>
+                  {dureeCalcul > 0
+                    ? `Durée en années entières, de 1 à 50 : le calcul est fait sur ${dureeCalcul} an${dureeCalcul > 1 ? "s" : ""}.`
+                    : "Saisissez une durée en années entières, de 1 à 50."}
+                </p>
+              )}
             </div>
 
             {result && (
@@ -174,7 +185,7 @@ export default function CalculateurEpargne() {
                 <p><strong className="text-[var(--foreground)]">Effet boule de neige</strong> : Les intérêts composés génèrent des intérêts sur les intérêts. Plus la durée est longue, plus l&apos;effet est puissant.</p>
                 <p><strong className="text-[var(--foreground)]">Régularité</strong> : Des versements mensuels réguliers, même modestes, ont un impact considérable sur le long terme grâce à la capitalisation.</p>
                 <p><strong className="text-[var(--foreground)]">Formule</strong> : Capital final = CI x (1+r)^n + VM x ((1+r)^n - 1) / r, où CI est le capital initial, r le taux mensuel et n le nombre de mois.</p>
-                <p><strong className="text-[var(--foreground)]">Approximation</strong> : la simulation capitalise les intérêts chaque mois (taux annuel / 12). Le Livret A, le LDDS et le LEP calculent les intérêts par quinzaine et ne les capitalisent qu&apos;une fois par an, au 31 décembre (le PEL aussi capitalise annuellement) : le résultat réel est donc légèrement inférieur (1,7 % affiché correspond ici à environ 1,71 % effectif). La durée est exprimée en années entières (1 à 50).</p>
+                <p><strong className="text-[var(--foreground)]">À noter</strong> : le calcul ajoute les intérêts chaque mois. Sur un Livret A, un LDDS, un LEP ou un PEL, ils ne sont ajoutés qu&apos;une fois par an : le résultat réel est donc un tout petit peu plus bas (écart d&apos;environ 0,01 point de taux à 1,7 %). La durée se saisit en années entières, de 1 à 50.</p>
               </div>
             </div>
 
@@ -190,12 +201,12 @@ export default function CalculateurEpargne() {
                 {
                   name: "Taux annuel réaliste selon le support",
                   text:
-                    "Livret A et LDDS : 1,7 pourcent depuis le 1er août 2026 (défiscalisé, plafond 22 950 / 12 000 €). LEP (revenus modestes) : 2,5 pourcent. Assurance-vie fonds euros : 2,5 à 3,5 pourcent. Assurance-vie unités de compte : 4 à 7 pourcent (mais volatilité). PEA actions : 7 à 8 pourcent en moyenne historique long terme. Plus la durée est longue, plus on peut accepter de volatilité pour viser un rendement supérieur.",
+                    "Livret A et LDDS : 1,7 % depuis le 1er août 2026 (défiscalisé, plafond 22 950 / 12 000 €). LEP (revenus modestes) : 2,5 %. Assurance-vie fonds euros : 2,5 à 3,5 %. Assurance-vie unités de compte : 4 à 7 % (mais volatilité). PEA actions : 7 à 8 % en moyenne historique long terme. Plus la durée est longue, plus on peut accepter de volatilité pour viser un rendement supérieur.",
                 },
                 {
                   name: "Visualiser l'effet boule de neige",
                   text:
-                    "Le graphique et le tableau décomposent année par année la part des versements et la part des intérêts composés. Sur 30 ans à 5 pourcent avec 200 €/mois, environ 57 pourcent du capital final provient des intérêts. C'est l'effet de la capitalisation : plus l'horizon est long, plus le temps fait le travail à votre place.",
+                    "Le graphique et le tableau décomposent année par année la part des versements et la part des intérêts composés. Sur 30 ans à 5 % avec 200 €/mois, environ 57 % du capital final provient des intérêts. C'est l'effet de la capitalisation : plus l'horizon est long, plus le temps fait le travail à votre place.",
                 },
               ]}
             />
@@ -218,7 +229,7 @@ export default function CalculateurEpargne() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Objectif : 6 mois de dépenses (10 000-20 000 € pour un cadre). 200 €/mois
-                    sur Livret A à 1,7 pourcent : environ 4 ans pour 10 000 €, environ 8 ans pour
+                    sur Livret A à 1,7 % : environ 4 ans pour 10 000 €, environ 8 ans pour
                     20 000 €. Ce coussin est
                     indispensable avant de prendre du risque sur PEA ou immobilier locatif. Il
                     couvre une perte d&apos;emploi, un imprévu médical, une grosse réparation.
@@ -229,10 +240,10 @@ export default function CalculateurEpargne() {
                     Apport pour achat immobilier
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Pour un achat à 250 000 €, viser 10 à 20 pourcent d&apos;apport (25 000-
-                    50 000 €). Avec 400 €/mois sur 5 ans à 1,7 pourcent : environ 25 000 €. Avec
-                    600 €/mois sur 7 ans à 1,7 pourcent : environ 53 500 €. Le PEL (2 pourcent brut
-                    pour un plan ouvert en 2026) reste une alternative au Livret A à 1,7 pourcent.
+                    Pour un achat à 250 000 €, viser 10 à 20 % d&apos;apport (25 000-
+                    50 000 €). Avec 400 €/mois sur 5 ans à 1,7 % : environ 25 000 €. Avec
+                    600 €/mois sur 7 ans à 1,7 % : environ 53 500 €. Le PEL (2 % brut
+                    pour un plan ouvert en 2026) reste une alternative au Livret A à 1,7 %.
                   </p>
                 </div>
                 <div className="rounded-lg border p-4" style={{ borderColor: "var(--border)" }}>
@@ -240,9 +251,9 @@ export default function CalculateurEpargne() {
                     Préparer la retraite via PEA / PER
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    300 €/mois sur 30 ans à 7 pourcent (PEA actions monde via ETF) : capital
+                    300 €/mois sur 30 ans à 7 % (PEA actions monde via ETF) : capital
                     final environ 366 000 € pour 108 000 € versés. Plus de 250 000 €
-                    d&apos;intérêts composés. PER si vous êtes en TMI élevée (30 pourcent +) :
+                    d&apos;intérêts composés. PER si vous êtes en TMI élevée (30 % +) :
                     déduction des versements du revenu imposable, sortie en capital ou rente.
                   </p>
                 </div>
@@ -251,8 +262,8 @@ export default function CalculateurEpargne() {
                     Épargne enfants pour études
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Livret A enfant dès la naissance + 100 €/mois pendant 18 ans à 1,7 pourcent =
-                    environ 25 200 € pour les études supérieures. Sur assurance-vie enfant à 6 pourcent moyen : près de
+                    Livret A enfant dès la naissance + 100 €/mois pendant 18 ans à 1,7 % =
+                    environ 25 200 € pour les études supérieures. Sur assurance-vie enfant à 6 % moyen : près de
                     40 000 € sur la même période. Le PEA « jeune » (plafond 20 000 €) n&apos;est
                     ouvert qu&apos;aux enfants majeurs rattachés au foyer fiscal des parents,
                     pas dès la naissance.
@@ -274,36 +285,35 @@ export default function CalculateurEpargne() {
 
               <div className="mt-4 space-y-4 leading-relaxed" style={{ color: "var(--foreground)" }}>
                 <p>
-                  <strong>Livret A vs assurance-vie vs PEA.</strong> Livret A : 1,7 pourcent
+                  <strong>Livret A vs assurance-vie vs PEA.</strong> Livret A : 1,7 %
                   défiscalisé total (taux en vigueur depuis le 1er août 2026), liquidité
                   immédiate, plafond 22 950 €. Assurance-vie :
                   fiscalité très favorable après 8 ans (abattement annuel 4 600 € / 9 200 €
-                  pour un couple, art. 125-0 A CGI), succession privilégiée. PEA : 7-8 pourcent
+                  pour un couple, art. 125-0 A CGI), succession privilégiée. PEA : 7-8 %
                   moyen long terme, exonération totale d&apos;IR après 5 ans (sauf prélèvements
-                  sociaux 18,6 pourcent depuis 2026), plafond 150 000 €, art. L221-30 CMF.
+                  sociaux 18,6 % depuis 2026), plafond 150 000 €, art. L221-30 CMF.
                 </p>
                 <p>
                   <strong>Intérêts composés : la formule.</strong> Capital final = CI x (1+r)^n
                   + VM x ((1+r)^n - 1) / r, où CI est le capital initial, r le taux périodique
                   (mensuel = annuel / 12), n le nombre de périodes. Exemple intuitif : 1 €
-                  placé à 7 pourcent double tous les 10 ans environ (règle des 72 : 72 / 7 =
+                  placé à 7 % double tous les 10 ans environ (règle des 72 : 72 / 7 =
                   10,3 ans). Sur 40 ans, 1 € devient 15 € ; sur 50 ans, 30 €.
                 </p>
                 <p>
                   <strong>Capacité d&apos;épargne réaliste.</strong> Règle d&apos;or des
-                  budgétistes : 50 pourcent dépenses essentielles, 30 pourcent loisirs, 20
-                  pourcent épargne (règle 50/30/20). Sur un net de 2 500 € = 500 €
+                  budgétistes : 50 % dépenses essentielles, 30 % loisirs, 20 % épargne (règle 50/30/20). Sur un net de 2 500 € = 500 €
                   d&apos;épargne mensuelle théorique. En réalité, beaucoup de Français épargnent
-                  10-15 pourcent. Au-delà de 25 pourcent durable, vous êtes dans le top décile.
+                  10-15 %. Au-delà de 25 % durable, vous êtes dans le top décile.
                 </p>
                 <p>
-                  <strong>Inflation : ennemi silencieux.</strong> Un taux nominal de 1,7 pourcent
-                  avec 2 pourcent d&apos;inflation = -0,3 pourcent réel : votre Livret A perd du
+                  <strong>Inflation : ennemi silencieux.</strong> Un taux nominal de 1,7 %
+                  avec 2 % d&apos;inflation = -0,3 % réel : votre Livret A perd du
                   pouvoir d&apos;achat. Sur 30 ans, cela représente environ
-                  8,6 pourcent de pouvoir d&apos;achat perdu (0,997 puissance 30 = 0,914). Le PEA et l&apos;assurance-vie en unités de compte permettent
+                  8,6 % de pouvoir d&apos;achat perdu. Le PEA et l&apos;assurance-vie en unités de compte permettent
                   historiquement de battre l&apos;inflation grâce aux actions (rendement réel
-                  long terme actions monde : 5-6 pourcent par an). C&apos;est pourquoi
-                  l&apos;épargne longue ne peut pas rester 100 pourcent en livrets.
+                  long terme actions monde : 5-6 % par an). C&apos;est pourquoi
+                  l&apos;épargne longue ne peut pas rester 100 % en livrets.
                 </p>
               </div>
             </section>
@@ -314,22 +324,22 @@ export default function CalculateurEpargne() {
                 {
                   question: "Quel est le taux du Livret A en 2026 ?",
                   answer:
-                    "Le Livret A est à 1,7 pourcent depuis le 1er août 2026. Historique récent : 3 pourcent (février 2023 à janvier 2025), 2,4 pourcent (février 2025), 1,7 pourcent (août 2025), 1,5 pourcent (février 2026), puis remontée à 1,7 pourcent en août 2026. Révision semestrielle : le taux est fixé par arrêté du ministre de l'Économie, sur proposition du gouverneur de la Banque de France, à partir d'une formule basée sur l'inflation hors tabac et le taux interbancaire (le gouvernement peut y déroger, comme pour le LEP maintenu à 2,5 pourcent au 1er août 2026). Plafond 22 950 €. Intérêts exonérés d'IR et de prélèvements sociaux : c'est le placement le plus simple et populaire en France.",
+                    "Le Livret A est à 1,7 % depuis le 1er août 2026. Historique récent : 3 % (février 2023 à janvier 2025), 2,4 % (février 2025), 1,7 % (août 2025), 1,5 % (février 2026), puis remontée à 1,7 % en août 2026. Le taux est révisé deux fois par an (1er février et 1er août) par arrêté du ministre de l'Économie, sur proposition de la Banque de France, à partir de l'inflation et des taux à court terme. Plafond 22 950 €. Intérêts exonérés d'IR et de prélèvements sociaux : c'est le placement le plus simple et populaire en France.",
                 },
                 {
                   question: "Comment fonctionnent les intérêts composés ?",
                   answer:
-                    "Les intérêts gagnés une période rapportent eux-mêmes des intérêts la période suivante. 10 000 € à 5 pourcent : année 1 = 500 € d'intérêts ; année 2 = 525 € (calculés sur 10 500 €). Effet boule de neige : sur 20 ans, ce capital atteint 26 533 € sans aucun versement supplémentaire, soit +165 pourcent. La durée est plus puissante que le taux pour les petits patrimoines.",
+                    "Les intérêts gagnés une période rapportent eux-mêmes des intérêts la période suivante. 10 000 € à 5 % : année 1 = 500 € d'intérêts ; année 2 = 525 € (calculés sur 10 500 €). Effet boule de neige : sur 20 ans, ce capital atteint 26 533 € sans aucun versement supplémentaire, soit +165 %. La durée est plus puissante que le taux pour les petits patrimoines.",
                 },
                 {
                   question: "Différence entre Livret A, LDDS, LEP et PEA ?",
                   answer:
-                    "Livret A et LDDS : taux 1,7 pourcent depuis le 1er août 2026, exonérés d'impôt, plafonds 22 950 / 12 000 €. LEP (Livret Épargne Populaire) : 2,5 pourcent, plafond 10 000 €, réservé aux revenus modestes (sous le plafond fiscal de l'art. L221-15 CMF). PEA (Plan Épargne en Actions) : actions européennes uniquement, plafond 150 000 €, exonération IR après 5 ans (PS 18,6 pourcent dus depuis 2026), rendement historique 7-8 pourcent.",
+                    "Livret A et LDDS : taux 1,7 % depuis le 1er août 2026, exonérés d'impôt, plafonds 22 950 / 12 000 €. LEP (Livret Épargne Populaire) : 2,5 %, plafond 10 000 €, réservé aux revenus modestes (sous le plafond fiscal de l'art. L221-15 CMF). PEA (Plan Épargne en Actions) : actions européennes uniquement, plafond 150 000 €, exonération IR après 5 ans (PS 18,6 % dus depuis 2026), rendement historique 7-8 %.",
                 },
                 {
                   question: "Quel taux annuel réaliste pour mes simulations ?",
                   answer:
-                    "Livret A / LDDS : 1,7 pourcent (depuis le 1er août 2026). LEP : 2,5 pourcent. PEL : 2 pourcent brut pour un plan ouvert en 2026. Assurance-vie fonds euros : 2,5-3,5 pourcent. Assurance-vie en UC mixte (60/40) : 4-5 pourcent. PEA / CTO 100 pourcent actions monde : 7-8 pourcent en moyenne très long terme (avec volatilité annuelle de +/- 30 pourcent). Pour une simulation prudente, prenez 3-4 pourcent.",
+                    "Livret A / LDDS : 1,7 % (depuis le 1er août 2026). LEP : 2,5 %. PEL : 2 % brut pour un plan ouvert en 2026. Assurance-vie fonds euros : 2,5-3,5 %. Assurance-vie en UC mixte (60/40) : 4-5 %. PEA / CTO 100 % actions monde : 7-8 % en moyenne très long terme (avec volatilité annuelle de +/- 30 %). Pour une simulation prudente, prenez 3-4 %.",
                 },
                 {
                   question: "Quel placement choisir selon mon horizon ?",
@@ -339,12 +349,12 @@ export default function CalculateurEpargne() {
                 {
                   question: "Faut-il privilégier les versements mensuels ou un capital initial ?",
                   answer:
-                    "Mathématiquement, plus le capital est en place tôt, plus les intérêts composés ont le temps de jouer. 10 000 € placés aujourd'hui à 5 pourcent rapporteront plus que 200 €/mois pendant 50 mois (même cumul total). Mais en pratique, l'essentiel est de commencer : un versement automatisé mensuel évite de procrastiner et lisse les points d'entrée (DCA) sur les supports volatils.",
+                    "Mathématiquement, plus le capital est en place tôt, plus les intérêts composés ont le temps de jouer. 10 000 € placés aujourd'hui à 5 % rapporteront plus que 200 €/mois pendant 50 mois (même cumul total). Mais en pratique, l'essentiel est de commencer : un versement automatisé mensuel évite de procrastiner et lisse les points d'entrée (DCA) sur les supports volatils.",
                 },
                 {
                   question: "Comment intégrer l'inflation dans mes calculs d'épargne ?",
                   answer:
-                    "Calculez en taux réel = taux nominal - taux d'inflation. À 1,7 pourcent nominal et 2 pourcent inflation : -0,3 pourcent réel, autrement dit votre Livret A perd du pouvoir d'achat. Sur 30 ans, 100 € aujourd'hui valent environ 55 € en pouvoir d'achat avec 2 pourcent inflation annuelle. C'est pourquoi l'épargne longue (retraite) doit chercher des supports qui battent l'inflation : actions monde, immobilier locatif, ou or sur très long terme.",
+                    "Calculez en taux réel = taux nominal - taux d'inflation. À 1,7 % nominal et 2 % inflation : -0,3 % réel, autrement dit votre Livret A perd du pouvoir d'achat. Sur 30 ans, 100 € aujourd'hui valent environ 55 € en pouvoir d'achat avec 2 % inflation annuelle. C'est pourquoi l'épargne longue (retraite) doit chercher des supports qui battent l'inflation : actions monde, immobilier locatif, ou or sur très long terme.",
                 },
               ]}
             />

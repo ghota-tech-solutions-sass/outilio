@@ -51,16 +51,21 @@ export default function CalculateurRetraite() {
 
     const now = new Date();
     const anneeCourante = now.getFullYear();
-    // Age revolu en tenant compte du mois de naissance (anniversaire suppose le 1er du mois)
-    const ageActuel = anneeCourante - annee - (now.getMonth() + 1 < mois ? 1 : 0);
-    const anneesCarriere = Math.max(0, ageActuel - debut);
+    // Age compte en mois (anniversaire suppose le 1er du mois de naissance)
+    const moisVecus = (anneeCourante - annee) * 12 + (now.getMonth() + 1 - mois);
+    const ageActuel = Math.floor(moisVecus / 12);
+    const moisAgeLegal = info.ageAns * 12 + info.ageMois;
     // "0" saisi doit etre respecte : seul un champ vide declenche l'estimation automatique
     const saisie = trimestresCotises.trim();
     const saisieNum = parseInt(saisie);
-    const trimEstimes = saisie !== "" && Number.isFinite(saisieNum) ? Math.max(0, saisieNum) : anneesCarriere * 4;
-    // Projection a l'age legal en cotisant sans interruption (4 trimestres par an)
-    const trimRestantsAvantDepart = Math.max(0, Math.floor((info.ageLegal - Math.max(ageActuel, debut)) * 4));
-    const trimProjetes = trimEstimes + trimRestantsAvantDepart;
+    const saisieOk = saisie !== "" && Number.isFinite(saisieNum);
+    const trimEstimes = saisieOk ? Math.max(0, saisieNum) : Math.floor(Math.max(0, moisVecus - debut * 12) / 3);
+    // Projection a l'age legal en cotisant sans interruption (1 trimestre par tranche de 3 mois)
+    const trimRestantsAvantDepart = Math.max(0, Math.floor((moisAgeLegal - Math.max(moisVecus, debut * 12)) / 3));
+    // Mode automatique : calcul direct depuis le debut de carriere (evite un double arrondi)
+    const trimProjetes = saisieOk
+      ? trimEstimes + trimRestantsAvantDepart
+      : Math.floor(Math.max(0, Math.max(moisAgeLegal, moisVecus) - debut * 12) / 3);
     const trimManquants = Math.max(0, info.trimestres - trimProjetes);
     const anneeDepart = annee + info.ageAns + Math.floor((mois - 1 + info.ageMois) / 12);
     const anneesRestantes = Math.max(0, anneeDepart - anneeCourante);
@@ -114,7 +119,8 @@ export default function CalculateurRetraite() {
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Âge début de carrière</label>
                   <input type="number" value={ageDebut} onChange={(e) => setAgeDebut(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
+                    placeholder="22" className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
+                  <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>22 ans si vide</p>
                 </div>
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Trimestres cotisés (optionnel)</label>
@@ -139,7 +145,7 @@ export default function CalculateurRetraite() {
                   </p>
                   <p className="mt-2 text-lg" style={{ color: "var(--muted)" }}>
                     Départ en <strong style={{ color: "var(--foreground)" }}>{result.anneeDepart}</strong>
-                    {result.anneesRestantes > 0 && <> (dans {result.anneesRestantes} ans)</>}
+                    {result.anneesRestantes > 0 && <> (dans {result.anneesRestantes} an{result.anneesRestantes > 1 ? "s" : ""})</>}
                   </p>
                 </div>
 
@@ -170,8 +176,8 @@ export default function CalculateurRetraite() {
                     </div>
                     <p className="mt-2 text-sm" style={{ color: result.tauxPlein ? "var(--primary)" : "var(--accent)" }}>
                       {result.tauxPlein
-                        ? "En cotisant sans interruption jusqu'à l'âge légal, vous auriez vos trimestres pour le taux plein."
-                        : `En cotisant sans interruption jusqu'à l'âge légal, il vous manquerait ${result.trimManquants} trimestres pour le taux plein : décote si vous partez à cet âge (sauf à attendre ces trimestres ou 67 ans).`}
+                        ? "En travaillant sans interruption jusqu'à l'âge légal, vous aurez tous vos trimestres : retraite à taux plein."
+                        : `Même en travaillant sans interruption jusqu'à l'âge légal, il vous manquerait ${result.trimManquants} trimestre${result.trimManquants > 1 ? "s" : ""}. Si vous partez à cet âge, votre pension sera réduite (décote). Pour l'éviter : travailler ${result.trimManquants} trimestre${result.trimManquants > 1 ? "s" : ""} de plus, ou attendre 67 ans.`}
                     </p>
                     <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
                       Estimation simplifiée : 4 trimestres par année travaillée. Votre relevé de carrière sur info-retraite.fr fait foi.

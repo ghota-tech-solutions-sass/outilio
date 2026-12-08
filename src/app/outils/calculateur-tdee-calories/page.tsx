@@ -27,30 +27,47 @@ export default function CalculateurTDEE() {
 
     if (a <= 0 || p <= 0 || t <= 0) return null;
     // Mifflin-St Jeor a ete etablie sur des adultes de 19 a 78 ans.
-    if (a < 18 || a > 80) return { horsAge: true as const };
+    if (a < 18 || a > 80) return { horsAge: true as const, horsBornes: false as const };
+    // Taille saisie en metres (1,75) ou valeurs aberrantes : pas de calcul.
+    if (t < 100 || t > 250 || p < 30 || p > 300) return { horsAge: false as const, horsBornes: true as const };
 
     const bmr =
       sexe === "homme"
         ? 10 * p + 6.25 * t - 5 * a + 5
         : 10 * p + 6.25 * t - 5 * a - 161;
-    if (bmr <= 0) return null;
+    if (bmr <= 0) return { horsAge: false as const, horsBornes: true as const };
 
     const tdee = bmr * ACTIVITY_LEVELS[activite].factor;
+    const imc = p / Math.pow(t / 100, 2);
+    // Pas d'objectif de perte si l'IMC est deja sous 18,5 (insuffisance ponderale, OMS / ameli).
+    const imcBas = imc < 18.5;
     // Jamais d'objectif de perte sous le metabolisme de base.
     const perte = Math.max(bmr, tdee - 500);
     const deficit = tdee - perte;
-    const plancher = deficit < 500;
+    // Marge trop faible : aucun chiffre de perte n'est propose.
+    const margeFaible = !imcBas && deficit < 200;
+    const plancher = !imcBas && !margeFaible && deficit < 500;
+    const perteAffichee = !imcBas && !margeFaible;
     const prise = tdee + 500;
 
-    const proteines = (tdee * 0.3) / 4;
-    const glucides = (tdee * 0.4) / 4;
-    const lipides = (tdee * 0.3) / 9;
+    // Exemple 20/45/35 (dans les reperes ANSES en % de l'apport). Les proteines sont
+    // plafonnees a 2,2 g/kg/jour pour les profils legers tres actifs ; le reste va aux glucides.
+    const proteines = Math.min((tdee * 0.2) / 4, 2.2 * p);
+    const lipides = (tdee * 0.35) / 9;
+    const glucides = (tdee - proteines * 4 - lipides * 9) / 4;
+    const proteinesParKg = proteines / p;
 
-    return { horsAge: false as const, bmr, tdee, perte, deficit, plancher, prise, proteines, glucides, lipides };
+    return {
+      horsAge: false as const, horsBornes: false as const, bmr, tdee, imc, imcBas, perte, deficit,
+      margeFaible, plancher, perteAffichee, prise, proteines, glucides, lipides, proteinesParKg,
+    };
   }, [age, sexe, poids, taille, activite]);
 
   const fmt = (n: number) =>
     n.toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const fmt1 = (n: number) =>
+    n.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const pct = (kcal: number, total: number) => Math.round((kcal / total) * 100);
 
   return (
     <>
@@ -126,15 +143,22 @@ export default function CalculateurTDEE() {
             {results?.horsAge && (
               <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-sm font-medium" style={{ color: "#dc2626" }}>
-                  Ce calculateur est prévu pour les adultes de 18 à 80 ans : la formule Mifflin-St Jeor
-                  a été établie sur des personnes de 19 à 78 ans. En dehors de cette tranche, demandez
-                  conseil à un professionnel de santé.
+                  Ce calculateur est prévu pour les adultes de 18 à 80 ans. En dehors de cette
+                  tranche, demandez conseil à un professionnel de santé.
+                </p>
+              </div>
+            )}
+
+            {results?.horsBornes && (
+              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <p className="text-sm font-medium" style={{ color: "#dc2626" }}>
+                  Vérifiez vos saisies : taille en centimètres (100 à 250), poids en kilos (30 à 300).
                 </p>
               </div>
             )}
 
             {/* Results */}
-            {results && !results.horsAge && (
+            {results && !results.horsAge && !results.horsBornes && (
               <>
                 <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Votre TDEE</p>
@@ -157,8 +181,8 @@ export default function CalculateurTDEE() {
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Perte de poids</p>
-                    <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#f59e0b" }}>{fmt(results.perte)}</p>
-                    <p className="text-xs" style={{ color: "var(--muted)" }}>kcal (-{fmt(results.deficit)})</p>
+                    <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#f59e0b" }}>{results.perteAffichee ? fmt(results.perte) : "\u2014"}</p>
+                    <p className="text-xs" style={{ color: "var(--muted)" }}>{results.perteAffichee ? <>kcal (-{fmt(results.deficit)})</> : "non proposé"}</p>
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prise de masse</p>
@@ -167,39 +191,57 @@ export default function CalculateurTDEE() {
                   </div>
                 </div>
 
-                {results.plancher && (
+                {(results.imcBas || results.margeFaible || results.plancher) && (
                   <p className="rounded-2xl border p-4 text-sm leading-relaxed" style={{ borderColor: "#f59e0b", background: "rgba(245,158,11,0.05)", color: "var(--foreground)" }}>
-                    L&apos;objectif de perte de poids est limité à votre métabolisme de base : un apport
-                    inférieur n&apos;est pas proposé par cet outil. Le déficit est donc réduit à
-                    {" "}{fmt(results.deficit)} kcal/jour. Pour perdre du poids dans votre situation,
-                    faites-vous accompagner par un médecin ou un diététicien-nutritionniste.
+                    {results.imcBas ? (
+                      <>
+                        Votre IMC ({fmt1(results.imc)}) est déjà bas : cet outil ne propose pas
+                        d&apos;objectif de perte de poids. Parlez-en à votre médecin.
+                      </>
+                    ) : results.margeFaible ? (
+                      <>
+                        Votre apport de maintien est proche de votre métabolisme de base : cet outil ne
+                        propose pas d&apos;objectif de perte chiffré, car il ne descend jamais sous ce
+                        métabolisme. Bouger davantage augmente cette marge. Pour un objectif adapté,
+                        demandez conseil à un médecin ou à un diététicien-nutritionniste.
+                      </>
+                    ) : (
+                      <>
+                        Pour ne pas descendre sous votre métabolisme de base, le déficit est limité à
+                        {" "}{fmt(results.deficit)} kcal/jour (soit environ {fmt1((results.deficit * 7) / 7700)} kg
+                        par semaine). Bouger davantage augmente cette marge. Pour un objectif plus rapide,
+                        faites-vous accompagner par un médecin ou un diététicien-nutritionniste.
+                      </>
+                    )}
                   </p>
                 )}
 
                 {/* Macros */}
                 <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Exemple de répartition « sportif » 30/40/30 (maintien)</h2>
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Exemple de répartition dans les repères ANSES (maintien)</h2>
                   <div className="mt-4 grid grid-cols-3 gap-4">
                     <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-alt)" }}>
-                      <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Protéines (30%)</p>
+                      <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Protéines ({pct(results.proteines * 4, results.tdee)} %)</p>
                       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#ef4444" }}>{fmt(results.proteines)}g</p>
-                      <p className="text-xs" style={{ color: "var(--muted)" }}>{fmt(results.tdee * 0.3)} kcal</p>
+                      <p className="text-xs" style={{ color: "var(--muted)" }}>{fmt(results.proteines * 4)} kcal</p>
                     </div>
                     <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-alt)" }}>
-                      <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Glucides (40%)</p>
+                      <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Glucides ({pct(results.glucides * 4, results.tdee)} %)</p>
                       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#f59e0b" }}>{fmt(results.glucides)}g</p>
-                      <p className="text-xs" style={{ color: "var(--muted)" }}>{fmt(results.tdee * 0.4)} kcal</p>
+                      <p className="text-xs" style={{ color: "var(--muted)" }}>{fmt(results.glucides * 4)} kcal</p>
                     </div>
                     <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-alt)" }}>
-                      <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Lipides (30%)</p>
+                      <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Lipides ({pct(results.lipides * 9, results.tdee)} %)</p>
                       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#16a34a" }}>{fmt(results.lipides)}g</p>
-                      <p className="text-xs" style={{ color: "var(--muted)" }}>{fmt(results.tdee * 0.3)} kcal</p>
+                      <p className="text-xs" style={{ color: "var(--muted)" }}>{fmt(results.lipides * 9)} kcal</p>
                     </div>
                   </div>
                   <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Simple exemple orienté sport. Les repères de l&apos;ANSES pour la population
-                    générale sont : protéines 10 à 20 %, lipides 35 à 40 %, glucides 40 à 55 % de
-                    l&apos;apport énergétique.
+                    Simple exemple. Les repères de l&apos;ANSES pour la population générale sont :
+                    protéines 10 à 20 %, lipides 35 à 40 %, glucides 40 à 55 % de l&apos;apport
+                    énergétique. Ici, les protéines représentent environ {fmt1(results.proteinesParKg)} g
+                    par kg de poids (référence nutritionnelle ANSES pour l&apos;adulte en bonne
+                    santé : 0,83 g/kg/jour).
                   </p>
                 </div>
               </>
@@ -215,7 +257,7 @@ export default function CalculateurTDEE() {
                   <li><strong className="text-[var(--foreground)]">Homme</strong> : BMR = 10 x poids (kg) + 6,25 x taille (cm) - 5 x âge + 5</li>
                   <li><strong className="text-[var(--foreground)]">Femme</strong> : BMR = 10 x poids (kg) + 6,25 x taille (cm) - 5 x âge - 161</li>
                 </ul>
-                <p>Le BMR est ensuite multiplié par un facteur d&apos;activité (de 1,2 pour sédentaire à 1,9 pour très actif) pour obtenir le TDEE. Pour perdre du poids, on vise un déficit de 500 kcal/jour (environ 0,5 kg/semaine), sans descendre sous le métabolisme de base. Pour prendre de la masse, un surplus de 500 kcal/jour.</p>
+                <p>Le BMR est ensuite multiplié par un facteur d&apos;activité (de 1,2 pour sédentaire à 1,9 pour très actif) pour obtenir le TDEE. Pour perdre du poids, l&apos;outil propose un déficit de 500 kcal/jour (environ 0,5 kg/semaine), ou moins si cela ferait passer sous le métabolisme de base. Pour prendre de la masse, un surplus de 500 kcal/jour.</p>
               </div>
             </div>
 
@@ -246,7 +288,7 @@ export default function CalculateurTDEE() {
                 {
                   name: "Lisez vos objectifs (maintien, perte, prise)",
                   text:
-                    "L'outil affiche le TDEE de maintien, le TDEE - 500 kcal pour une perte de poids d'environ 0,5 kg/semaine (sans jamais descendre sous le métabolisme de base), et le TDEE + 500 kcal pour une prise de masse. La répartition 30 % protéines / 40 % glucides / 30 % lipides est un exemple orienté sport ; les repères ANSES pour la population générale sont 10-20 % de protéines, 35-40 % de lipides et 40-55 % de glucides.",
+                    "L'outil affiche le TDEE de maintien, un objectif de perte de poids : TDEE - 500 kcal (environ 0,5 kg/semaine), ou moins si cela ferait passer sous le métabolisme de base (aucun objectif de perte n'est proposé si l'IMC est inférieur à 18,5), et le TDEE + 500 kcal pour une prise de masse. L'exemple de répartition (environ 20 % de protéines, 45 % de glucides, 35 % de lipides) reste dans les repères ANSES pour la population générale : 10-20 % de protéines, 35-40 % de lipides et 40-55 % de glucides.",
                 },
               ]}
             />
@@ -265,13 +307,13 @@ export default function CalculateurTDEE() {
               <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="rounded-lg border p-4" style={{ borderColor: "var(--border)" }}>
                   <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
-                    Perte de poids progressive (sèche)
+                    Perte de poids progressive
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Femme 35 ans, 70 kg, 165 cm, activité modérée : TDEE environ 2 150 kcal. Avec un
-                    déficit de 500 kcal/jour (objectif 1 650 kcal), perte attendue d&apos;environ 0,5
-                    kg/semaine, soit 2 kg/mois. Tenir 2-3 mois maximum sur ce déficit, puis
-                    repasser au maintien pour éviter le ralentissement métabolique.
+                    Femme 35 ans, 70 kg, 165 cm, activité modérée : TDEE environ 2 160 kcal. Avec un
+                    déficit de 500 kcal/jour (objectif 1 660 kcal), perte attendue d&apos;environ 0,5
+                    kg/semaine, soit 2 kg/mois. Refaire le calcul tous les 3 à 5 kg perdus et faire un
+                    point avec un professionnel de santé si la perte se prolonge.
                   </p>
                 </div>
                 <div className="rounded-lg border p-4" style={{ borderColor: "var(--border)" }}>
@@ -302,7 +344,7 @@ export default function CalculateurTDEE() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Si vous passez d&apos;un mode de vie sédentaire (1,2) à actif (1,725), votre
-                    TDEE peut augmenter de 500 à 800 kcal/jour. Un recalcul est utile pour ajuster
+                    TDEE peut augmenter de 600 à 1 000 kcal/jour. Un recalcul est utile pour ajuster
                     son alimentation et éviter une fonte musculaire involontaire ou une fatigue
                     chronique liées à un apport insuffisant.
                   </p>
@@ -338,11 +380,13 @@ export default function CalculateurTDEE() {
                   numéro 1 qui empêche la perte de poids.
                 </p>
                 <p>
-                  <strong>Un déficit calorique sain est de 500 kcal/jour</strong>, soit environ
-                  0,5 kg/semaine de perte (1 kg de graisse = 7 700 kcal). Le calculateur ne propose jamais un objectif sous votre métabolisme de base. Au-delà de 1 000
-                  kcal/jour de déficit, le corps active des mécanismes de protection : perte de
-                  masse musculaire, ralentissement du métabolisme (effet yoyo), troubles
-                  hormonaux. Pour une perte durable, viser 0,5 à 1% du poids corporel par semaine.
+                  <strong>Un déficit de 500 kcal/jour est un repère courant</strong>, soit environ
+                  0,5 kg/semaine de perte (1 kg de graisse = 7 700 kcal). Le calculateur ne propose
+                  jamais un objectif sous votre métabolisme de base. Au-delà de 1 000 kcal/jour de
+                  déficit, le corps active des mécanismes de protection : perte de masse musculaire,
+                  ralentissement du métabolisme (effet yoyo), troubles hormonaux. Pour les personnes
+                  en situation d&apos;obésité, la HAS retient des objectifs réalistes, avec en moyenne
+                  une perte de 1 à 2 kg par mois, fixés avec le médecin.
                 </p>
                 <p>
                   <strong>Le TDEE n&apos;inclut pas tous les facteurs individuels.</strong>
@@ -369,9 +413,9 @@ export default function CalculateurTDEE() {
                     "Un déficit de 7 700 kcal est nécessaire pour perdre environ 1 kg de graisse. Cela correspond à un déficit quotidien d'environ 1 100 kcal, ce qui est très agressif et peu soutenable. Un déficit de 500 kcal/jour (environ 0,5 kg/semaine) est plus sain, mieux soutenable, et préserve la masse musculaire.",
                 },
                 {
-                  question: "Pourquoi la répartition 30/40/30 pour les macros ?",
+                  question: "Pourquoi cette répartition des macros ?",
                   answer:
-                    "La répartition 30 % protéines, 40 % glucides, 30 % lipides est un exemple courant chez les sportifs, pas une recommandation officielle. Pour la population générale, l'ANSES recommande 10 à 20 % de protéines, 35 à 40 % de lipides et 40 à 55 % de glucides. Les protéines soutiennent la masse musculaire, les glucides fournissent l'énergie pour l'effort, et les lipides sont essentiels aux hormones et à l'absorption des vitamines liposolubles. Cette répartition peut être ajustée avec un diététicien selon les objectifs (perte, prise, sport).",
+                    "L'exemple affiché (environ 20 % de protéines, 45 % de glucides, 35 % de lipides) est une répartition parmi d'autres qui reste dans les repères officiels, pas une prescription. Pour la population générale, l'ANSES recommande 10 à 20 % de protéines, 35 à 40 % de lipides et 40 à 55 % de glucides. Les protéines soutiennent la masse musculaire, les glucides fournissent l'énergie pour l'effort, et les lipides sont essentiels aux hormones et à l'absorption des vitamines liposolubles. Cette répartition peut être ajustée avec un diététicien selon les objectifs (perte, prise, sport).",
                 },
                 {
                   question: "La formule Mifflin-St Jeor est-elle précise ?",
@@ -386,7 +430,7 @@ export default function CalculateurTDEE() {
                 {
                   question: "Faut-il manger ses macros exactes chaque jour ?",
                   answer:
-                    "Non. Visez une moyenne hebdomadaire plutôt qu'une exactitude quotidienne. Les variations de plus ou moins 10-15% sur une journée sont normales et n'ont aucun impact. L'important est la cohérence sur 1-2 semaines. Pour la perte de poids, l'apport calorique total compte plus que la répartition exacte des macros.",
+                    "Non. Visez une moyenne hebdomadaire plutôt qu'une exactitude quotidienne. Les variations de plus ou moins 10-15 % sur une journée sont normales et n'ont aucun impact. L'important est la cohérence sur 1-2 semaines. Pour la perte de poids, l'apport calorique total compte plus que la répartition exacte des macros.",
                 },
                 {
                   question: "Mes données saisies sont-elles privées ?",

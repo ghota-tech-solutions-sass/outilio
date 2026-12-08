@@ -5,73 +5,35 @@ import Link from "next/link";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
 import ToolHowToSection from "@/components/ToolHowToSection";
+import { BAREMES_OFFICIELS, getParamsPourAnnee, TAUX_DECOTE, TAUX_IR, type ParamsAnnee } from "@/lib/impot";
 
 type Tranche = { min: number; max: number; rate: number; label: string };
 
+// Revenu net imposable annuel d'une personne seule, dérivé des repères du calculateur de salaire :
+// (net mensuel + CSG non déductible et CRDS, soit 2,9 % de 98,25 % du brut) x 12, moins 10 %.
+// Brut = net / 0,78 (taux non-cadre de l'outil), sauf SMIC (brut officiel 1 897,35 €).
+//  - SMIC : 1 501,94 € net (F2300) -> (1 501,94 + 54,06) x 12 x 0,9 ≈ 16 800 €
+//  - Médian : 2 238 € net (Insee Première n° 2132, privé 2025) -> ≈ 25 100 €
+//  - Cadre : 4 000 € net (repère de l'outil) -> ≈ 44 800 €
+//  - Top 10 % : 4 441 € net (D9, Insee Première n° 2132, privé 2025) -> ≈ 49 700 €
 const PRESETS_REVENU = [
-  { label: "SMIC", value: 17100 },
-  { label: "Médian", value: 26400 },
-  { label: "Cadre", value: 48000 },
-  { label: "Top 10%", value: 96000 },
+  { label: "SMIC", value: 16800 },
+  { label: "Médian", value: 25100 },
+  { label: "Cadre", value: 44800 },
+  { label: "Top 10%", value: 49700 },
 ];
 
 const REVENU_MIN = 10000;
 const REVENU_MAX = 200000;
 const REVENU_STEP = 1000;
 
-// Baremes officiels connus (source: loi de finances)
-// Les seuils sont revalorises chaque annee en fonction de l'inflation.
-// Pour les annees futures sans bareme officiel, on extrapole a partir du dernier
-// bareme connu avec le taux de revalorisation moyen (~2%).
-// Cle = annee des revenus (imposition l'annee suivante).
-type ParamsAnnee = {
-  seuils: number[]; // [seuil_0%, seuil_11%, seuil_30%, seuil_41%]
-  plafondDemiPart: number; // plafonnement du quotient familial par demi-part
-  decoteSeul: number; // forfait decote celibataire (decote = forfait - 45,25% x impot brut)
-  decoteCouple: number; // forfait decote imposition commune
-  plafondParentIsole: number; // plafond de la part du 1er enfant d'un parent isole (case T, CGI 194-II)
-};
-
-const BAREMES_OFFICIELS: Record<number, ParamsAnnee> = {
-  // Revenus 2023 (LF 2024, +4,8%)
-  2023: { seuils: [11294, 28797, 82341, 177106], plafondDemiPart: 1759, decoteSeul: 873, decoteCouple: 1444, plafondParentIsole: 4149 },
-  // Revenus 2024 (LF 2025, +1,8%)
-  2024: { seuils: [11497, 29315, 83823, 180294], plafondDemiPart: 1791, decoteSeul: 889, decoteCouple: 1470, plafondParentIsole: 4224 },
-  // Revenus 2025 (LF 2026, +0,9%) - service-public.gouv.fr F1419 et F35120 (parent isole), BOI-IR-LIQ-20-20-20
-  2025: { seuils: [11600, 29579, 84577, 181917], plafondDemiPart: 1807, decoteSeul: 897, decoteCouple: 1483, plafondParentIsole: 4262 },
-};
-
-const TAUX_DECOTE = 0.4525;
-
-const TAUX = [0, 0.11, 0.30, 0.41, 0.45];
+// Barèmes officiels, extrapolation des années futures (+2 %/an) et taux de décote : source unique
+// dans src/lib/impot.ts (partagée avec le calculateur de salaire et les comparateurs freelance).
 const TAUX_LABELS = ["0%", "11%", "30%", "41%", "45%"];
-const REVALORISATION = 0.02; // ~2% annuel moyen
-
-function getLastOfficiel(): { annee: number; params: ParamsAnnee } {
-  const annees = Object.keys(BAREMES_OFFICIELS).map(Number).sort((a, b) => b - a);
-  const annee = annees[0];
-  return { annee, params: BAREMES_OFFICIELS[annee] };
-}
-
-function getParamsPourAnnee(annee: number): ParamsAnnee {
-  if (BAREMES_OFFICIELS[annee]) return BAREMES_OFFICIELS[annee];
-  const last = getLastOfficiel();
-  const delta = annee - last.annee;
-  if (delta <= 0) return last.params; // annee avant le plus ancien connu
-  const factor = Math.pow(1 + REVALORISATION, delta);
-  const p = last.params;
-  return {
-    seuils: p.seuils.map((s) => Math.round(s * factor)),
-    plafondDemiPart: Math.round(p.plafondDemiPart * factor),
-    decoteSeul: Math.round(p.decoteSeul * factor),
-    decoteCouple: Math.round(p.decoteCouple * factor),
-    plafondParentIsole: Math.round(p.plafondParentIsole * factor),
-  };
-}
 
 function buildTranches(seuils: number[]): Tranche[] {
   const limits = [0, ...seuils, Infinity];
-  return TAUX.map((rate, i) => ({
+  return TAUX_IR.map((rate, i) => ({
     min: limits[i],
     max: limits[i + 1],
     rate,
@@ -192,7 +154,7 @@ export default function SimulateurImpot() {
             Simulateur <span style={{ color: "var(--primary)" }}>impôt sur le revenu</span>
           </h1>
           <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Estimez votre impôt sur les revenus {annee} avec le barème officiel. Quotient familial et taux marginal inclus.
+            Estimez votre impôt sur les revenus {annee} avec le {bareme.estime ? "barème estimé (dernier barème officiel revalorisé de 2 % par an)" : "barème officiel"}. Quotient familial et taux marginal inclus.
           </p>
         </div>
       </section>
@@ -472,7 +434,7 @@ export default function SimulateurImpot() {
                 {
                   name: "Saisir votre revenu net imposable",
                   text:
-                    "C'est votre revenu net annuel APRÈS abattement de 10 % (salaires) ou frais réels. Si vous avez votre avis d'imposition, prenez la ligne 'Revenu net imposable'. Sinon, multipliez votre net mensuel par 12 et soustrayez 10 %.",
+                    "C'est votre revenu net annuel APRÈS abattement de 10 % (salaires) ou frais réels. Si vous avez votre avis d'imposition, prenez la ligne 'Revenu net imposable'. Sinon, prenez le cumul « net imposable » de votre bulletin de paie de décembre (il est un peu plus élevé que le net versé, car il inclut la CSG non déductible et la CRDS) et soustrayez 10 %.",
                 },
                 {
                   name: "Renseigner votre situation familiale",
@@ -482,7 +444,7 @@ export default function SimulateurImpot() {
                 {
                   name: "Choisir l'année fiscale",
                   text:
-                    "Sélectionnez l'année de déclaration. Le barème 2026 (revenus 2025) intègre la revalorisation de 0,9 % décidée par la loi de finances pour neutraliser l'inflation. Les seuils des tranches sont relevés chaque année.",
+                    "Sélectionnez l'année des revenus (déclarés l'année suivante). Le barème 2026 (revenus 2025) intègre la revalorisation de 0,9 % décidée par la loi de finances pour neutraliser l'inflation. Les seuils des tranches sont relevés chaque année.",
                 },
                 {
                   name: "Lire le détail par tranche",
@@ -569,7 +531,7 @@ export default function SimulateurImpot() {
                 {
                   question: "Quels revenus déclarer dans le revenu net imposable ?",
                   answer:
-                    "Le revenu net imposable inclut : salaires (après abattement 10 % ou frais réels), pensions de retraite, revenus fonciers (locations), BIC, BNC, dividendes (après abattement 40 % si option barème), plus-values mobilières et immobilières. L'abattement de 10 % sur salaires est compris entre 509 € et 14 555 € par personne sur les revenus 2025.",
+                    "Le revenu net imposable inclut : salaires (après abattement 10 % ou frais réels), pensions de retraite, revenus fonciers (locations), BIC, BNC, dividendes (après abattement 40 % si option barème), plus-values mobilières (les plus-values immobilières sont taxées à part). L'abattement de 10 % sur salaires est compris entre 509 € et 14 555 € par personne sur les revenus 2025.",
                 },
                 {
                   question: "Le simulateur garde-t-il mes données ?",

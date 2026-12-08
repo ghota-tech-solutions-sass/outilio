@@ -191,8 +191,8 @@ export default function AssuranceEmprunteur() {
                 Assurance alternative (délégation)
               </h2>
               <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
-                Taux moyens 2026 pour un non-fumeur sans risque aggravé (indicatif, source comparateurs : Meilleurtaux jusqu’à 59 ans,
-                fourchette relevée par d’autres comparateurs à partir de 60 ans ; non contractuels). Un fumeur paie en moyenne 50 à 100 % de plus.
+                Taux moyens indicatifs 2026 pour un non-fumeur en bonne santé, relevés sur des comparateurs (pas de statistique
+                officielle). Un fumeur paie en moyenne 50 à 100 % de plus.
               </p>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Taux indicatifs par âge">
                 {PRESETS_AGE.map((p) => (
@@ -425,7 +425,7 @@ export default function AssuranceEmprunteur() {
                 {
                   question: "Quelle différence entre taux sur capital initial et sur capital restant dû ?",
                   answer:
-                    "Sur capital initial, la cotisation est calculée une fois pour toutes sur le montant emprunté et reste fixe, même en fin de prêt. Sur capital restant dû, elle est recalculée sur la dette restante et diminue au fil des remboursements. À taux égal, la seconde formule coûte nettement moins cher, mais pas deux fois moins : avec un prêt à intérêts, le capital restant dû baisse lentement au début, si bien que la base CRD revient à environ 55 à 60 % du coût sur capital initial. Exemple : 200 000 € sur 20 ans à 3,69 % avec une assurance à 0,30 % coûtent environ 12 000 € sur capital initial contre environ 6 750 € sur capital restant dû (environ 56 %).",
+                    "Sur capital initial, la cotisation est calculée une fois pour toutes sur le montant emprunté et reste fixe, même en fin de prêt. Sur capital restant dû, elle est recalculée sur la dette restante et diminue au fil des remboursements. À taux égal, la seconde formule coûte un peu plus de la moitié de la première. Exemple : pour 200 000 € sur 20 ans à 3,69 % avec une assurance à 0,30 %, comptez environ 12 000 € sur capital initial contre environ 6 750 € sur capital restant dû.",
                 },
                 {
                   question: "Les taux par âge du simulateur sont-ils garantis ?",

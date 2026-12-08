@@ -152,7 +152,7 @@ export default function CapaciteEmprunt() {
                   ))}
                 </div>
                 <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
-                  Durée maximale HCSF : 25 ans (27 ans avec un différé d’amortissement, dans le neuf ou dans l’ancien avec travaux d’au moins 10 % du coût total ; non simulé ici).
+                  Durée maximale : 25 ans. 27 ans possibles dans le neuf ou l’ancien avec gros travaux (non simulé ici).
                 </p>
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -402,7 +402,7 @@ export default function CapaciteEmprunt() {
                 {
                   name: "Choisir la durée, le taux et l’assurance",
                   text:
-                    "Sélectionnez 15, 20 ou 25 ans : le taux se cale sur la moyenne constatée en novembre 2026 (Observatoire Crédit Logement/CSA, novembre 2026 : 3,44 % sur 15 ans, 3,69 % sur 20 ans, 3,72 % sur 25 ans), que vous pouvez remplacer par le taux proposé par votre banque. Ajoutez le taux annuel de l’assurance emprunteur.",
+                    "Sélectionnez 15, 20 ou 25 ans : le taux se cale sur la moyenne de novembre 2026 (3,44 %, 3,69 % et 3,72 % selon l’Observatoire Crédit Logement/CSA). Remplacez-le par le taux proposé par votre banque, puis ajoutez le taux annuel de l’assurance emprunteur.",
                 },
                 {
                   name: "Lire le résultat et comparer",

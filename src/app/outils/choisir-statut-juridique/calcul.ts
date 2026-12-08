@@ -159,16 +159,22 @@ export function calcIS(benefice: number): number {
  * Revenu imposable : la CSG non déductible (2,4 %) et la CRDS (0,5 %) sont réintégrées.
  * https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
  *  - Salaire (président de SASU) : assiette = 98,25 % du brut, puis abattement de 10 %.
- *  - TNS (gérant d'EURL, EI au réel) : hypothèse simplificatrice, assiette = rémunération +
- *    cotisations obligatoires (sans abattement de 1,75 %) ; les ajustements d'assiette propres
- *    aux TNS ne sont pas modélisés. Abattement de 10 % pour la rémunération de gérant (art. 62).
+ *  - TNS (gérant d'EURL, EI au réel) : depuis les revenus 2025 (réforme de l'assiette sociale),
+ *    l'assiette de la CSG/CRDS est la rémunération + cotisations, après un abattement forfaitaire
+ *    de 26 % : https://www.impots.gouv.fr/la-reforme-de-lassiette-sociale. Les bornes minimale et
+ *    maximale de cet abattement ne sont pas modélisées (estimation). Abattement de 10 % pour la
+ *    rémunération de gérant (art. 62), appliqué par l'appelant.
  */
+const ABATTEMENT_ASSIETTE_TNS = 0.26;
 export const CSG_CRDS_NON_DEDUCTIBLE = 0.024 + 0.005;
 export function imposableSalaire(netSalaire: number, brut: number): number {
   return Math.max(0, (netSalaire + brut * 0.9825 * CSG_CRDS_NON_DEDUCTIBLE) * 0.9);
 }
 export function imposableTNS(remunerationNette: number, cotisations: number): number {
-  return Math.max(0, remunerationNette + (remunerationNette + cotisations) * CSG_CRDS_NON_DEDUCTIBLE);
+  return Math.max(
+    0,
+    remunerationNette + (remunerationNette + cotisations) * (1 - ABATTEMENT_ASSIETTE_TNS) * CSG_CRDS_NON_DEDUCTIBLE,
+  );
 }
 
 function trimestres(base: number): number {
@@ -283,7 +289,8 @@ export function calcEI(i: Inputs): ResultatStatut {
   // Cotisations TNS modélisées comme TAUX_TNS du revenu net : cotis = B × t / (1 + t)
   const cotisations = Math.max(0, beneficeAvantCotis) * (TAUX_TNS / (1 + TAUX_TNS));
   const revenuPro = beneficeAvantCotis - cotisations;
-  const ir = calcIR(imposableTNS(Math.max(0, revenuPro), cotisations), i.parts, i.couple, i.parentIsole);
+  const beneficeImposable = imposableTNS(Math.max(0, revenuPro), cotisations);
+  const ir = calcIR(beneficeImposable, i.parts, i.couple, i.parentIsole);
   const net = revenuPro - ir;
   return {
     key: "ei",
@@ -305,7 +312,7 @@ export function calcEI(i: Inputs): ResultatStatut {
     trimestresRetraite: trimestres(Math.max(0, revenuPro)),
     taxePuma: 0,
     dividendesSoumisTNS: 0,
-    detail: [["Bénéfice imposable", revenuPro]],
+    detail: [["Bénéfice imposable", beneficeImposable]],
   };
 }
 

@@ -115,6 +115,9 @@ export default function CalculateurInflation() {
                   </select>
                 </div>
               </div>
+              {!result && (
+                <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>Saisissez un montant supérieur à 0.</p>
+              )}
             </div>
 
             {result && (
@@ -129,11 +132,11 @@ export default function CalculateurInflation() {
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Inflation cumulée {result.yDebut}-{result.yFin}</p>
-                    <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>{result.variation >= 0 ? "+" : ""}{result.variation.toFixed(1)}%</p>
+                    <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>{result.variation >= 0 ? "+" : ""}{result.variation.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %</p>
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux annuel moyen {result.yDebut}-{result.yFin}</p>
-                    <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.tauxAnnuelMoyen.toFixed(2)}%</p>
+                    <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.tauxAnnuelMoyen.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %</p>
                   </div>
                 </div>
 
@@ -172,7 +175,7 @@ export default function CalculateurInflation() {
                 {
                   name: "Saisir le montant historique",
                   text:
-                    "Renseignez la somme en euros (ou anciennement francs convertis) telle qu'elle existait à son année d'origine. Exemple : 1 000 € en 2000, ou un salaire de 1 500 € en 1995. Pour des francs convertis, utilisez le taux fixe 1 € = 6,55957 FRF (loi du 16 mai 1997).",
+                    "Renseignez la somme en euros (ou anciennement francs convertis) telle qu'elle existait à son année d'origine. Exemple : 1 000 € en 2000, ou un salaire de 1 500 € en 1995. Pour des francs convertis, utilisez le taux fixe 1 € = 6,55957 F (règlement (CE) n° 2866/98 du Conseil du 31 décembre 1998).",
                 },
                 {
                   name: "Choisir les deux années à comparer",
@@ -216,8 +219,8 @@ export default function CalculateurInflation() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     10 000 € placés en 2010 sur un compte courant non rémunéré valent en 2025
-                    environ 7 820 € de pouvoir d&apos;achat (perte 21,8 pourcent). Sur Livret
-                    A à 1,5 pourcent moyen sur la période : 12 500 € nominaux mais 9 800 €
+                    environ 7 820 € de pouvoir d&apos;achat (perte 21,8 %). Sur Livret
+                    A à 1,5 % moyen sur la période : 12 500 € nominaux mais 9 800 €
                     en pouvoir d&apos;achat réel. L&apos;inflation grignote silencieusement.
                   </p>
                 </div>
@@ -228,7 +231,7 @@ export default function CalculateurInflation() {
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Un loyer révisable à la date anniversaire selon l&apos;IRL (Indice de
                     Référence des Loyers, art. 17-1 loi du 6 juillet 1989) : l&apos;IRL du T2 2024 a
-                    augmenté de 3,26 pourcent sur un an, donc un loyer de 850 € passe à 877,71 €.
+                    augmenté de 3,26 % sur un an, donc un loyer de 850 € passe à 877,71 €.
                     Pareil pour pensions alimentaires indexées par jugement.
                   </p>
                 </div>
@@ -237,8 +240,8 @@ export default function CalculateurInflation() {
                     Négociation salariale annuelle
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Avec 5,2 pourcent d&apos;inflation en 2022 et 4,9 pourcent en 2023, un salaire
-                    inchangé a perdu environ 9 pourcent de pouvoir d&apos;achat sur deux ans.
+                    Avec 5,2 % d&apos;inflation en 2022 et 4,9 % en 2023, un salaire
+                    inchangé a perdu environ 9 % de pouvoir d&apos;achat sur deux ans.
                     Lors de l&apos;entretien annuel, c&apos;est l&apos;argument froid : sans
                     augmentation au moins égale à l&apos;inflation, votre revenu réel baisse.
                     Le SMIC, lui, est revalorisé automatiquement par mécanisme légal.
@@ -271,14 +274,14 @@ export default function CalculateurInflation() {
                   <strong>IPC harmonisé (IPCH).</strong> Variante européenne (Eurostat) avec
                   périmètre légèrement différent (ex : exclut certains produits) pour permettre
                   les comparaisons entre pays UE. La BCE pilote sa politique monétaire sur
-                  l&apos;IPCH zone euro, avec une cible de 2 pourcent par an à moyen terme.
+                  l&apos;IPCH zone euro, avec une cible de 2 % par an à moyen terme.
                 </p>
                 <p>
                   <strong>IRL (Indice de Référence des Loyers).</strong> Calculé par
                   l&apos;INSEE chaque trimestre depuis 2008 (art. 17-1 loi du 6 juillet 1989).
                   C&apos;est la moyenne sur 12 mois de l&apos;IPC hors tabac et hors loyers.
                   Sert exclusivement à la révision annuelle des loyers d&apos;habitation.
-                  Plafonné à +3,5 pourcent de l&apos;été 2022 (bouclier loyer) jusqu&apos;au
+                  Plafonné à +3,5 % de l&apos;été 2022 (bouclier loyer) jusqu&apos;au
                   1er trimestre 2024, mais ce plafonnement n&apos;est pas reconduit automatiquement.
                 </p>
                 <p>
@@ -291,9 +294,9 @@ export default function CalculateurInflation() {
                 </p>
                 <p>
                   <strong>Inflation 2022-2025 : retour brutal.</strong> Après 20 ans entre 0,5
-                  et 2 pourcent, l&apos;inflation française (IPC INSEE, moyenne annuelle) a atteint
-                  5,2 pourcent en 2022 et 4,9 pourcent en 2023 (énergie + alimentation). Retour à
-                  2,0 pourcent en 2024 puis 0,9 pourcent en 2025. Pour mémoire, la poussée 1973-1985 atteignait 10-15 pourcent par
+                  et 2 %, l&apos;inflation française (IPC INSEE, moyenne annuelle) a atteint
+                  5,2 % en 2022 et 4,9 % en 2023 (énergie + alimentation). Retour à
+                  2,0 % en 2024 puis 0,9 % en 2025. Pour mémoire, la poussée 1973-1985 atteignait 10-15 % par
                   an, lien avec les chocs pétroliers. La France a connu une désinflation
                   réussie 1985-2000 grâce à l&apos;ancrage allemand et la convergence euro.
                 </p>
@@ -306,7 +309,7 @@ export default function CalculateurInflation() {
                 {
                   question: "Combien valent 1 000 € de l'an 2000 aujourd'hui ?",
                   answer:
-                    "Environ 1 520 € en 2025, soit une inflation cumulée d'environ 52 pourcent sur 25 ans (taux annuel moyen 1,7 pourcent). Il faut donc 1 520 € aujourd'hui pour acheter ce que 1 000 € permettaient en 2000. C'est aussi pourquoi un salaire stagnant à 2 000 € depuis 2010 représente une perte de pouvoir d'achat réelle d'environ 22 pourcent en 2025.",
+                    "Environ 1 520 € en 2025, soit une inflation cumulée d'environ 52 % sur 25 ans (taux annuel moyen 1,7 %). Il faut donc 1 520 € aujourd'hui pour acheter ce que 1 000 € permettaient en 2000. C'est aussi pourquoi un salaire stagnant à 2 000 € depuis 2010 représente une perte de pouvoir d'achat réelle d'environ 22 % en 2025.",
                 },
                 {
                   question: "Qu'est-ce que l'IPC et comment est-il calculé ?",
@@ -321,22 +324,22 @@ export default function CalculateurInflation() {
                 {
                   question: "Comment l'IRL revalorise-t-il les loyers ?",
                   answer:
-                    "L'IRL (Indice de Référence des Loyers, art. 17-1 loi du 6 juillet 1989) est publié chaque trimestre par l'INSEE. C'est la moyenne sur 12 mois de l'IPC hors tabac et hors loyers. La revalorisation annuelle d'un loyer s'effectue à la date d'anniversaire du bail, en multipliant le loyer par (IRL nouveau / IRL ancien). Plafonné à +3,5 pourcent par le bouclier loyer 2022-2024 (non reconduit automatiquement ensuite).",
+                    "L'IRL (Indice de Référence des Loyers, art. 17-1 loi du 6 juillet 1989) est publié chaque trimestre par l'INSEE. C'est la moyenne sur 12 mois de l'IPC hors tabac et hors loyers. La revalorisation annuelle d'un loyer s'effectue à la date d'anniversaire du bail, en multipliant le loyer par (IRL nouveau / IRL ancien). Plafonné à +3,5 % par le bouclier loyer 2022-2024 (non reconduit automatiquement ensuite).",
                 },
                 {
                   question: "Comment différencier inflation, déflation et désinflation ?",
                   answer:
-                    "Inflation : hausse générale des prix sur la durée (cas français courant). Déflation : baisse générale des prix (Japon années 1990-2000, périodes 1929-1932 USA). Désinflation : ralentissement du rythme d'inflation (ex : passage de 4,9 pourcent en 2023 à 2,0 pourcent en 2024 = désinflation). La déflation est considérée dangereuse car elle décourage la consommation immédiate et alourdit la dette réelle.",
+                    "Inflation : hausse générale des prix sur la durée (cas français courant). Déflation : baisse générale des prix (Japon années 1990-2000, périodes 1929-1932 USA). Désinflation : ralentissement du rythme d'inflation (ex : passage de 4,9 % en 2023 à 2,0 % en 2024 = désinflation). La déflation est considérée dangereuse car elle décourage la consommation immédiate et alourdit la dette réelle.",
                 },
                 {
                   question: "Quelle est la différence entre IPC et IPC harmonisé (IPCH) ?",
                   answer:
-                    "L'IPC est l'indice national français. L'IPCH (IPC harmonisé) est calculé selon une méthodologie commune Eurostat permettant les comparaisons entre pays UE. Différences principales : pondérations différentes, dépenses de santé mesurées nettes des remboursements, traitement différent de certains services. La BCE pilote sa politique monétaire (taux directeurs) sur l'IPCH zone euro avec une cible 2 pourcent par an à moyen terme.",
+                    "L'IPC est l'indice national français. L'IPCH (IPC harmonisé) est calculé selon une méthodologie commune Eurostat permettant les comparaisons entre pays UE. Différences principales : pondérations différentes, dépenses de santé mesurées nettes des remboursements, traitement différent de certains services. La BCE pilote sa politique monétaire (taux directeurs) sur l'IPCH zone euro avec une cible 2 % par an à moyen terme.",
                 },
                 {
                   question: "Comment protéger mon épargne contre l'inflation ?",
                   answer:
-                    "Livret A et LDDS sont indexés sur la moyenne de l'inflation hors tabac et du taux monétaire €STR (formule révisée semestriellement) : protection partielle. LEP : taux historiquement le plus réactif. Obligations indexées inflation (OAT-i) : protection nominale exacte mais rendement réel faible. Actions monde via PEA / ETF : sur très long terme (15-20 ans +), battent l'inflation de 4-5 pourcent par an réels. Or et immobilier : protections traditionnelles, plus volatiles.",
+                    "Livret A et LDDS sont indexés sur la moyenne de l'inflation hors tabac et du taux monétaire €STR (formule révisée semestriellement) : protection partielle. LEP : taux historiquement le plus réactif. Obligations indexées inflation (OAT-i) : protection nominale exacte mais rendement réel faible. Actions monde via PEA / ETF : sur très long terme (15-20 ans +), battent l'inflation de 4-5 % par an réels. Or et immobilier : protections traditionnelles, plus volatiles.",
                 },
               ]}
             />
@@ -348,12 +351,12 @@ export default function CalculateurInflation() {
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Inflation par décennie</h3>
               <div className="mt-3 space-y-2">
                 {[
-                  { periode: "1970-1980", taux: "~9.6%/an" },
-                  { periode: "1980-1990", taux: "~6%/an" },
-                  { periode: "1990-2000", taux: "~1.7%/an" },
-                  { periode: "2000-2010", taux: "~1.7%/an" },
-                  { periode: "2010-2020", taux: "~1.0%/an" },
-                  { periode: "2020-2025", taux: "~2.9%/an" },
+                  { periode: "1970-1980", taux: "~9,6 %/an" },
+                  { periode: "1980-1990", taux: "~6,3 %/an" },
+                  { periode: "1990-2000", taux: "~1,7 %/an" },
+                  { periode: "2000-2010", taux: "~1,7 %/an" },
+                  { periode: "2010-2020", taux: "~1,0 %/an" },
+                  { periode: "2020-2025", taux: "~2,9 %/an" },
                 ].map((d) => (
                   <div key={d.periode} className="flex items-center justify-between rounded-xl px-3 py-2" style={{ background: "var(--surface-alt)" }}>
                     <span className="text-xs font-semibold">{d.periode}</span>

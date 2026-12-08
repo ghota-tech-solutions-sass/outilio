@@ -84,7 +84,7 @@ const BAREME_GELE_2023: BaremeSet = {
 const toAnnee = (annee: number, estime: boolean, b: BaremeSet): BaremeAnnee => ({
   annee,
   label: estime
-    ? `Revenus ${annee} (déclaration ${annee + 1}) : barème non publié, barème ${annee - 1} repris à titre indicatif`
+    ? `Revenus ${annee} (déclaration ${annee + 1}) – provisoire`
     : `Revenus ${annee} (déclaration ${annee + 1})`,
   estime,
   vehicules: [b.voitures, b.motos, b.cyclomoteurs],
@@ -131,8 +131,8 @@ function calculerFrais(
   const montant = distance * coef + constante;
   const majorationElec = montant - montantBase;
   const formule = constante > 0
-    ? `(${distance.toLocaleString("fr-FR")} x ${coef}) + ${constante.toLocaleString("fr-FR")}`
-    : `${distance.toLocaleString("fr-FR")} x ${coef}`;
+    ? `(${distance.toLocaleString("fr-FR")} x ${coef.toLocaleString("fr-FR", { minimumFractionDigits: 3 })}) + ${constante.toLocaleString("fr-FR")}`
+    : `${distance.toLocaleString("fr-FR")} x ${coef.toLocaleString("fr-FR", { minimumFractionDigits: 3 })}`;
 
   return { montant, formule, trancheLabel, coef, constante, majorationElec };
 }
@@ -300,7 +300,7 @@ export default function CalculateurFraisKilometriques() {
                 >
                   <div>
                     <p className="text-sm font-semibold">Véhicule 100% électrique</p>
-                    <p className="text-xs" style={{ color: "var(--muted)" }}>Barème électrique officiel (+20%, coefficients arrondis)</p>
+                    <p className="text-xs" style={{ color: "var(--muted)" }}>Barème officiel majoré de 20 %</p>
                   </div>
                   <button
                     onClick={() => setElectrique(!electrique)}
@@ -352,7 +352,7 @@ export default function CalculateurFraisKilometriques() {
                     </div>
                     {electrique && (
                       <div className="flex items-center justify-between rounded-xl px-4 py-3" style={{ background: "rgba(13,79,60,0.08)" }}>
-                        <span className="text-xs font-semibold" style={{ color: "var(--primary)" }}>Majoration électrique (barème électrique, ≈ +20%)</span>
+                        <span className="text-xs font-semibold" style={{ color: "var(--primary)" }}>Majoration véhicule électrique (+20 %)</span>
                         <span className="text-sm font-bold" style={{ color: "var(--primary)" }}>+ {fmt(result.majorationElec)} &euro;</span>
                       </div>
                     )}
@@ -401,8 +401,8 @@ export default function CalculateurFraisKilometriques() {
                           {tranches.map((t, j) => (
                             <td key={j} className="py-3 text-right text-xs">
                               {t.constante > 0
-                                ? <span>d &times; {t.coef} + {t.constante.toLocaleString("fr-FR")}</span>
-                                : <span>d &times; {t.coef}</span>
+                                ? <span>d &times; {t.coef.toLocaleString("fr-FR", { minimumFractionDigits: 3 })} + {t.constante.toLocaleString("fr-FR")}</span>
+                                : <span>d &times; {t.coef.toLocaleString("fr-FR", { minimumFractionDigits: 3 })}</span>
                               }
                             </td>
                           ))}
@@ -414,7 +414,7 @@ export default function CalculateurFraisKilometriques() {
               </div>
               {bareme.estime && (
                 <p className="mt-3 text-xs" style={{ color: "var(--accent)" }}>
-                  * Barème des revenus {annee} non publié à ce jour : les valeurs affichées sont celles du barème des revenus {annee - 1}, reprises à titre indicatif (barème inchangé depuis 2023).
+                  Le barème des revenus {annee} n&apos;est pas encore publié. Ce sont les valeurs {annee - 1} (inchangées depuis 2023), données à titre indicatif.
                 </p>
               )}
             </div>
@@ -453,7 +453,7 @@ export default function CalculateurFraisKilometriques() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <li>Puissance fiscale : rubrique <strong className="text-[var(--foreground)]">P.6</strong> de la carte grise</li>
-                <li>Trajet domicile-travail : déduction limitée aux <strong className="text-[var(--foreground)]">40 premiers km</strong> par trajet (un aller-retour quotidien), sauf justification</li>
+                <li>Trajet domicile-travail : <strong className="text-[var(--foreground)]">40 km maximum</strong> par trajet (80 km aller-retour par jour), sauf situation particulière à justifier</li>
                 <li>Péages et parking : <strong className="text-[var(--foreground)]">en plus</strong> du barème</li>
                 <li>Électrique : barème majoré de <strong className="text-[var(--foreground)]">+20%</strong> (coefficients officiels arrondis)</li>
               </ul>
