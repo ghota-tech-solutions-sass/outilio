@@ -24,10 +24,15 @@ export default function CalculateurPret() {
   const [apport, setApport] = useState("20000");
   const [tauxAssurance, setTauxAssurance] = useState("0.34");
 
+  const dureeNum = parseFloat(duree);
+  // Duree en annees, decimales acceptees (12,5 ans = 150 mois) ; vide ou 0 : pas de calcul
+  const nbMois = Number.isFinite(dureeNum) && dureeNum > 0 ? Math.round(dureeNum * 12) : 0;
+  const empruntSaisi = (parseFloat(capital) || 0) - (parseFloat(apport) || 0);
+
   const result = useMemo(() => {
-    const c = (parseFloat(capital) || 0) - (parseFloat(apport) || 0);
+    const c = empruntSaisi;
     const r = (parseFloat(taux) || 0) / 100 / 12;
-    const n = (parseFloat(duree) || 1) * 12;
+    const n = nbMois;
     if (c <= 0 || r < 0 || n <= 0) return null;
 
     // Taux a 0 % : remboursement lineaire du capital
@@ -38,29 +43,26 @@ export default function CalculateurPret() {
     const interetsTotal = coutTotal - c;
     const coutAssuranceTotal = assuranceMensuelle * n;
 
+    // Tableau annuel construit mois par mois sur les n mensualites (derniere annee partielle si besoin)
     const annualSummary: { year: number; capital: number; interets: number; restant: number }[] = [];
     let restant = c;
-    for (let y = 1; y <= parseFloat(duree); y++) {
-      let capitalAn = 0;
-      let interetsAn = 0;
-      for (let m = 0; m < 12; m++) {
-        const interet = restant * r;
-        // L'assurance ne rembourse pas de capital : on amortit avec la mensualite hors assurance
-        const capitalM = mensualiteHorsAssurance - interet;
-        capitalAn += capitalM;
-        interetsAn += interet;
-        restant -= capitalM;
+    for (let m = 1; m <= n; m++) {
+      const interet = restant * r;
+      // L'assurance ne rembourse pas de capital : on amortit avec la mensualite hors assurance
+      const capitalM = mensualiteHorsAssurance - interet;
+      restant -= capitalM;
+      const year = Math.ceil(m / 12);
+      if (annualSummary.length < year) {
+        annualSummary.push({ year, capital: 0, interets: 0, restant: 0 });
       }
-      annualSummary.push({
-        year: y,
-        capital: capitalAn,
-        interets: interetsAn,
-        restant: Math.max(0, restant),
-      });
+      const row = annualSummary[year - 1];
+      row.capital += capitalM;
+      row.interets += interet;
+      row.restant = Math.max(0, restant);
     }
 
     return { mensualite, mensualiteHorsAssurance, assuranceMensuelle, coutTotal, interetsTotal, coutAssuranceTotal, emprunt: c, annualSummary };
-  }, [capital, taux, duree, apport, tauxAssurance]);
+  }, [empruntSaisi, taux, nbMois, tauxAssurance]);
 
   const fmt = (n: number) =>
     n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -153,6 +155,18 @@ export default function CalculateurPret() {
               </div>
             </div>
 
+            {!result && (
+              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <p style={{ color: "var(--muted)" }}>
+                  {nbMois <= 0
+                    ? "Indiquez une durée de prêt supérieure à 0 (en années, par exemple 20)."
+                    : empruntSaisi <= 0
+                      ? "L'apport couvre le prix du bien : aucun montant à emprunter."
+                      : "Vérifiez le taux d'intérêt saisi."}
+                </p>
+              </div>
+            )}
+
             {result && (
               <>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -180,7 +194,7 @@ export default function CalculateurPret() {
                       <Row label="Intérêts totaux" value={`${fmt(result.interetsTotal)} €`} sub dotColor="#dc2626" />
                       <Row label="Assurance totale" value={`${fmt(result.coutAssuranceTotal)} €`} sub dotColor="#e8963e" />
                       <Row
-                        label="Coût total du crédit"
+                        label="Montant total remboursé"
                         value={`${fmt(result.emprunt + result.interetsTotal + result.coutAssuranceTotal)} €`}
                         highlight
                         primary
@@ -305,7 +319,7 @@ export default function CalculateurPret() {
                 {
                   name: "Saisir le taux d'intérêt et la durée",
                   text:
-                    "Renseignez le taux nominal annuel (hors assurance). En 2026, les taux moyens varient de 3,1 % sur 15 ans à 3,6 % sur 25 ans selon Observatoire Crédit Logement / CSA. La durée maximale autorisée par le HCSF est de 25 ans (27 ans dans le neuf avec différé de 2 ans).",
+                    "Renseignez le taux nominal annuel (hors assurance). Taux moyens constatés en novembre 2026 : 3,44 % sur 15 ans, 3,69 % sur 20 ans et 3,72 % sur 25 ans (Observatoire Crédit Logement/CSA, novembre 2026). La durée maximale autorisée par le HCSF est de 25 ans, portée à 27 ans avec un différé d'amortissement de 2 ans au plus (achat dans le neuf, construction, ou ancien avec travaux représentant au moins 10 % du coût total de l'opération).",
                 },
                 {
                   name: "Ajouter l'assurance emprunteur",
@@ -315,7 +329,7 @@ export default function CalculateurPret() {
                 {
                   name: "Analyser le tableau d'amortissement",
                   text:
-                    "Le tableau détaille année par année la part capital remboursée et la part intérêts. Sur les premières années, plus de la moitié de chaque mensualité va aux intérêts. C'est pourquoi un remboursement anticipé avant la moitié du prêt réduit fortement le coût total.",
+                    "Le tableau détaille année par année la part capital remboursée et la part intérêts. Les intérêts pèsent le plus en début de prêt, puis leur part diminue à chaque échéance : avec 3,72 % sur 25 ans, ils représentent environ 60 % de la première mensualité, contre environ 40 % à 3,44 % sur 15 ans. C'est pourquoi un remboursement anticipé en début de prêt réduit fortement le coût total.",
                 },
               ]}
             />
@@ -331,7 +345,7 @@ export default function CalculateurPret() {
                 Profils types et cas d&apos;usage
               </h2>
               <p className="mt-2" style={{ color: "var(--muted)" }}>
-                Les ordres de grandeur ci-dessous reposent sur les taux moyens 2026 et la règle HCSF de 35 %
+                Les ordres de grandeur ci-dessous reposent sur les taux moyens de novembre 2026 (Observatoire Crédit Logement/CSA) et la règle HCSF de 35 %
                 d&apos;endettement maximum.
               </p>
 
@@ -341,9 +355,9 @@ export default function CalculateurPret() {
                     Primo-accédant - couple, 35 ans
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Revenu net mensuel cumulé 4 500 €. Capacité d&apos;emprunt théorique : ~300 000 € sur
-                    25 ans à 3,55 % avec assurance 0,30 %. Avec un apport de 30 000 €, viser un bien autour
-                    de 330 000 € frais inclus. Pensez au PTZ 2026.
+                    Revenu net mensuel cumulé 4 500 €. Capacité d&apos;emprunt théorique : ~293 000 € sur
+                    25 ans à 3,72 % avec assurance 0,30 %. Avec un apport de 30 000 €, viser un bien autour
+                    de 323 000 € frais inclus. Pensez au PTZ 2026.
                   </p>
                 </div>
                 <div className="rounded-lg border p-4" style={{ borderColor: "var(--border)" }}>
@@ -394,9 +408,10 @@ export default function CalculateurPret() {
                 <p>
                   <strong>La règle HCSF.</strong> Depuis janvier 2022, le Haut Conseil de Stabilité
                   Financière impose deux règles aux banques : un taux d&apos;endettement maximum de 35 %
-                  (assurance comprise) et une durée maximale de 25 ans (27 ans dans le neuf si différé).
-                  Les banques peuvent y déroger pour 20 % de leur production, en priorité primo-accédants
-                  et résidence principale.
+                  (assurance comprise) et une durée maximale de 25 ans (27 ans avec un différé d&apos;amortissement,
+                  dans le neuf ou dans l&apos;ancien avec travaux d&apos;au moins 10 % du coût total).
+                  Les banques peuvent y déroger pour 20 % de leur production : au moins 80 % de cette marge est
+                  réservée à l&apos;achat de la résidence principale, et au moins 30 % aux primo-accédants.
                 </p>
                 <p>
                   <strong>TAEG vs taux nominal.</strong> Le taux que vous saisissez ici est le taux nominal.
@@ -435,7 +450,7 @@ export default function CalculateurPret() {
                 {
                   question: "Quel salaire pour emprunter 200 000 € sur 20 ans en 2026 ?",
                   answer:
-                    "À 3,4 % sur 20 ans avec une assurance 0,30 %, la mensualité est d'environ 1 200 €. Avec la règle HCSF de 35 % d'endettement, le revenu net mensuel nécessaire est d'environ 3 430 € (1 200 / 0,35).",
+                    "À 3,69 % sur 20 ans (taux moyen de novembre 2026, Observatoire Crédit Logement/CSA) avec une assurance 0,30 %, la mensualité est d'environ 1 230 €. Avec la règle HCSF de 35 % d'endettement, le revenu net mensuel nécessaire est d'environ 3 510 € (1 230 / 0,35).",
                 },
                 {
                   question: "Le simulateur prend-il en compte les frais de notaire ?",
@@ -450,7 +465,7 @@ export default function CalculateurPret() {
                 {
                   question: "Puis-je rembourser par anticipation sans frais ?",
                   answer:
-                    "Le Code de la consommation autorise des Indemnités de Remboursement Anticipé (IRA) plafonnées à 6 mois d'intérêts ou 3 % du capital restant. Beaucoup de banques négocient une exonération en cas de mobilité professionnelle ou de chômage. Vérifiez la clause IRA dans votre offre.",
+                    "Le Code de la consommation autorise des Indemnités de Remboursement Anticipé (IRA), plafonnées au plus faible de deux montants : 6 mois d'intérêts sur le capital remboursé et 3 % du capital restant dû avant le remboursement. Elles ne sont pas dues si le remboursement fait suite à la vente du logement consécutive à un changement de lieu de travail, à la cessation forcée de l'activité professionnelle ou au décès de l'emprunteur ou de son conjoint (art. L313-47 à L313-49 du Code de la consommation). Hors de ces cas, une exonération peut se négocier : vérifiez la clause IRA de votre offre.",
                 },
                 {
                   question: "L'assurance emprunteur est-elle obligatoire ?",
@@ -480,9 +495,9 @@ export default function CalculateurPret() {
               <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>Repères 2026</h3>
               <ul className="mt-2 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <li>Endettement max HCSF : 35 % (assurance comprise)</li>
-                <li>Durée max : 25 ans (27 ans neuf avec différé)</li>
+                <li>Durée max : 25 ans (27 ans avec différé : neuf, ou ancien avec travaux ≥ 10 %)</li>
                 <li>Apport recommandé : 10 à 20 % du prix</li>
-                <li>Taux moyen 20 ans : 3,4 à 3,6 %</li>
+                <li>Taux moyens nov. 2026 : 3,44 % (15 ans), 3,69 % (20 ans), 3,72 % (25 ans), source Observatoire Crédit Logement/CSA</li>
                 <li>Assurance moyenne : 0,15 à 0,55 % / an</li>
               </ul>
             </div>

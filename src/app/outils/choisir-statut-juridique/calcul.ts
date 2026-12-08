@@ -155,6 +155,22 @@ export function calcIS(benefice: number): number {
   return IS_SEUIL_REDUIT * IS_TAUX_REDUIT + (benefice - IS_SEUIL_REDUIT) * IS_TAUX_NORMAL;
 }
 
+/*
+ * Revenu imposable : la CSG non déductible (2,4 %) et la CRDS (0,5 %) sont réintégrées.
+ * https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
+ *  - Salaire (président de SASU) : assiette = 98,25 % du brut, puis abattement de 10 %.
+ *  - TNS (gérant d'EURL, EI au réel) : hypothèse simplificatrice, assiette = rémunération +
+ *    cotisations obligatoires (sans abattement de 1,75 %) ; les ajustements d'assiette propres
+ *    aux TNS ne sont pas modélisés. Abattement de 10 % pour la rémunération de gérant (art. 62).
+ */
+export const CSG_CRDS_NON_DEDUCTIBLE = 0.024 + 0.005;
+export function imposableSalaire(netSalaire: number, brut: number): number {
+  return Math.max(0, (netSalaire + brut * 0.9825 * CSG_CRDS_NON_DEDUCTIBLE) * 0.9);
+}
+export function imposableTNS(remunerationNette: number, cotisations: number): number {
+  return Math.max(0, remunerationNette + (remunerationNette + cotisations) * CSG_CRDS_NON_DEDUCTIBLE);
+}
+
 function trimestres(base: number): number {
   return Math.max(0, Math.min(4, Math.floor(base / SEUIL_TRIMESTRE_2026)));
 }
@@ -250,6 +266,7 @@ export function calcMicro(i: Inputs): ResultatStatut {
     dividendesNets: 0,
     netAnnuel: net,
     netMensuel: net / 12,
+    // Indicatif : en micro, la validation dépend en réalité de seuils de CA propres à chaque activité
     trimestresRetraite: trimestres(revenuImposable),
     taxePuma: 0,
     dividendesSoumisTNS: 0,
@@ -266,7 +283,7 @@ export function calcEI(i: Inputs): ResultatStatut {
   // Cotisations TNS modélisées comme TAUX_TNS du revenu net : cotis = B × t / (1 + t)
   const cotisations = Math.max(0, beneficeAvantCotis) * (TAUX_TNS / (1 + TAUX_TNS));
   const revenuPro = beneficeAvantCotis - cotisations;
-  const ir = calcIR(Math.max(0, revenuPro), i.parts, i.couple, i.parentIsole);
+  const ir = calcIR(imposableTNS(Math.max(0, revenuPro), cotisations), i.parts, i.couple, i.parentIsole);
   const net = revenuPro - ir;
   return {
     key: "ei",
@@ -310,7 +327,7 @@ export function calcEURL(i: Inputs, pct = i.pctRemuneration): ResultatStatut {
   const irDividendesAuDela = partAuDela * PFU_PART_IR;
   const prelevementsDividendes = pfu + cotisDividendes + irDividendesAuDela;
   const dividendesNets = dividendesBruts - prelevementsDividendes;
-  const ir = calcIR(remuneration * 0.9, i.parts, i.couple, i.parentIsole);
+  const ir = calcIR(imposableTNS(remuneration, cotisRemu) * 0.9, i.parts, i.couple, i.parentIsole);
   const net = remuneration - ir + dividendesNets;
   return {
     key: "eurl",
@@ -355,10 +372,11 @@ export function calcSASU(i: Inputs, pct = i.pctRemuneration): ResultatStatut {
   const seuilPuma = PASS_2026 * 0.2;
   const taxePuma =
     brut < seuilPuma
-      ? 0.065 * Math.max(0, dividendesBruts - PASS_2026 * 0.5) * (1 - brut / seuilPuma)
+      ? // Art. D380-1 CSS : revenus du capital retenus dans la limite de 8 PASS ; R = salaire brut (simplification)
+        0.065 * Math.max(0, Math.min(dividendesBruts, 8 * PASS_2026) - PASS_2026 * 0.5) * (1 - brut / seuilPuma)
       : 0;
   const dividendesNets = dividendesBruts - pfu - taxePuma;
-  const ir = calcIR(netSalaire * 0.9, i.parts, i.couple, i.parentIsole);
+  const ir = calcIR(imposableSalaire(netSalaire, brut), i.parts, i.couple, i.parentIsole);
   const net = netSalaire - ir + dividendesNets;
   return {
     key: "sasu",
@@ -522,7 +540,7 @@ export function comparer(i: Inputs): { resultats: Record<StatutKey, ResultatStat
   if (i.associes && (statut === "sasu" || statut === "eurl"))
     vigilance.push("Avec des associés, il s'agira d'une SAS (ou d'une SARL) pluripersonnelle : rédigez un pacte d'associés.");
   if (r.trimestresRetraite < 4)
-    vigilance.push(`Seulement ${r.trimestresRetraite} trimestre(s) de retraite validé(s) avec ces hypothèses (seuil 2026 : ${fmtEur(SEUIL_TRIMESTRE_2026)} par trimestre).`);
+    vigilance.push(`Seulement ${r.trimestresRetraite} trimestre(s) de retraite validé(s) avec ces hypothèses (seuil 2026 : ${fmtEur(SEUIL_TRIMESTRE_2026)} par trimestre)${statut === "micro" ? " ; en micro-entreprise, estimation indicative : la validation dépend de seuils de chiffre d'affaires propres à chaque activité" : ""}.`);
 
   return { resultats, reco: { statut, scores, raisons, vigilance } };
 }

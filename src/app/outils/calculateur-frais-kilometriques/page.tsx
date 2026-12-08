@@ -18,6 +18,8 @@ type BaremePuissance = {
   label: string;
   /** [tranche1, tranche2, tranche3] */
   tranches: [BaremeEntry, BaremeEntry, BaremeEntry];
+  /** bareme officiel des vehicules 100 % electriques (majoration de 20 % arrondie) */
+  tranchesElec: [BaremeEntry, BaremeEntry, BaremeEntry];
 };
 
 type BaremeVehicule = {
@@ -35,132 +37,65 @@ type BaremeAnnee = {
   vehicules: BaremeVehicule[];
 };
 
-/* ─────────── Baremes officiels par annee ─────────── */
-// Source : service-public.gouv.fr, legisocial.fr
-// Bareme fixe par l'arrete du 27 mars 2023 (+5,4 %), reconduit a l'identique
-// pour les revenus 2023, 2024 et 2025 (declaration 2026, BOI-BAREME-000001).
-// Pour les annees futures sans bareme officiel, on extrapole avec ~2% annuel.
+/* ─────────── Bareme officiel ─────────── */
+// Source primaire : notice 2042 (revenus 2025, declaration 2026), tableaux
+// "BAREME 2025 : VEHICULES 100 % ELECTRIQUES" et "AUTRES VEHICULES THERMIQUES,
+// A HYDROGENE ET HYBRIDES" (impots.gouv.fr, formulaire 2042_5477).
+// Bareme fixe par l'arrete du 27 mars 2023, non revalorise depuis : identique
+// pour les revenus 2023, 2024 et 2025 (service-public.gouv.fr F1989, A14686).
+// Le bareme des revenus 2026 n'est pas publie : on reprend celui de 2025 a titre
+// indicatif, sans extrapolation.
 
-const BAREMES_OFFICIELS: Record<number, { voitures: BaremeVehicule; motos: BaremeVehicule; cyclomoteurs: BaremeVehicule }> = {
-  2024: {
-    voitures: {
-      type: "voiture",
-      label: "Voiture",
-      seuils: [5000, 20000],
-      puissances: [
-        { label: "3 CV et moins", tranches: [{ coef: 0.529, constante: 0 }, { coef: 0.316, constante: 1065 }, { coef: 0.370, constante: 0 }] },
-        { label: "4 CV", tranches: [{ coef: 0.606, constante: 0 }, { coef: 0.340, constante: 1330 }, { coef: 0.407, constante: 0 }] },
-        { label: "5 CV", tranches: [{ coef: 0.636, constante: 0 }, { coef: 0.357, constante: 1395 }, { coef: 0.427, constante: 0 }] },
-        { label: "6 CV", tranches: [{ coef: 0.665, constante: 0 }, { coef: 0.374, constante: 1457 }, { coef: 0.447, constante: 0 }] },
-        { label: "7 CV et plus", tranches: [{ coef: 0.697, constante: 0 }, { coef: 0.394, constante: 1515 }, { coef: 0.470, constante: 0 }] },
-      ],
-    },
-    motos: {
-      type: "moto",
-      label: "Moto (> 50 cm\u00B3)",
-      seuils: [3000, 6000],
-      puissances: [
-        { label: "1-2 CV", tranches: [{ coef: 0.395, constante: 0 }, { coef: 0.099, constante: 891 }, { coef: 0.248, constante: 0 }] },
-        { label: "3-5 CV", tranches: [{ coef: 0.468, constante: 0 }, { coef: 0.082, constante: 1158 }, { coef: 0.275, constante: 0 }] },
-        { label: "Plus de 5 CV", tranches: [{ coef: 0.606, constante: 0 }, { coef: 0.079, constante: 1583 }, { coef: 0.343, constante: 0 }] },
-      ],
-    },
-    cyclomoteurs: {
-      type: "cyclomoteur",
-      label: "Scooter / Cyclomoteur (\u2264 50 cm\u00B3)",
-      seuils: [3000, 6000],
-      puissances: [
-        { label: "Tous", tranches: [{ coef: 0.315, constante: 0 }, { coef: 0.079, constante: 711 }, { coef: 0.198, constante: 0 }] },
-      ],
-    },
+type BaremeSet = { voitures: BaremeVehicule; motos: BaremeVehicule; cyclomoteurs: BaremeVehicule };
+
+const BAREME_GELE_2023: BaremeSet = {
+  voitures: {
+    type: "voiture",
+    label: "Voiture",
+    seuils: [5000, 20000],
+    puissances: [
+        { label: "3 CV et moins", tranches: [{ coef: 0.529, constante: 0 }, { coef: 0.316, constante: 1065 }, { coef: 0.370, constante: 0 }], tranchesElec: [{ coef: 0.635, constante: 0 }, { coef: 0.379, constante: 1278 }, { coef: 0.444, constante: 0 }] },
+        { label: "4 CV", tranches: [{ coef: 0.606, constante: 0 }, { coef: 0.340, constante: 1330 }, { coef: 0.407, constante: 0 }], tranchesElec: [{ coef: 0.727, constante: 0 }, { coef: 0.408, constante: 1596 }, { coef: 0.488, constante: 0 }] },
+        { label: "5 CV", tranches: [{ coef: 0.636, constante: 0 }, { coef: 0.357, constante: 1395 }, { coef: 0.427, constante: 0 }], tranchesElec: [{ coef: 0.763, constante: 0 }, { coef: 0.428, constante: 1674 }, { coef: 0.512, constante: 0 }] },
+        { label: "6 CV", tranches: [{ coef: 0.665, constante: 0 }, { coef: 0.374, constante: 1457 }, { coef: 0.447, constante: 0 }], tranchesElec: [{ coef: 0.798, constante: 0 }, { coef: 0.449, constante: 1748 }, { coef: 0.536, constante: 0 }] },
+        { label: "7 CV et plus", tranches: [{ coef: 0.697, constante: 0 }, { coef: 0.394, constante: 1515 }, { coef: 0.470, constante: 0 }], tranchesElec: [{ coef: 0.836, constante: 0 }, { coef: 0.473, constante: 1818 }, { coef: 0.564, constante: 0 }] },
+    ],
   },
-  2025: {
-    voitures: {
-      type: "voiture",
-      label: "Voiture",
-      seuils: [5000, 20000],
-      puissances: [
-        { label: "3 CV et moins", tranches: [{ coef: 0.529, constante: 0 }, { coef: 0.316, constante: 1065 }, { coef: 0.370, constante: 0 }] },
-        { label: "4 CV", tranches: [{ coef: 0.606, constante: 0 }, { coef: 0.340, constante: 1330 }, { coef: 0.407, constante: 0 }] },
-        { label: "5 CV", tranches: [{ coef: 0.636, constante: 0 }, { coef: 0.357, constante: 1395 }, { coef: 0.427, constante: 0 }] },
-        { label: "6 CV", tranches: [{ coef: 0.665, constante: 0 }, { coef: 0.374, constante: 1457 }, { coef: 0.447, constante: 0 }] },
-        { label: "7 CV et plus", tranches: [{ coef: 0.697, constante: 0 }, { coef: 0.394, constante: 1515 }, { coef: 0.470, constante: 0 }] },
-      ],
-    },
-    motos: {
-      type: "moto",
-      label: "Moto (> 50 cm\u00B3)",
-      seuils: [3000, 6000],
-      puissances: [
-        { label: "1-2 CV", tranches: [{ coef: 0.395, constante: 0 }, { coef: 0.099, constante: 891 }, { coef: 0.248, constante: 0 }] },
-        { label: "3-5 CV", tranches: [{ coef: 0.468, constante: 0 }, { coef: 0.082, constante: 1158 }, { coef: 0.275, constante: 0 }] },
-        { label: "Plus de 5 CV", tranches: [{ coef: 0.606, constante: 0 }, { coef: 0.079, constante: 1583 }, { coef: 0.343, constante: 0 }] },
-      ],
-    },
-    cyclomoteurs: {
-      type: "cyclomoteur",
-      label: "Scooter / Cyclomoteur (\u2264 50 cm\u00B3)",
-      seuils: [3000, 6000],
-      puissances: [
-        { label: "Tous", tranches: [{ coef: 0.315, constante: 0 }, { coef: 0.079, constante: 711 }, { coef: 0.198, constante: 0 }] },
-      ],
-    },
+  motos: {
+    type: "moto",
+    label: "Moto (> 50 cm\u00B3)",
+    seuils: [3000, 6000],
+    puissances: [
+        { label: "1-2 CV", tranches: [{ coef: 0.395, constante: 0 }, { coef: 0.099, constante: 891 }, { coef: 0.248, constante: 0 }], tranchesElec: [{ coef: 0.474, constante: 0 }, { coef: 0.119, constante: 1069 }, { coef: 0.298, constante: 0 }] },
+        { label: "3-5 CV", tranches: [{ coef: 0.468, constante: 0 }, { coef: 0.082, constante: 1158 }, { coef: 0.275, constante: 0 }], tranchesElec: [{ coef: 0.562, constante: 0 }, { coef: 0.098, constante: 1390 }, { coef: 0.330, constante: 0 }] },
+        { label: "Plus de 5 CV", tranches: [{ coef: 0.606, constante: 0 }, { coef: 0.079, constante: 1583 }, { coef: 0.343, constante: 0 }], tranchesElec: [{ coef: 0.727, constante: 0 }, { coef: 0.095, constante: 1900 }, { coef: 0.412, constante: 0 }] },
+    ],
+  },
+  cyclomoteurs: {
+    type: "cyclomoteur",
+    label: "Scooter / Cyclomoteur (\u2264 50 cm\u00B3)",
+    seuils: [3000, 6000],
+    puissances: [
+        { label: "Tous", tranches: [{ coef: 0.315, constante: 0 }, { coef: 0.079, constante: 711 }, { coef: 0.198, constante: 0 }], tranchesElec: [{ coef: 0.378, constante: 0 }, { coef: 0.095, constante: 853 }, { coef: 0.238, constante: 0 }] },
+    ],
   },
 };
 
-/* ─────────── Extrapolation pour annees futures ─────────── */
+const toAnnee = (annee: number, estime: boolean, b: BaremeSet): BaremeAnnee => ({
+  annee,
+  label: estime
+    ? `Revenus ${annee} (déclaration ${annee + 1}) : barème non publié, barème ${annee - 1} repris à titre indicatif`
+    : `Revenus ${annee} (déclaration ${annee + 1})`,
+  estime,
+  vehicules: [b.voitures, b.motos, b.cyclomoteurs],
+});
 
-const REVALORISATION = 0.02;
-
-function getLastOfficielAnnee(): number {
-  return Math.max(...Object.keys(BAREMES_OFFICIELS).map(Number));
-}
-
-function extrapolerBareme(source: BaremeVehicule, factor: number): BaremeVehicule {
-  return {
-    ...source,
-    puissances: source.puissances.map((p) => ({
-      ...p,
-      tranches: p.tranches.map((t) => ({
-        coef: Math.round(t.coef * factor * 1000) / 1000,
-        constante: Math.round(t.constante * factor),
-      })) as [BaremeEntry, BaremeEntry, BaremeEntry],
-    })),
-  };
-}
-
-function getBaremePourAnnee(annee: number): { voitures: BaremeVehicule; motos: BaremeVehicule; cyclomoteurs: BaremeVehicule } {
-  if (BAREMES_OFFICIELS[annee]) return BAREMES_OFFICIELS[annee];
-  const lastYear = getLastOfficielAnnee();
-  const last = BAREMES_OFFICIELS[lastYear];
-  const delta = annee - lastYear;
-  if (delta <= 0) return last;
-  const factor = Math.pow(1 + REVALORISATION, delta);
-  return {
-    voitures: extrapolerBareme(last.voitures, factor),
-    motos: extrapolerBareme(last.motos, factor),
-    cyclomoteurs: extrapolerBareme(last.cyclomoteurs, factor),
-  };
-}
-
-function buildBaremes(): BaremeAnnee[] {
-  const currentYear = new Date().getFullYear();
-  const startYear = Math.min(...Object.keys(BAREMES_OFFICIELS).map(Number));
-  const endYear = currentYear;
-  const result: BaremeAnnee[] = [];
-  for (let y = endYear; y >= startYear; y--) {
-    const b = getBaremePourAnnee(y);
-    result.push({
-      annee: y,
-      label: `Revenus ${y} (déclaration ${y + 1})`,
-      estime: !BAREMES_OFFICIELS[y],
-      vehicules: [b.voitures, b.motos, b.cyclomoteurs],
-    });
-  }
-  return result;
-}
-
-const BAREMES = buildBaremes();
+// Liste figee (pas de new Date() : evite un ecart entre export statique et navigateur)
+const BAREMES: BaremeAnnee[] = [
+  toAnnee(2026, true, BAREME_GELE_2023),
+  toAnnee(2025, false, BAREME_GELE_2023),
+  toAnnee(2024, false, BAREME_GELE_2023),
+];
 
 /* ─────────── Calcul ─────────── */
 
@@ -189,20 +124,15 @@ function calculerFrais(
     trancheLabel = `Plus de ${seuil2.toLocaleString("fr-FR")} km`;
   }
 
-  const { coef, constante } = puissance.tranches[trancheIndex];
-  let montantBase: number;
-  let formule: string;
-
-  if (constante > 0) {
-    montantBase = distance * coef + constante;
-    formule = `(${distance.toLocaleString("fr-FR")} x ${coef}) + ${constante.toLocaleString("fr-FR")}`;
-  } else {
-    montantBase = distance * coef;
-    formule = `${distance.toLocaleString("fr-FR")} x ${coef}`;
-  }
-
-  const majorationElec = electrique ? montantBase * 0.2 : 0;
-  const montant = montantBase + majorationElec;
+  const appliquer = (e: BaremeEntry) => distance * e.coef + e.constante;
+  const montantBase = appliquer(puissance.tranches[trancheIndex]);
+  // Electrique : table officielle (coefficients majores de 20 % et arrondis par l'administration)
+  const { coef, constante } = electrique ? puissance.tranchesElec[trancheIndex] : puissance.tranches[trancheIndex];
+  const montant = distance * coef + constante;
+  const majorationElec = montant - montantBase;
+  const formule = constante > 0
+    ? `(${distance.toLocaleString("fr-FR")} x ${coef}) + ${constante.toLocaleString("fr-FR")}`
+    : `${distance.toLocaleString("fr-FR")} x ${coef}`;
 
   return { montant, formule, trancheLabel, coef, constante, majorationElec };
 }
@@ -260,8 +190,9 @@ export default function CalculateurFraisKilometriques() {
             Calculateur <span style={{ color: "var(--primary)" }}>frais kilométriques</span>
           </h1>
           <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez le montant déductible de vos frais kilométriques avec le barème fiscal officiel {annee}.
-            Voiture, moto, scooter et majoration véhicule électrique (+20%).
+            Calculez le montant déductible de vos frais kilométriques avec le barème fiscal
+            {bareme.estime ? ` des revenus ${annee - 1} (barème des revenus ${annee} non publié)` : ` officiel des revenus ${annee} (déclaration ${annee + 1})`}.
+            Voiture, moto, scooter et barème véhicule électrique (+20%).
           </p>
         </div>
       </section>
@@ -276,7 +207,7 @@ export default function CalculateurFraisKilometriques() {
               <div className="space-y-4">
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-                    Année fiscale
+                    Année des revenus
                   </label>
                   <select
                     value={annee}
@@ -286,7 +217,7 @@ export default function CalculateurFraisKilometriques() {
                   >
                     {BAREMES.map((b) => (
                       <option key={b.annee} value={b.annee}>
-                        {b.label}{b.estime ? " (estimé)" : ""}
+                        {b.label}
                       </option>
                     ))}
                   </select>
@@ -369,7 +300,7 @@ export default function CalculateurFraisKilometriques() {
                 >
                   <div>
                     <p className="text-sm font-semibold">Véhicule 100% électrique</p>
-                    <p className="text-xs" style={{ color: "var(--muted)" }}>Majoration de 20% sur le montant</p>
+                    <p className="text-xs" style={{ color: "var(--muted)" }}>Barème électrique officiel (+20%, coefficients arrondis)</p>
                   </div>
                   <button
                     onClick={() => setElectrique(!electrique)}
@@ -416,12 +347,12 @@ export default function CalculateurFraisKilometriques() {
                       <span className="text-sm font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.formule}</span>
                     </div>
                     <div className="flex items-center justify-between rounded-xl px-4 py-3" style={{ background: "var(--surface-alt)" }}>
-                      <span className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Montant de base</span>
+                      <span className="text-xs font-semibold" style={{ color: "var(--muted)" }}>{electrique ? "Montant barème thermique" : "Montant de base"}</span>
                       <span className="text-sm font-bold">{fmt(result.montant - result.majorationElec)} &euro;</span>
                     </div>
                     {electrique && (
                       <div className="flex items-center justify-between rounded-xl px-4 py-3" style={{ background: "rgba(13,79,60,0.08)" }}>
-                        <span className="text-xs font-semibold" style={{ color: "var(--primary)" }}>Majoration électrique (+20%)</span>
+                        <span className="text-xs font-semibold" style={{ color: "var(--primary)" }}>Majoration électrique (barème électrique, ≈ +20%)</span>
                         <span className="text-sm font-bold" style={{ color: "var(--primary)" }}>+ {fmt(result.majorationElec)} &euro;</span>
                       </div>
                     )}
@@ -439,7 +370,7 @@ export default function CalculateurFraisKilometriques() {
             {/* Tableau du bareme complet */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
-                Barème {vehicule.label.toLowerCase()} {annee}
+                Barème {vehicule.label.toLowerCase()}{electrique ? " 100% électrique" : ""} : revenus {bareme.estime ? `${annee - 1} (repris pour ${annee})` : annee}
               </h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-sm">
@@ -453,6 +384,7 @@ export default function CalculateurFraisKilometriques() {
                   </thead>
                   <tbody>
                     {vehicule.puissances.map((p, i) => {
+                      const tranches = electrique ? p.tranchesElec : p.tranches;
                       const isSelected = i === safePuissanceIndex;
                       return (
                         <tr
@@ -466,7 +398,7 @@ export default function CalculateurFraisKilometriques() {
                           <td className="py-3 font-semibold" style={{ color: isSelected ? "var(--primary)" : undefined }}>
                             {p.label}
                           </td>
-                          {p.tranches.map((t, j) => (
+                          {tranches.map((t, j) => (
                             <td key={j} className="py-3 text-right text-xs">
                               {t.constante > 0
                                 ? <span>d &times; {t.coef} + {t.constante.toLocaleString("fr-FR")}</span>
@@ -482,7 +414,7 @@ export default function CalculateurFraisKilometriques() {
               </div>
               {bareme.estime && (
                 <p className="mt-3 text-xs" style={{ color: "var(--accent)" }}>
-                  * Barème estimé (+2%/an). Les valeurs officielles seront mises à jour dès publication au Journal Officiel.
+                  * Barème des revenus {annee} non publié à ce jour : les valeurs affichées sont celles du barème des revenus {annee - 1}, reprises à titre indicatif (barème inchangé depuis 2023).
                 </p>
               )}
             </div>
@@ -494,7 +426,7 @@ export default function CalculateurFraisKilometriques() {
               </h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p>
-                  <strong className="text-[var(--foreground)]">Principe.</strong> Les frais kilométriques permettent de déduire de votre revenu imposable les frais engagés pour vos déplacements professionnels. Le barème est publié chaque année par l&apos;administration fiscale.
+                  <strong className="text-[var(--foreground)]">Principe.</strong> Les frais kilométriques permettent de déduire de votre revenu imposable les frais engagés pour vos déplacements professionnels. Le barème est fixé par arrêté et repris dans la notice de la déclaration de revenus ; il n&apos;a pas été revalorisé depuis 2023.
                 </p>
                 <p>
                   <strong className="text-[var(--foreground)]">Frais réels vs abattement de 10%.</strong> Vous pouvez opter pour la déduction des frais réels si vos dépenses (trajet domicile-travail, repas, etc.) dépassent l&apos;abattement forfaitaire de 10% appliqué automatiquement.
@@ -503,7 +435,7 @@ export default function CalculateurFraisKilometriques() {
                   <strong className="text-[var(--foreground)]">Ce que couvre le barème.</strong> Le barème prend en compte la dépréciation du véhicule, l&apos;assurance, les frais de réparation et d&apos;entretien, les pneumatiques et le carburant. Les frais de péage et de stationnement peuvent être ajoutés en plus.
                 </p>
                 <p>
-                  <strong className="text-[var(--foreground)]">Véhicules électriques.</strong> Depuis 2021, les montants calculés avec le barème sont majorés de 20% pour les véhicules 100% électriques (voitures, motos et scooters).
+                  <strong className="text-[var(--foreground)]">Véhicules électriques.</strong> Depuis l&apos;imposition des revenus 2020 (arrêté du 15 février 2021), les montants calculés avec le barème sont majorés de 20% pour les véhicules 100% électriques (voitures, motos et scooters). L&apos;administration publie un barème électrique dédié, aux coefficients arrondis, que ce calculateur applique.
                 </p>
                 <p>
                   <strong className="text-[var(--foreground)]">Puissance fiscale.</strong> La puissance fiscale (en CV) figure sur votre carte grise à la rubrique P.6. Ne la confondez pas avec la puissance moteur en kW ou ch.
@@ -521,9 +453,9 @@ export default function CalculateurFraisKilometriques() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <li>Puissance fiscale : rubrique <strong className="text-[var(--foreground)]">P.6</strong> de la carte grise</li>
-                <li>Déduction limitée à <strong className="text-[var(--foreground)]">80 km/jour</strong> aller-retour (sauf justification)</li>
+                <li>Trajet domicile-travail : déduction limitée aux <strong className="text-[var(--foreground)]">40 premiers km</strong> par trajet (un aller-retour quotidien), sauf justification</li>
                 <li>Péages et parking : <strong className="text-[var(--foreground)]">en plus</strong> du barème</li>
-                <li>Électrique : majoration de <strong className="text-[var(--foreground)]">+20%</strong></li>
+                <li>Électrique : barème majoré de <strong className="text-[var(--foreground)]">+20%</strong> (coefficients officiels arrondis)</li>
               </ul>
             </div>
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>

@@ -345,7 +345,7 @@ export default function SimulateurImpot() {
                       {result.tauxMarginal === 0 && "Vous n'êtes pas imposable."}
                       {result.tauxMarginal === 0.11 && "Tranche basse — chaque euro additionnel taxé à 11%."}
                       {result.tauxMarginal === 0.30 && "Tranche intermédiaire — optimisez vos déductions (PER, dons)."}
-                      {result.tauxMarginal === 0.41 && "Tranche haute — pensez au PER, Pinel, FCPI/FIP."}
+                      {result.tauxMarginal === 0.41 && "Tranche haute — pensez au PER, FCPI/FIP."}
                       {result.tauxMarginal === 0.45 && "Tranche maximale — stratégie patrimoniale recommandée."}
                     </p>
                   </div>

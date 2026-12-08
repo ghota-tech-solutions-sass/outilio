@@ -16,7 +16,7 @@ import {
 } from "./calcul";
 
 // Sources des règles et des chiffres : voir l'en-tête de ./calcul.ts
-// (décision HCSF D-HCSF-2021-7, Légifrance JORFTEXT000044178669 ; Observatoire Crédit Logement/CSA août 2026).
+// (décision HCSF D-HCSF-2021-7, Légifrance JORFTEXT000044178669 ; Observatoire Crédit Logement/CSA novembre 2026).
 
 const DUREES = [15, 20, 25] as const;
 
@@ -31,7 +31,7 @@ export default function CapaciteEmprunt() {
   const [autresCredits, setAutresCredits] = useState("");
   const [apport, setApport] = useState("20000");
   const [duree, setDuree] = useState<number>(25);
-  const [taux, setTaux] = useState("3,35");
+  const [taux, setTaux] = useState("3,72");
   const [tauxAssurance, setTauxAssurance] = useState("0,30");
   const [enfants, setEnfants] = useState("0");
   const [neuf, setNeuf] = useState(false);
@@ -43,23 +43,28 @@ export default function CapaciteEmprunt() {
   };
 
   const tauxNum = parseNum(taux);
+  // Taux vide ou non numérique : pas de calcul silencieux à 0 % (un 0 saisi explicitement reste accepté)
+  const tauxSaisi = parseFloat(String(taux).replace(/\s/g, "").replace(",", "."));
+  const tauxValide = Number.isFinite(tauxSaisi) && tauxSaisi >= 0;
   const tauxAssNum = parseNum(tauxAssurance);
 
   const result = useMemo(
     () =>
-      calculerCapacite({
-        revenus: parseNum(revenu1) + (nbEmprunteurs === 2 ? parseNum(revenu2) : 0),
-        loyers: parseNum(loyers),
-        autresCredits: parseNum(autresCredits),
-        apport: parseNum(apport),
-        dureeAns: duree,
-        taux: tauxNum,
-        tauxAssurance: tauxAssNum,
-        adultes: nbEmprunteurs,
-        enfants: Math.floor(parseNum(enfants)),
-        neuf,
-      }),
-    [revenu1, revenu2, nbEmprunteurs, loyers, autresCredits, apport, duree, tauxNum, tauxAssNum, enfants, neuf],
+      !tauxValide
+        ? null
+        : calculerCapacite({
+            revenus: parseNum(revenu1) + (nbEmprunteurs === 2 ? parseNum(revenu2) : 0),
+            loyers: parseNum(loyers),
+            autresCredits: parseNum(autresCredits),
+            apport: parseNum(apport),
+            dureeAns: duree,
+            taux: tauxNum,
+            tauxAssurance: tauxAssNum,
+            adultes: nbEmprunteurs,
+            enfants: Math.floor(parseNum(enfants)),
+            neuf,
+          }),
+    [tauxValide, revenu1, revenu2, nbEmprunteurs, loyers, autresCredits, apport, duree, tauxNum, tauxAssNum, enfants, neuf],
   );
 
   const sensibilite = useMemo(
@@ -147,13 +152,13 @@ export default function CapaciteEmprunt() {
                   ))}
                 </div>
                 <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
-                  Durée maximale HCSF : 25 ans (27 ans seulement dans le neuf avec différé d’amortissement, non simulé ici).
+                  Durée maximale HCSF : 25 ans (27 ans avec un différé d’amortissement, dans le neuf ou dans l’ancien avec travaux d’au moins 10 % du coût total ; non simulé ici).
                 </p>
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   label="Taux nominal annuel (%)"
-                  hint={`Moyenne août 2026 sur ${duree} ans : ${fmtTaux(TAUX_MOYENS_2026[duree])} % (Crédit Logement/CSA)`}
+                  hint={`Moyenne novembre 2026 sur ${duree} ans : ${fmtTaux(TAUX_MOYENS_2026[duree])} % (Crédit Logement/CSA)`}
                   value={taux}
                   onChange={setTaux}
                   decimal
@@ -180,7 +185,11 @@ export default function CapaciteEmprunt() {
             {/* Résultats */}
             {!result && (
               <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <p style={{ color: "var(--muted)" }}>Saisissez au moins un revenu pour afficher votre capacité d’emprunt.</p>
+                <p style={{ color: "var(--muted)" }}>
+                  {tauxValide
+                    ? "Saisissez au moins un revenu pour afficher votre capacité d’emprunt."
+                    : "Saisissez un taux nominal annuel (par exemple 3,72) pour afficher votre capacité d’emprunt."}
+                </p>
               </div>
             )}
 
@@ -393,7 +402,7 @@ export default function CapaciteEmprunt() {
                 {
                   name: "Choisir la durée, le taux et l’assurance",
                   text:
-                    "Sélectionnez 15, 20 ou 25 ans : le taux se cale sur la moyenne constatée en août 2026 (Observatoire Crédit Logement/CSA), que vous pouvez remplacer par le taux proposé par votre banque. Ajoutez le taux annuel de l’assurance emprunteur.",
+                    "Sélectionnez 15, 20 ou 25 ans : le taux se cale sur la moyenne constatée en novembre 2026 (Observatoire Crédit Logement/CSA, novembre 2026 : 3,44 % sur 15 ans, 3,69 % sur 20 ans, 3,72 % sur 25 ans), que vous pouvez remplacer par le taux proposé par votre banque. Ajoutez le taux annuel de l’assurance emprunteur.",
                 },
                 {
                   name: "Lire le résultat et comparer",
@@ -411,9 +420,10 @@ export default function CapaciteEmprunt() {
                 <p>
                   <strong>La règle des 35 %.</strong> Depuis le 1er janvier 2022, la décision HCSF n° D-HCSF-2021-7 est juridiquement
                   contraignante : vos charges d’emprunt, assurance emprunteur comprise, ne doivent pas dépasser 35 % de vos revenus nets
-                  avant impôt, et la durée du prêt ne doit pas dépasser 25 ans (27 ans en cas de différé lié à une livraison différée,
-                  dans le neuf). Les banques peuvent déroger pour 20 % de leur production trimestrielle, en priorité pour la résidence
-                  principale et les primo-accédants.
+                  avant impôt, et la durée du prêt ne doit pas dépasser 25 ans (27 ans avec un différé d’amortissement de 2 ans au plus,
+                  dans le neuf ou dans l’ancien avec travaux d’au moins 10 % du coût total). Les banques peuvent déroger pour 20 % de
+                  leur production trimestrielle : au moins 80 % de cette marge est réservée à la résidence principale, et au moins 30 %
+                  aux primo-accédants.
                 </p>
                 <p>
                   <strong>La formule.</strong> Mensualité maximale = 35 % × (salaires nets + 70 % des loyers) − crédits en cours. Le
@@ -440,17 +450,17 @@ export default function CapaciteEmprunt() {
                 {
                   question: "Comment calculer sa capacité d’emprunt ?",
                   answer:
-                    "Multipliez vos revenus nets mensuels avant impôt (plus 70 % de vos loyers perçus) par 35 %, puis retirez vos mensualités de crédits en cours : vous obtenez la mensualité maximale, assurance comprise. Le capital empruntable dépend ensuite du taux, de la durée et de l’assurance. Exemple : 1 050 € par mois sur 25 ans à 3,35 % avec une assurance à 0,30 % permettent d’emprunter environ 202 900 €.",
+                    "Multipliez vos revenus nets mensuels avant impôt (plus 70 % de vos loyers perçus) par 35 %, puis retirez vos mensualités de crédits en cours : vous obtenez la mensualité maximale, assurance comprise. Le capital empruntable dépend ensuite du taux, de la durée et de l’assurance. Exemple : 1 050 € par mois sur 25 ans à 3,72 % avec une assurance à 0,30 % permettent d’emprunter environ 195 300 €.",
                 },
                 {
                   question: "Combien puis-je emprunter avec 3 000 euros par mois ?",
                   answer:
-                    "Avec 3 000 € nets par mois et aucun autre crédit, la mensualité maximale est de 1 050 € (35 %). Avec une assurance à 0,30 % et les taux moyens d’août 2026, cela représente environ 145 400 € sur 15 ans (3,14 %), 177 000 € sur 20 ans (3,27 %) et 202 900 € sur 25 ans (3,35 %), hors apport.",
+                    "Avec 3 000 € nets par mois et aucun autre crédit, la mensualité maximale est de 1 050 € (35 %). Avec une assurance à 0,30 % et les taux moyens de novembre 2026 (Observatoire Crédit Logement/CSA), cela représente environ 142 500 € sur 15 ans (3,44 %), 170 800 € sur 20 ans (3,69 %) et 195 300 € sur 25 ans (3,72 %), hors apport.",
                 },
                 {
                   question: "Et avec 2 000 ou 4 000 euros par mois ?",
                   answer:
-                    "Sur 25 ans à 3,35 % avec une assurance à 0,30 % : environ 135 200 € avec 2 000 € nets par mois (mensualité de 700 €) et environ 270 500 € avec 4 000 € (mensualité de 1 400 €). Ajoutez votre apport pour obtenir le budget total, frais de notaire inclus.",
+                    "Sur 25 ans à 3,72 % avec une assurance à 0,30 % : environ 130 200 € avec 2 000 € nets par mois (mensualité de 700 €) et environ 260 500 € avec 4 000 € (mensualité de 1 400 €). Ajoutez votre apport pour obtenir le budget total, frais de notaire inclus.",
                 },
                 {
                   question: "L’assurance emprunteur est-elle comptée dans les 35 % ?",
@@ -465,7 +475,7 @@ export default function CapaciteEmprunt() {
                 {
                   question: "Peut-on emprunter sur 27 ou 30 ans en 2026 ?",
                   answer:
-                    "La durée maximale est de 25 ans. Elle peut atteindre 27 ans uniquement lorsqu’un différé d’amortissement est lié à une livraison différée du logement (achat dans le neuf, construction), l’amortissement restant limité à 25 ans. Les prêts sur 30 ans ne sont possibles que dans le cadre de la marge de dérogation de 20 % des banques.",
+                    "La durée maximale est de 25 ans. Elle peut atteindre 27 ans lorsqu’un différé d’amortissement de 2 ans au plus est justifié : achat dans le neuf (VEFA), construction, ou achat dans l’ancien avec des travaux représentant au moins 10 % du coût total de l’opération. L’amortissement reste limité à 25 ans. Les prêts sur 30 ans ne sont possibles que dans le cadre de la marge de dérogation de 20 % des banques.",
                 },
                 {
                   question: "Qu’est-ce que le reste à vivre ?",
@@ -487,9 +497,9 @@ export default function CapaciteEmprunt() {
               <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>Repères 2026</h3>
               <ul className="mt-2 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <li>Endettement max HCSF : 35 % (assurance comprise)</li>
-                <li>Durée max : 25 ans (27 ans avec différé dans le neuf)</li>
+                <li>Durée max : 25 ans (27 ans avec différé : neuf, ou ancien avec travaux ≥ 10 %)</li>
                 <li>Dérogations : 20 % de la production des banques</li>
-                <li>Taux moyens août 2026 : 3,14 % (15 ans), 3,27 % (20 ans), 3,35 % (25 ans)</li>
+                <li>Taux moyens novembre 2026 : 3,44 % (15 ans), 3,69 % (20 ans), 3,72 % (25 ans)</li>
                 <li>Loyers : retenus à 70 % en pratique</li>
               </ul>
               <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>Sources : décision HCSF D-HCSF-2021-7, Observatoire Crédit Logement/CSA.</p>

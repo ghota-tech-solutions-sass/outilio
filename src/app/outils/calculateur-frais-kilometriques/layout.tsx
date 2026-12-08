@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Calculateur frais kilométriques 2026 - Barème fiscal (revenus 2025)",
   description:
-    "Calculez vos frais kilométriques déductibles avec le barème fiscal officiel 2026 (revenus 2025). Voiture, moto, scooter, véhicule électrique (+20%). Gratuit et instantané.",
+    "Calculez vos frais kilométriques déductibles avec le barème fiscal officiel des revenus 2025 (déclaration 2026). Voiture, moto, scooter, barème véhicule électrique (+20%). Gratuit et instantané.",
   keywords: [
     "frais kilometriques",
     "bareme kilometrique 2026",

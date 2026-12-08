@@ -6,52 +6,79 @@ import AdPlaceholder from "@/components/AdPlaceholder";
 // Reforme 2023 - age legal selon annee de naissance, avec la suspension prevue par la
 // LFSS 2026 (loi n2025-1403 du 30 decembre 2025) pour les pensions prenant effet a compter
 // du 1er septembre 2026 (generations 1964 a 1968).
-const AGES_LEGAUX: { minYear: number; maxYear: number; ageLegal: number; ageAns: number; ageMois: number; trimestres: number; note?: string }[] = [
+// Source : service-public.gouv.fr F35063. Les generations 1961 et 1965 sont scindees
+// selon le mois de naissance (minMonth / maxMonth, 1 = janvier).
+type AgeLegal = { minYear: number; maxYear: number; minMonth?: number; maxMonth?: number; label?: string; ageLegal: number; ageAns: number; ageMois: number; trimestres: number };
+const AGES_LEGAUX: AgeLegal[] = [
   { minYear: 1955, maxYear: 1957, ageLegal: 62, ageAns: 62, ageMois: 0, trimestres: 166 },
   { minYear: 1958, maxYear: 1960, ageLegal: 62, ageAns: 62, ageMois: 0, trimestres: 167 },
-  { minYear: 1961, maxYear: 1961, ageLegal: 62.25, ageAns: 62, ageMois: 3, trimestres: 169 },
+  { minYear: 1961, maxYear: 1961, minMonth: 1, maxMonth: 8, label: "1961 (janv.-août)", ageLegal: 62, ageAns: 62, ageMois: 0, trimestres: 168 },
+  { minYear: 1961, maxYear: 1961, minMonth: 9, maxMonth: 12, label: "1961 (sept.-déc.)", ageLegal: 62.25, ageAns: 62, ageMois: 3, trimestres: 169 },
   { minYear: 1962, maxYear: 1962, ageLegal: 62.5, ageAns: 62, ageMois: 6, trimestres: 169 },
   { minYear: 1963, maxYear: 1963, ageLegal: 62.75, ageAns: 62, ageMois: 9, trimestres: 170 },
   { minYear: 1964, maxYear: 1964, ageLegal: 62.75, ageAns: 62, ageMois: 9, trimestres: 170 },
-  { minYear: 1965, maxYear: 1965, ageLegal: 63, ageAns: 63, ageMois: 0, trimestres: 171, note: "Nés du 1er janvier au 31 mars 1965 : 62 ans et 9 mois, 170 trimestres." },
+  { minYear: 1965, maxYear: 1965, minMonth: 1, maxMonth: 3, label: "1965 (janv.-mars)", ageLegal: 62.75, ageAns: 62, ageMois: 9, trimestres: 170 },
+  { minYear: 1965, maxYear: 1965, minMonth: 4, maxMonth: 12, label: "1965 (avr.-déc.)", ageLegal: 63, ageAns: 63, ageMois: 0, trimestres: 171 },
   { minYear: 1966, maxYear: 1966, ageLegal: 63.25, ageAns: 63, ageMois: 3, trimestres: 172 },
   { minYear: 1967, maxYear: 1967, ageLegal: 63.5, ageAns: 63, ageMois: 6, trimestres: 172 },
   { minYear: 1968, maxYear: 1968, ageLegal: 63.75, ageAns: 63, ageMois: 9, trimestres: 172 },
   { minYear: 1969, maxYear: 2010, ageLegal: 64, ageAns: 64, ageMois: 0, trimestres: 172 },
 ];
 
+const MIN_ANNEE = AGES_LEGAUX[0].minYear;
+const MAX_ANNEE = AGES_LEGAUX[AGES_LEGAUX.length - 1].maxYear;
+const MOIS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+
+function matchGeneration(a: AgeLegal, annee: number, mois: number): boolean {
+  return annee >= a.minYear && annee <= a.maxYear && mois >= (a.minMonth ?? 1) && mois <= (a.maxMonth ?? 12);
+}
+
 export default function CalculateurRetraite() {
   const [anneeNaissance, setAnneeNaissance] = useState("1985");
+  const [moisNaissance, setMoisNaissance] = useState("1");
   const [ageDebut, setAgeDebut] = useState("22");
   const [trimestresCotises, setTrimestresCotises] = useState("");
 
+  const annee = parseInt(anneeNaissance);
+  const mois = parseInt(moisNaissance) || 1;
+  const anneeValide = Number.isFinite(annee) && annee >= MIN_ANNEE && annee <= MAX_ANNEE;
+
   const result = useMemo(() => {
-    const annee = parseInt(anneeNaissance) || 1985;
+    if (!anneeValide) return null;
     const debut = parseInt(ageDebut) || 22;
-    const info = AGES_LEGAUX.find((a) => annee >= a.minYear && annee <= a.maxYear);
+    const info = AGES_LEGAUX.find((a) => matchGeneration(a, annee, mois));
     if (!info) return null;
 
-    const ageActuel = new Date().getFullYear() - annee;
+    const now = new Date();
+    const anneeCourante = now.getFullYear();
+    // Age revolu en tenant compte du mois de naissance (anniversaire suppose le 1er du mois)
+    const ageActuel = anneeCourante - annee - (now.getMonth() + 1 < mois ? 1 : 0);
     const anneesCarriere = Math.max(0, ageActuel - debut);
-    const trimEstimes = parseInt(trimestresCotises) || anneesCarriere * 4;
-    const trimManquants = Math.max(0, info.trimestres - trimEstimes);
-    const anneeDepart = annee + info.ageAns;
-    const anneesRestantes = Math.max(0, info.ageAns - ageActuel);
+    // "0" saisi doit etre respecte : seul un champ vide declenche l'estimation automatique
+    const saisie = trimestresCotises.trim();
+    const saisieNum = parseInt(saisie);
+    const trimEstimes = saisie !== "" && Number.isFinite(saisieNum) ? Math.max(0, saisieNum) : anneesCarriere * 4;
+    // Projection a l'age legal en cotisant sans interruption (4 trimestres par an)
+    const trimRestantsAvantDepart = Math.max(0, Math.floor((info.ageLegal - Math.max(ageActuel, debut)) * 4));
+    const trimProjetes = trimEstimes + trimRestantsAvantDepart;
+    const trimManquants = Math.max(0, info.trimestres - trimProjetes);
+    const anneeDepart = annee + info.ageAns + Math.floor((mois - 1 + info.ageMois) / 12);
+    const anneesRestantes = Math.max(0, anneeDepart - anneeCourante);
 
     return {
       ageLegal: info.ageAns,
       ageMois: info.ageMois,
       trimestresRequis: info.trimestres,
       trimEstimes,
+      trimProjetes,
       trimManquants,
       ageActuel,
       anneeDepart,
       anneesRestantes,
-      tauxPlein: trimEstimes >= info.trimestres,
-      note: info.note,
+      tauxPlein: trimProjetes >= info.trimestres,
       ageRetraiteAuto: 67, // Retraite automatique a taux plein
     };
-  }, [anneeNaissance, ageDebut, trimestresCotises]);
+  }, [anneeValide, annee, mois, ageDebut, trimestresCotises]);
 
   return (
     <>
@@ -71,11 +98,18 @@ export default function CalculateurRetraite() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de naissance</label>
-                  <input type="number" value={anneeNaissance} onChange={(e) => setAnneeNaissance(e.target.value)}
+                  <input type="number" min={MIN_ANNEE} max={MAX_ANNEE} value={anneeNaissance} onChange={(e) => setAnneeNaissance(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Mois de naissance</label>
+                  <select value={moisNaissance} onChange={(e) => setMoisNaissance(e.target.value)}
+                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }}>
+                    {MOIS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
+                  </select>
                 </div>
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Âge début de carrière</label>
@@ -88,6 +122,11 @@ export default function CalculateurRetraite() {
                     placeholder="Auto" className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
                 </div>
               </div>
+              {!anneeValide && (
+                <p className="mt-4 text-sm" style={{ color: "#dc2626" }}>
+                  Saisissez une année de naissance comprise entre {MIN_ANNEE} et {MAX_ANNEE} : le simulateur couvre ces générations uniquement.
+                </p>
+              )}
             </div>
 
             {result && (
@@ -102,17 +141,14 @@ export default function CalculateurRetraite() {
                     Départ en <strong style={{ color: "var(--foreground)" }}>{result.anneeDepart}</strong>
                     {result.anneesRestantes > 0 && <> (dans {result.anneesRestantes} ans)</>}
                   </p>
-                  {result.note && (
-                    <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>{result.note}</p>
-                  )}
                 </div>
 
                 {/* Stats */}
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <SmallStat label="Âge actuel" value={`${result.ageActuel} ans`} />
                   <SmallStat label="Trimestres requis" value={`${result.trimestresRequis}`} />
-                  <SmallStat label="Trimestres estimés" value={`${result.trimEstimes}`} color={result.tauxPlein ? "var(--primary)" : "var(--accent)"} />
-                  <SmallStat label="Trimestres manquants" value={`${result.trimManquants}`} color={result.trimManquants === 0 ? "var(--primary)" : "#dc2626"} />
+                  <SmallStat label="Trimestres à ce jour" value={`${result.trimEstimes}`} />
+                  <SmallStat label="Manquants à l'âge légal" value={`${result.trimManquants}`} color={result.trimManquants === 0 ? "var(--primary)" : "#dc2626"} />
                 </div>
 
                 {/* Progress bar */}
@@ -120,20 +156,25 @@ export default function CalculateurRetraite() {
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Progression trimestres</h2>
                   <div className="mt-4">
                     <div className="flex justify-between text-sm" style={{ color: "var(--muted)" }}>
-                      <span>{result.trimEstimes} cotisés</span>
+                      <span>{result.trimProjetes} projetés à l&apos;âge légal ({result.trimEstimes} à ce jour)</span>
                       <span>{result.trimestresRequis} requis</span>
                     </div>
                     <div className="mt-2 h-4 overflow-hidden rounded-full" style={{ background: "var(--surface-alt)" }}>
                       <div
                         className="h-full rounded-full transition-all duration-700"
                         style={{
-                          width: `${Math.min(100, (result.trimEstimes / result.trimestresRequis) * 100)}%`,
+                          width: `${Math.min(100, (result.trimProjetes / result.trimestresRequis) * 100)}%`,
                           background: result.tauxPlein ? "var(--primary)" : "var(--accent)",
                         }}
                       />
                     </div>
                     <p className="mt-2 text-sm" style={{ color: result.tauxPlein ? "var(--primary)" : "var(--accent)" }}>
-                      {result.tauxPlein ? "Vous avez vos trimestres pour le taux plein !" : `Il vous manque ${result.trimManquants} trimestres pour le taux plein.`}
+                      {result.tauxPlein
+                        ? "En cotisant sans interruption jusqu'à l'âge légal, vous auriez vos trimestres pour le taux plein."
+                        : `En cotisant sans interruption jusqu'à l'âge légal, il vous manquerait ${result.trimManquants} trimestres pour le taux plein : décote si vous partez à cet âge (sauf à attendre ces trimestres ou 67 ans).`}
+                    </p>
+                    <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+                      Estimation simplifiée : 4 trimestres par année travaillée. Votre relevé de carrière sur info-retraite.fr fait foi.
                     </p>
                   </div>
                 </div>
@@ -166,16 +207,15 @@ export default function CalculateurRetraite() {
                     <p>
                       En plus de la retraite de base (régime général), les salariés du secteur privé cotisent obligatoirement
                       à l&apos;<strong style={{ color: "var(--foreground)" }}>Agirc-Arrco</strong>, la caisse de retraite complémentaire.
-                      Cette pension peut représenter <strong style={{ color: "var(--foreground)" }}>40 à 60%</strong> de votre retraite totale.
+                      Selon l&apos;Agirc-Arrco, elle représente environ <strong style={{ color: "var(--foreground)" }}>30 à 35%</strong> de la retraite totale d&apos;un salarié non-cadre et <strong style={{ color: "var(--foreground)" }}>50 à 55%</strong> de celle d&apos;un cadre.
                     </p>
                     <p>
-                      Le <strong style={{ color: "var(--foreground)" }}>coefficient de solidarité (malus)</strong> de 10% instauré en 2019
-                      a été supprimé pour les retraites prenant effet depuis le 1er décembre 2023 (et depuis le 1er avril 2024
-                      pour les retraites déjà en cours).
+                      Le <strong style={{ color: "var(--foreground)" }}>coefficient de solidarité (malus temporaire)</strong> de 10% instauré en 2019
+                      a été supprimé fin 2023 pour les nouvelles retraites, puis en 2024 pour les retraites déjà en cours.
                     </p>
                     <p>
                       Le montant de votre complémentaire dépend du <strong style={{ color: "var(--foreground)" }}>nombre de points accumulés</strong> tout au long de votre carrière,
-                      multiplié par la valeur du point (1,4386 &euro; en 2026). Consultez votre relevé de carrière sur{" "}
+                      multiplié par la valeur du point (1,4587 &euro; depuis le 1er novembre 2026). Consultez votre relevé de carrière sur{" "}
                       <span style={{ color: "var(--primary)", fontWeight: 600 }}>info-retraite.fr</span> pour une estimation personnalisée.
                     </p>
                   </div>
@@ -195,15 +235,14 @@ export default function CalculateurRetraite() {
                       </thead>
                       <tbody>
                         {AGES_LEGAUX.map((a, i) => {
-                          const annee = parseInt(anneeNaissance) || 1985;
-                          const isActive = annee >= a.minYear && annee <= a.maxYear;
+                          const isActive = anneeValide && matchGeneration(a, annee, mois);
                           return (
                             <tr key={i} className="border-t" style={{
                               borderColor: "var(--surface-alt)",
                               background: isActive ? "var(--surface-alt)" : "transparent",
                             }}>
                               <td className="py-2" style={isActive ? { fontWeight: 700, color: "var(--primary)" } : {}}>
-                                {a.minYear === a.maxYear ? a.minYear : `${a.minYear}-${a.maxYear}`}
+                                {a.label ?? (a.minYear === a.maxYear ? a.minYear : `${a.minYear}-${a.maxYear}`)}
                               </td>
                               <td className="py-2 text-right">{a.ageAns} ans{a.ageMois > 0 && ` ${a.ageMois} mois`}</td>
                               <td className="py-2 text-right">{a.trimestres}</td>
@@ -225,10 +264,10 @@ export default function CalculateurRetraite() {
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p>Ce simulateur vous permet d&apos;estimer votre âge de départ à la retraite selon la réforme 2023 (et sa suspension par la LFSS 2026), en tenant compte de votre année de naissance et de votre parcours professionnel. Retrouvez vos trimestres requis et vérifiez si vous pouvez bénéficier du taux plein.</p>
                 <ul className="ml-4 list-disc space-y-1">
-                  <li><strong className="text-[var(--foreground)]">Indiquez votre année de naissance</strong> : l&apos;âge légal de départ et le nombre de trimestres requis dépendent directement de votre génération, suite à la réforme des retraites 2023.</li>
+                  <li><strong className="text-[var(--foreground)]">Indiquez votre année et votre mois de naissance</strong> : l&apos;âge légal de départ et le nombre de trimestres requis dépendent directement de votre génération, suite à la réforme des retraites 2023.</li>
                   <li><strong className="text-[var(--foreground)]">Précisez votre âge de début de carrière</strong> : cela permet d&apos;estimer automatiquement le nombre de trimestres déjà cotisés si vous ne le connaissez pas.</li>
                   <li><strong className="text-[var(--foreground)]">Renseignez vos trimestres (optionnel)</strong> : si vous connaissez votre nombre exact de trimestres cotisés (via votre relevé de carrière sur info-retraite.fr), saisissez-le pour un résultat plus précis.</li>
-                  <li><strong className="text-[var(--foreground)]">Consultez le résultat</strong> : âge légal, année de départ, trimestres manquants et progression vers le taux plein.</li>
+                  <li><strong className="text-[var(--foreground)]">Consultez le résultat</strong> : âge légal, année de départ, trimestres projetés à l&apos;âge légal (en cotisant sans interruption) et progression vers le taux plein.</li>
                 </ul>
               </div>
             </div>

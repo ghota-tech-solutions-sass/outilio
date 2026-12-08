@@ -15,7 +15,8 @@ export default function CalculateurEpargne() {
     const ci = parseFloat(capitalInitial) || 0;
     const vm = parseFloat(versementMensuel) || 0;
     const t = (parseFloat(tauxAnnuel) || 0) / 100;
-    const n = parseInt(dureeAns) || 0;
+    // Duree en annees entieres, bornee a 1-50 (Math.round : "2.5" ne devient pas 2 en silence)
+    const n = Math.min(50, Math.round(parseFloat(dureeAns) || 0));
     if (n <= 0) return null;
 
     const tauxMensuel = t / 12;
@@ -53,7 +54,9 @@ export default function CalculateurEpargne() {
   const fmt = (n: number) =>
     n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  const maxCapital = result ? Math.max(...result.data.map((d) => d.capital)) : 1;
+  // Echelle du graphique : jamais 0 (evite NaN%), et couvre les versements si les interets sont negatifs
+  const maxCapital = result ? Math.max(...result.data.map((d) => Math.max(d.capital, d.versements))) : 0;
+  const pct = (v: number) => (maxCapital > 0 ? Math.max(0, (v / maxCapital) * 100) : 0);
 
   return (
     <>
@@ -92,7 +95,7 @@ export default function CalculateurEpargne() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Durée (années)</label>
-                  <input type="number" min="1" max="50" value={dureeAns} onChange={(e) => setDureeAns(e.target.value)}
+                  <input type="number" min="1" max="50" step="1" value={dureeAns} onChange={(e) => setDureeAns(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
@@ -111,7 +114,7 @@ export default function CalculateurEpargne() {
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Intérêts gagnés</p>
-                    <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>+{fmt(result.totalInterets)} &euro;</p>
+                    <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>{result.totalInterets >= 0 ? "+" : ""}{fmt(result.totalInterets)} &euro;</p>
                   </div>
                 </div>
 
@@ -123,8 +126,8 @@ export default function CalculateurEpargne() {
                       <div key={d.year} className="flex items-center gap-3">
                         <span className="w-12 text-right text-xs font-semibold" style={{ color: "var(--muted)" }}>An {d.year}</span>
                         <div className="flex-1 flex h-6 overflow-hidden rounded-full" style={{ background: "var(--surface-alt)" }}>
-                          <div style={{ width: `${(d.versements / maxCapital) * 100}%`, background: "var(--primary)", transition: "width 0.3s" }} />
-                          <div style={{ width: `${(d.interets / maxCapital) * 100}%`, background: "var(--accent)", transition: "width 0.3s" }} />
+                          <div style={{ width: `${pct(d.versements)}%`, background: "var(--primary)", transition: "width 0.3s" }} />
+                          <div style={{ width: `${pct(d.interets)}%`, background: "var(--accent)", transition: "width 0.3s" }} />
                         </div>
                         <span className="w-28 text-right text-xs font-bold">{fmt(d.capital)} &euro;</span>
                       </div>
@@ -171,6 +174,7 @@ export default function CalculateurEpargne() {
                 <p><strong className="text-[var(--foreground)]">Effet boule de neige</strong> : Les intérêts composés génèrent des intérêts sur les intérêts. Plus la durée est longue, plus l&apos;effet est puissant.</p>
                 <p><strong className="text-[var(--foreground)]">Régularité</strong> : Des versements mensuels réguliers, même modestes, ont un impact considérable sur le long terme grâce à la capitalisation.</p>
                 <p><strong className="text-[var(--foreground)]">Formule</strong> : Capital final = CI x (1+r)^n + VM x ((1+r)^n - 1) / r, où CI est le capital initial, r le taux mensuel et n le nombre de mois.</p>
+                <p><strong className="text-[var(--foreground)]">Approximation</strong> : la simulation capitalise les intérêts chaque mois (taux annuel / 12). Le Livret A, le LDDS et le LEP calculent les intérêts par quinzaine et ne les capitalisent qu&apos;une fois par an, au 31 décembre (le PEL aussi capitalise annuellement) : le résultat réel est donc légèrement inférieur (1,7 % affiché correspond ici à environ 1,71 % effectif). La durée est exprimée en années entières (1 à 50).</p>
               </div>
             </div>
 
@@ -214,7 +218,8 @@ export default function CalculateurEpargne() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Objectif : 6 mois de dépenses (10 000-20 000 € pour un cadre). 200 €/mois
-                    sur Livret A à 1,7 pourcent : objectif atteint en 4-5 ans. Ce coussin est
+                    sur Livret A à 1,7 pourcent : environ 4 ans pour 10 000 €, environ 8 ans pour
+                    20 000 €. Ce coussin est
                     indispensable avant de prendre du risque sur PEA ou immobilier locatif. Il
                     couvre une perte d&apos;emploi, un imprévu médical, une grosse réparation.
                   </p>
@@ -247,9 +252,10 @@ export default function CalculateurEpargne() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Livret A enfant dès la naissance + 100 €/mois pendant 18 ans à 1,7 pourcent =
-                    environ 25 200 € pour les études supérieures. Sur PEA jeunes (création 2024,
-                    plafond 20 000 €) ou assurance-vie enfant à 6 pourcent moyen : près de
-                    40 000 € sur la même période.
+                    environ 25 200 € pour les études supérieures. Sur assurance-vie enfant à 6 pourcent moyen : près de
+                    40 000 € sur la même période. Le PEA « jeune » (plafond 20 000 €) n&apos;est
+                    ouvert qu&apos;aux enfants majeurs rattachés au foyer fiscal des parents,
+                    pas dès la naissance.
                   </p>
                 </div>
               </div>
@@ -293,8 +299,8 @@ export default function CalculateurEpargne() {
                 <p>
                   <strong>Inflation : ennemi silencieux.</strong> Un taux nominal de 1,7 pourcent
                   avec 2 pourcent d&apos;inflation = -0,3 pourcent réel : votre Livret A perd du
-                  pouvoir d&apos;achat. Sur 30 ans, c&apos;est
-                  presque rien. Le PEA et l&apos;assurance-vie en unités de compte permettent
+                  pouvoir d&apos;achat. Sur 30 ans, cela représente environ
+                  8,6 pourcent de pouvoir d&apos;achat perdu (0,997 puissance 30 = 0,914). Le PEA et l&apos;assurance-vie en unités de compte permettent
                   historiquement de battre l&apos;inflation grâce aux actions (rendement réel
                   long terme actions monde : 5-6 pourcent par an). C&apos;est pourquoi
                   l&apos;épargne longue ne peut pas rester 100 pourcent en livrets.
@@ -308,7 +314,7 @@ export default function CalculateurEpargne() {
                 {
                   question: "Quel est le taux du Livret A en 2026 ?",
                   answer:
-                    "Le Livret A est à 1,7 pourcent depuis le 1er août 2026. Historique récent : 3 pourcent (février 2023 à janvier 2025), 2,4 pourcent (février 2025), 1,7 pourcent (août 2025), 1,5 pourcent (février 2026), puis remontée à 1,7 pourcent en août 2026. Révision semestrielle par la Banque de France selon une formule basée sur l'inflation hors tabac et taux interbancaire. Plafond 22 950 €. Intérêts exonérés d'IR et de prélèvements sociaux : c'est le placement le plus simple et populaire en France.",
+                    "Le Livret A est à 1,7 pourcent depuis le 1er août 2026. Historique récent : 3 pourcent (février 2023 à janvier 2025), 2,4 pourcent (février 2025), 1,7 pourcent (août 2025), 1,5 pourcent (février 2026), puis remontée à 1,7 pourcent en août 2026. Révision semestrielle : le taux est fixé par arrêté du ministre de l'Économie, sur proposition du gouverneur de la Banque de France, à partir d'une formule basée sur l'inflation hors tabac et le taux interbancaire (le gouvernement peut y déroger, comme pour le LEP maintenu à 2,5 pourcent au 1er août 2026). Plafond 22 950 €. Intérêts exonérés d'IR et de prélèvements sociaux : c'est le placement le plus simple et populaire en France.",
                 },
                 {
                   question: "Comment fonctionnent les intérêts composés ?",

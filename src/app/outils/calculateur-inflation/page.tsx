@@ -7,7 +7,12 @@ import ToolHowToSection from "@/components/ToolHowToSection";
 
 // French CPI data (INSEE, IPC ensemble des menages, moyennes annuelles) - indices
 // reechelonnes (2015 = 86,4) : seuls les rapports entre annees comptent.
-// 1990-2025 : serie INSEE 001759970 (base 2015, moyenne des 12 mois).
+// 1990-2025 : serie INSEE 001759970 (base 2015, moyenne des 12 mois), serie arretee
+// depuis le passage en base 2025 (janvier 2026). Mises a jour futures (moyenne 2026
+// publiee mi-janvier 2027) : serie mensuelle base 2025 011814630 (IPC ensemble des
+// menages, France, Coicop 00 Ensemble), en conservant le chainage par rapports annuels.
+// 1970-1989 : valeurs non recoupees annee par annee (ecart de 0,2 a 0,5 % avec le
+// convertisseur INSEE sur 1995-2025).
 const CPI_DATA: Record<number, number> = {
   1970: 12.6, 1971: 13.3, 1972: 14.1, 1973: 15.1, 1974: 17.2, 1975: 19.2,
   1976: 21.0, 1977: 23.0, 1978: 25.1, 1979: 27.8, 1980: 31.6, 1981: 35.8,
@@ -38,9 +43,16 @@ export default function CalculateurInflation() {
 
     const ratio = CPI_DATA[y2] / CPI_DATA[y1];
     const equivalent = m * ratio;
-    const variation = ((ratio - 1) * 100);
-    const nbYears = Math.abs(y2 - y1);
-    const tauxAnnuelMoyen = nbYears > 0 ? (Math.pow(ratio, 1 / nbYears) - 1) * 100 : 0;
+    // Inflation cumulee et taux moyen toujours mesures dans le sens chronologique
+    // (annee la plus ancienne -> la plus recente), meme si l'annee de comparaison
+    // est anterieure : sinon un chiffre negatif ressemblerait a une deflation.
+    const yDebut = Math.min(y1, y2);
+    const yFin = Math.max(y1, y2);
+    const ratioChrono = CPI_DATA[yFin] / CPI_DATA[yDebut];
+    const variation = ((ratioChrono - 1) * 100);
+    const nbYears = yFin - yDebut;
+    const tauxAnnuelMoyen = nbYears > 0 ? (Math.pow(ratioChrono, 1 / nbYears) - 1) * 100 : 0;
+    const inverse = y2 < y1;
 
     // Build chart data per decade
     const chartData: { year: number; value: number }[] = [];
@@ -55,7 +67,7 @@ export default function CalculateurInflation() {
       }
     }
 
-    return { equivalent, variation, tauxAnnuelMoyen, nbYears, ratio, chartData };
+    return { equivalent, variation, tauxAnnuelMoyen, nbYears, ratio, chartData, yDebut, yFin, inverse };
   }, [montant, anneeOrigine, anneeComparaison]);
 
   const fmt = (n: number) =>
@@ -111,13 +123,16 @@ export default function CalculateurInflation() {
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Équivalent en {anneeComparaison}</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result.equivalent)} &euro;</p>
+                    {result.inverse && (
+                      <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>Conversion vers une année antérieure</p>
+                    )}
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Inflation cumulée</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Inflation cumulée {result.yDebut}-{result.yFin}</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>{result.variation >= 0 ? "+" : ""}{result.variation.toFixed(1)}%</p>
                   </div>
                   <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux annuel moyen</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux annuel moyen {result.yDebut}-{result.yFin}</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.tauxAnnuelMoyen.toFixed(2)}%</p>
                   </div>
                 </div>
@@ -212,8 +227,8 @@ export default function CalculateurInflation() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     Un loyer révisable à la date anniversaire selon l&apos;IRL (Indice de
-                    Référence des Loyers, art. 17-1 loi du 6 juillet 1989) : si IRL T2 2024 a
-                    augmenté de 3,5 pourcent vs T2 2023, un loyer de 850 € passe à 879,75 €.
+                    Référence des Loyers, art. 17-1 loi du 6 juillet 1989) : l&apos;IRL du T2 2024 a
+                    augmenté de 3,26 pourcent sur un an, donc un loyer de 850 € passe à 877,71 €.
                     Pareil pour pensions alimentaires indexées par jugement.
                   </p>
                 </div>
@@ -246,10 +261,10 @@ export default function CalculateurInflation() {
               <div className="mt-4 space-y-4 leading-relaxed" style={{ color: "var(--foreground)" }}>
                 <p>
                   <strong>IPC (Indice des Prix à la Consommation).</strong> Publié chaque mois
-                  par l&apos;INSEE depuis 1949 (sous diverses formes). Indice base 100 en 2025
+                  par l&apos;INSEE (la première génération d&apos;indices de prix date de 1914). Indice base 100 en 2025
                   depuis janvier 2026 (base 2015 auparavant), selon la norme Eurostat. Mesure l&apos;évolution du coût d&apos;un
-                  panier de biens et services représentatif des consommations ménages : environ
-                  1 100 familles de produits pondérées selon les comptes nationaux. C&apos;est
+                  panier de biens et services représentatif des consommations ménages : un peu plus de
+                  1 200 familles de produits (« variétés ») pondérées selon les comptes nationaux. C&apos;est
                   la référence officielle pour mesurer l&apos;inflation en France.
                 </p>
                 <p>
@@ -267,10 +282,12 @@ export default function CalculateurInflation() {
                   1er trimestre 2024, mais ce plafonnement n&apos;est pas reconduit automatiquement.
                 </p>
                 <p>
-                  <strong>Pinel et indexation des loyers.</strong> En dispositif Pinel ou Pinel
-                  Plus (art. 199 novovicies CGI), les plafonds de loyer annuels sont revalorisés
-                  au 1er janvier selon l&apos;évolution de l&apos;IRL du 3e trimestre N-1.
-                  Idem pour les baux commerciaux (ILC ou ILAT selon activité).
+                  <strong>Pinel et indexation des loyers.</strong> Le dispositif Pinel (et Pinel
+                  Plus, art. 199 novovicies CGI) est fermé aux nouveaux investissements depuis le
+                  1er janvier 2025 (acquisitions jusqu&apos;au 31 décembre 2024). Pour les
+                  engagements de location encore en cours, les plafonds de loyer restent
+                  revalorisés chaque 1er janvier selon l&apos;évolution de l&apos;IRL.
+                  Les baux commerciaux suivent quant à eux l&apos;ILC ou l&apos;ILAT selon l&apos;activité.
                 </p>
                 <p>
                   <strong>Inflation 2022-2025 : retour brutal.</strong> Après 20 ans entre 0,5
@@ -294,12 +311,12 @@ export default function CalculateurInflation() {
                 {
                   question: "Qu'est-ce que l'IPC et comment est-il calculé ?",
                   answer:
-                    "L'IPC (Indice des Prix à la Consommation) est un indicateur mensuel publié par l'INSEE depuis 1949. Mesure l'évolution moyenne des prix d'un panier de biens et services consommés par les ménages en France. Base 100 en 2025 depuis janvier 2026 (base 2015 auparavant). Construction : environ 200 000 relevés de prix par mois sur 1 100 familles de produits, pondérées selon les comptes nationaux et l'enquête de consommation des ménages.",
+                    "L'IPC (Indice des Prix à la Consommation) est un indicateur mensuel publié par l'INSEE (la première génération d'indices de prix date de 1914). Mesure l'évolution moyenne des prix d'un panier de biens et services consommés par les ménages en France. Base 100 en 2025 depuis janvier 2026 (base 2015 auparavant). Construction : environ 140 000 prix relevés chaque mois en magasin, complétés par des données de caisse et par des prix collectés sur internet, sur un peu plus de 1 200 familles de produits, pondérées selon les comptes nationaux et l'enquête de consommation des ménages.",
                 },
                 {
                   question: "Pourquoi l'inflation a-t-elle été si forte en 2022-2023 ?",
                   answer:
-                    "Conjoncture multifactorielle. 1) Hausse des prix de l'énergie post-Covid puis flambée gaz/électricité suite à la guerre en Ukraine (2022). 2) Goulots d'étranglement chaînes d'approvisionnement (semi-conducteurs, transport maritime). 3) Effet rattrapage de la demande (épargne forcée Covid). 4) Tensions salariales en fin de cycle. La France a partiellement amorti via le bouclier tarifaire énergie (coût budgétaire 110 Md€ sur 2022-2023).",
+                    "Conjoncture multifactorielle. 1) Hausse des prix de l'énergie post-Covid puis flambée gaz/électricité suite à la guerre en Ukraine (2022). 2) Goulots d'étranglement chaînes d'approvisionnement (semi-conducteurs, transport maritime). 3) Effet rattrapage de la demande (épargne forcée Covid). 4) Tensions salariales en fin de cycle. La France a partiellement amorti via le bouclier tarifaire énergie (coût brut des boucliers tarifaires estimé à près de 72 Md€ par la Cour des comptes en mars 2024, coût net nettement plus faible).",
                 },
                 {
                   question: "Comment l'IRL revalorise-t-il les loyers ?",

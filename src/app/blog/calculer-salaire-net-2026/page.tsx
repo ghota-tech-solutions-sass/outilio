@@ -2,7 +2,7 @@ import { A, ArticleShell, Box, H2, H3, OL, Table, Toc, UL } from "../_components
 
 const SOURCES = [
   {
-    label: "Service-public.fr : montant du SMIC (12,31 € brut de l’heure depuis le 1er juin 2026) (F2300)",
+    label: "Service-public.fr : montant du SMIC (12,51 € brut de l’heure depuis le 1er décembre 2026) (F2300)",
     url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
   },
   {
@@ -153,23 +153,24 @@ export default function ArticleSalaireNet2026() {
 
       <H2 id="smic">Le SMIC 2026 en net</H2>
       <p>
-        Le SMIC a été relevé à <strong>12,31 € brut de l’heure au 1er juin 2026</strong> (il était de 12,02 € au
-        1er janvier), par l’effet de la revalorisation automatique déclenchée quand l’inflation dépasse 2 %. Pour
+        Le SMIC a été relevé à <strong>12,51 € brut de l’heure au 1er décembre 2026</strong> (décret n° 2026-1082
+        du 25 novembre 2026). Il était de 12,02 € au 1er janvier, puis de 12,31 € au 1er juin, par l’effet de la
+        revalorisation automatique déclenchée quand l’inflation dépasse 2 %. Pour
         35 heures par semaine (151,67 heures par mois) :
       </p>
       <Table
         head={["SMIC mensuel 35 h", "Montant"]}
         rows={[
-          ["Brut", "1 867,02 €"],
-          ["Cotisations salariales (20,84 %)", "− 389,09 €"],
-          ["Net avant impôt", "1 477,93 €"],
-          ["Net imposable", "environ 1 531 €"],
+          ["Brut", "1 897,35 €"],
+          ["Cotisations salariales (20,84 %)", "− 395,41 €"],
+          ["Net avant impôt", "1 501,94 €"],
+          ["Net imposable", "environ 1 556 €"],
           ["Taux neutre de prélèvement à la source", "0 %"],
         ]}
         caption="Montants officiels service-public.fr ; net imposable recalculé par Outilis.fr (hors mutuelle)."
       />
       <p>
-        Notre calcul ligne par ligne retombe exactement sur le net officiel de 1 477,93 €, ce qui confirme les taux
+        Notre calcul ligne par ligne retombe exactement sur le net officiel de 1 501,94 €, ce qui confirme les taux
         du tableau précédent. Au SMIC, le prélèvement à la source est généralement nul, et la prime d’activité peut
         compléter le revenu : estimez-la avec le{" "}
         <A href="/outils/simulateur-prime-activite">simulateur de prime d’activité</A> (en déclarant le montant net

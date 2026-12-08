@@ -4,12 +4,12 @@ import { useState, useMemo } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 
 // Montants en vigueur depuis le 1er avril 2026 (décret n° 2026-222 du 30 mars 2026)
-const SMIC_HORAIRE_BRUT = 12.31; // SMIC horaire brut au 1er juin 2026
+const SMIC_HORAIRE_BRUT = 12.51; // SMIC horaire brut au 1er décembre 2026 (décret n° 2026-1082, service-public F2300)
 const FORFAITAIRE_BASE = 638.28; // Montant forfaitaire personne seule (art. L842-3 CSS, 1er avril 2026)
 const TAUX_REVENUS_PRO = 0.5985; // Fraction des revenus professionnels (art. D843-3 CSS, 59,85 % depuis le 1er avril 2025)
 const BONIF_TAUX_MAX = 0.377; // Bonification max = 37,7 % du montant forfaitaire (art. D843-2 CSS)
-const BONIF_SEUIL_BAS = 59 * SMIC_HORAIRE_BRUT; // Bonification nulle jusqu'à ce montant (726,29 €)
-const BONIF_SEUIL_HAUT = 138 * SMIC_HORAIRE_BRUT; // Bonification maximale à partir de ce montant (1 698,78 €)
+const BONIF_SEUIL_BAS = 59 * SMIC_HORAIRE_BRUT; // Bonification nulle jusqu'à ce montant (738,09 €)
+const BONIF_SEUIL_HAUT = 138 * SMIC_HORAIRE_BRUT; // Bonification maximale à partir de ce montant (1 726,38 €)
 const BONIF_MAX = Math.round(FORFAITAIRE_BASE * BONIF_TAUX_MAX * 100) / 100; // 240,63 €
 const TAUX_ISOLEMENT = 1.28412; // Montant majoré pour isolement (art. D843-1 CSS) : 128,412 % du forfaitaire
 const TAUX_ISOLEMENT_ENFANT = 0.42804; // + 42,804 % du forfaitaire par enfant à charge (art. D843-1 CSS)
@@ -356,7 +356,7 @@ export default function SimulateurPrimeActivite() {
                   <li><strong className="text-[var(--foreground)]">Conditions</strong> : avoir plus de 18 ans, résider en France, exercer une activité professionnelle et percevoir des revenus modestes.</li>
                   <li><strong className="text-[var(--foreground)]">Montant forfaitaire</strong> : 638,28 &euro; pour une personne seule depuis le 1er avril 2026, majoré de 50 % pour la 2e personne du foyer, de 30 % par personne supplémentaire et de 40 % à partir de la 3e personne à charge.</li>
                   <li><strong className="text-[var(--foreground)]">Parent isolé</strong> : une personne seule enceinte ou assumant seule la charge d&apos;enfants bénéficie d&apos;un montant forfaitaire majoré de 128,412 % (819,63 &euro;), plus 42,804 % par enfant (273,21 &euro;), soit 1 092,84 &euro; avec un enfant et 1 366,05 &euro; avec deux. Cette majoration dure 12 mois sur une période de 18 mois, ou jusqu&apos;aux 3 ans du plus jeune enfant.</li>
-                  <li><strong className="text-[var(--foreground)]">Bonification</strong> : un complément progressif est accordé à partir de 726,29 &euro; nets par mois (59 fois le SMIC horaire brut), jusqu&apos;à 240,63 &euro; à partir de 1 698,78 &euro; (138 fois le SMIC horaire brut, environ 1,15 SMIC) depuis la réforme du 1er avril 2026. En couple, chaque membre qui travaille a sa propre bonification, calculée sur ses propres revenus.</li>
+                  <li><strong className="text-[var(--foreground)]">Bonification</strong> : un complément progressif est accordé à partir de 738,09 &euro; nets par mois (59 fois le SMIC horaire brut), jusqu&apos;à 240,63 &euro; à partir de 1 726,38 &euro; (138 fois le SMIC horaire brut, environ 1,15 SMIC) depuis la réforme du 1er avril 2026. En couple, chaque membre qui travaille a sa propre bonification, calculée sur ses propres revenus.</li>
                   <li><strong className="text-[var(--foreground)]">Forfait logement</strong> : si vous percevez une aide au logement, êtes propriétaire sans aide au logement ou êtes hébergé gratuitement, un forfait de 76,59 &euro; (1 personne), 153,19 &euro; (2 personnes) ou 189,57 &euro; (3 personnes et plus) est ajouté à vos ressources. Un locataire sans aide au logement n&apos;est pas concerné.</li>
                   <li><strong className="text-[var(--foreground)]">Formule officielle</strong> : Prime = (forfaitaire + majorations + bonifications + 59,85 % des revenus pro) - ressources prises en compte (au moins égales au montant forfaitaire). La prime n&apos;est pas versée si elle est inférieure à 15 &euro;. Le coefficient de 59,85 % sur les revenus d&apos;activité (61 % jusqu&apos;en mars 2025) est l&apos;élément central du dispositif : il garantit que travailler reste intéressant.</li>
                   <li><strong className="text-[var(--foreground)]">Versement</strong> : trimestriel, basé sur les revenus des 3 derniers mois. La demande se fait sur caf.fr.</li>
@@ -383,7 +383,7 @@ export default function SimulateurPrimeActivite() {
                 </div>
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
                   <h3 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Comment est calculée la prime d&apos;activité d&apos;un couple où les deux travaillent ?</h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>Les revenus d&apos;activité des deux membres s&apos;additionnent dans la formule (59,85 % du total est pris en compte), mais la bonification est individuelle : chaque membre dont les revenus dépassent 726,29 &euro; nets par mois reçoit sa propre bonification, jusqu&apos;à 240,63 &euro; chacun. Saisissez donc séparément vos revenus et ceux de votre conjoint.</p>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>Les revenus d&apos;activité des deux membres s&apos;additionnent dans la formule (59,85 % du total est pris en compte), mais la bonification est individuelle : chaque membre dont les revenus dépassent 738,09 &euro; nets par mois reçoit sa propre bonification, jusqu&apos;à 240,63 &euro; chacun. Saisissez donc séparément vos revenus et ceux de votre conjoint.</p>
                 </div>
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
                   <h3 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Qu&apos;est-ce que la majoration pour parent isolé ?</h3>

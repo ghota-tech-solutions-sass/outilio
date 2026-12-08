@@ -6,8 +6,7 @@ import ToolFaqSection from "@/components/ToolFaqSection";
 import ToolHowToSection from "@/components/ToolHowToSection";
 
 const CATEGORIES = [
-  { min: 0, max: 16.5, label: "Dénutrition", color: "#dc2626" },
-  { min: 16.5, max: 18.5, label: "Maigreur", color: "#f59e0b" },
+  { min: 0, max: 18.5, label: "Insuffisance pondérale", color: "#f59e0b" },
   { min: 18.5, max: 25, label: "Poids normal", color: "#16a34a" },
   { min: 25, max: 30, label: "Surpoids", color: "#f59e0b" },
   { min: 30, max: 35, label: "Obésité modérée", color: "#ea580c" },
@@ -20,13 +19,24 @@ export default function CalculateurIMC() {
   const [taille, setTaille] = useState("175");
 
   const p = parseFloat(poids) || 0;
-  const t = (parseFloat(taille) || 0) / 100;
-  const valide = p > 0 && t > 0;
+  const tailleSaisie = parseFloat(taille) || 0;
+  // Taille attendue en cm ; une saisie en metres (ex. 1,75) est convertie.
+  const enMetres = tailleSaisie > 0 && tailleSaisie < 3;
+  const tailleCm = enMetres ? tailleSaisie * 100 : tailleSaisie;
+  const tailleValide = tailleCm >= 50 && tailleCm <= 250;
+  const t = tailleCm / 100;
+  const valide = p > 0 && tailleValide;
   const imc = valide ? p / (t * t) : 0;
-  const cat = CATEGORIES.find((c) => imc >= c.min && imc < c.max) || CATEGORIES[2];
+  const cat = valide ? CATEGORIES.find((c) => imc >= c.min && imc < c.max) ?? null : null;
+  const couleur = cat ? cat.color : "var(--muted)";
+  const message = p <= 0 || tailleSaisie <= 0
+    ? "Saisissez un poids et une taille"
+    : !tailleValide
+      ? "Taille à saisir en centimètres (entre 50 et 250 cm)"
+      : null;
 
-  const poidsIdealMin = 18.5 * t * t;
-  const poidsIdealMax = 25 * t * t;
+  const poidsMin = 18.5 * t * t;
+  const poidsMax = 25 * t * t;
 
   const fmt = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -65,13 +75,20 @@ export default function CalculateurIMC() {
             {/* Result */}
             <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Votre IMC</p>
-              <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: cat.color }}>
+              <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: couleur }}>
                 {valide ? fmt(imc) : "\u2014"}
               </p>
-              <p className="mt-2 text-lg font-semibold" style={{ color: cat.color }}>{valide ? cat.label : "Saisissez un poids et une taille"}</p>
-              <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
-                Poids idéal pour votre taille : <strong className="text-[var(--foreground)]">{fmt(poidsIdealMin)} - {fmt(poidsIdealMax)} kg</strong>
-              </p>
+              <p className="mt-2 text-lg font-semibold" style={{ color: couleur }}>{cat ? cat.label : message}</p>
+              {valide && (
+                <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
+                  Poids correspondant à un IMC de 18,5 à 25 pour votre taille : <strong className="text-[var(--foreground)]">{fmt(poidsMin)} - {fmt(poidsMax)} kg</strong>
+                </p>
+              )}
+              {valide && enMetres && (
+                <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+                  Taille interprétée en mètres et convertie en {fmt(tailleCm)} cm.
+                </p>
+              )}
             </div>
 
             {/* Scale */}
@@ -81,7 +98,7 @@ export default function CalculateurIMC() {
                 {CATEGORIES.map((c) => (
                   <div key={c.label} className="flex items-center gap-3">
                     <div className="h-3 w-3 rounded-full" style={{ background: c.color }} />
-                    <span className="w-32 text-sm font-medium">{c.label}</span>
+                    <span className="w-44 text-sm font-medium">{c.label}</span>
                     <span className="text-xs" style={{ color: "var(--muted)" }}>
                       {c.min} - {c.max === Infinity ? "+" : c.max}
                     </span>
@@ -100,14 +117,14 @@ export default function CalculateurIMC() {
               <p className="text-sm leading-relaxed" style={{ color: "var(--foreground)" }}>
                 <strong>Information importante.</strong> L&apos;IMC est un indicateur de dépistage,
                 pas un diagnostic médical. Il ne distingue pas masse grasse et masse musculaire et
-                ne s&apos;applique pas aux femmes enceintes, enfants, sportifs musclés ou personnes
-                âgées. Consultez votre médecin pour une évaluation complète.
+                ne s&apos;applique pas aux femmes enceintes ni aux enfants ; il s&apos;interprète
+                différemment chez les sportifs musclés et les personnes âgées. Consultez votre médecin pour une évaluation complète.
               </p>
             </div>
 
             <ToolHowToSection
               title="Comment calculer votre IMC en 3 étapes"
-              description="L'IMC (Indice de Masse Corporelle) est un indicateur standard validé par l'OMS pour estimer la corpulence d'un adulte de 18 à 65 ans en bonne santé."
+              description="L'IMC (Indice de Masse Corporelle) est l'indicateur utilisé par l'OMS pour estimer la corpulence de l'adulte ; ses seuils sont les mêmes quel que soit l'âge adulte et le sexe."
               steps={[
                 {
                   name: "Mesurer votre poids",
@@ -122,7 +139,7 @@ export default function CalculateurIMC() {
                 {
                   name: "Interpréter le résultat",
                   text:
-                    "L'outil affiche votre IMC, votre catégorie OMS et la fourchette de poids associée à un IMC normal pour votre taille. Si vous êtes en zone de maigreur, surpoids ou obésité, ne vous fixez pas sur ce seul chiffre : un avis médical est essentiel pour décider d'une action.",
+                    "L'outil affiche votre IMC, votre catégorie OMS et la fourchette de poids associée à un IMC normal pour votre taille. Si vous êtes en zone d'insuffisance pondérale, de surpoids ou d'obésité, ne vous fixez pas sur ce seul chiffre : un avis médical est essentiel pour décider d'une action.",
                 },
               ]}
             />
@@ -155,8 +172,8 @@ export default function CalculateurIMC() {
                 <p>
                   <strong>Femmes enceintes et enfants.</strong> L&apos;IMC adulte ne s&apos;applique
                   pas aux femmes enceintes, ni aux enfants/adolescents (qui suivent les courbes de
-                  corpulence du carnet de santé). Pour les seniors, les seuils peuvent être légèrement
-                  décalés (IMC entre 21 et 27 souvent considéré comme acceptable).
+                  corpulence du carnet de santé). À partir de 70 ans, la HAS (2021) retient un IMC
+                  inférieur à 22 comme critère de dénutrition (dénutrition sévère en dessous de 20).
                 </p>
                 <p>
                   <strong>Sources.</strong> Organisation Mondiale de la Santé (OMS), Haute Autorité
@@ -173,7 +190,7 @@ export default function CalculateurIMC() {
                 {
                   question: "Quel est l'IMC idéal pour un adulte ?",
                   answer:
-                    "Selon l'OMS, un IMC compris entre 18,5 et 25 correspond à un poids normal chez l'adulte. En dessous de 18,5, on parle de maigreur, et au-dessus de 25, de surpoids. L'obésité commence à partir d'un IMC de 30. Toutefois, cet indicateur ne prend pas en compte la composition corporelle : un sportif très musclé peut avoir un IMC élevé sans être en surpoids.",
+                    "Selon l'OMS, un IMC compris entre 18,5 et 25 correspond à un poids normal chez l'adulte. En dessous de 18,5, on parle d'insuffisance pondérale, et au-dessus de 25, de surpoids. L'obésité commence à partir d'un IMC de 30. Toutefois, cet indicateur ne prend pas en compte la composition corporelle : un sportif très musclé peut avoir un IMC élevé sans être en surpoids.",
                 },
                 {
                   question: "L'IMC est-il fiable pour les sportifs ?",
@@ -183,12 +200,12 @@ export default function CalculateurIMC() {
                 {
                   question: "À partir de quel IMC faut-il consulter un médecin ?",
                   answer:
-                    "Il est recommandé de consulter un médecin si votre IMC est inférieur à 16,5 (dénutrition) ou supérieur à 30 (obésité). Un IMC supérieur à 35 correspond à une obésité sévère qui augmente significativement les risques cardiovasculaires, de diabète de type 2 et de certains cancers. Votre médecin pourra vous orienter vers un suivi nutritionnel adapté.",
+                    "Il est recommandé de consulter un médecin si votre IMC est inférieur à 18,5 (insuffisance pondérale ; c'est l'un des critères de dénutrition retenus par la HAS, avec un seuil de 22 à partir de 70 ans) ou supérieur ou égal à 30 (obésité). Un IMC supérieur à 35 correspond à une obésité sévère qui augmente significativement les risques cardiovasculaires, de diabète de type 2 et de certains cancers. Votre médecin pourra vous orienter vers un suivi nutritionnel adapté.",
                 },
                 {
                   question: "L'IMC s'applique-t-il aux enfants ?",
                   answer:
-                    "Non. Les enfants et adolescents ont leurs propres courbes de corpulence (IOTF, OMS) qui tiennent compte de l'âge et du sexe. Le carnet de santé français inclut ces courbes. Le calculateur ici est destiné aux adultes de 18 à 65 ans.",
+                    "Non. Les enfants et adolescents ont leurs propres courbes de corpulence (IOTF, OMS) qui tiennent compte de l'âge et du sexe. Le carnet de santé français inclut ces courbes. Le calculateur ici est destiné aux adultes (à partir de 18 ans).",
                 },
                 {
                   question: "Comment calcule-t-on la formule de l'IMC ?",
