@@ -145,10 +145,10 @@ export default function CalculateurTJMFreelance() {
             <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>TJM recommandé</p>
               <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
-                {fmt(resultats.tjm)} &euro;
+                {resultats.joursFacturablesAn > 0 ? <>{fmt(resultats.tjm)} &euro;</> : "—"}
               </p>
               <p className="mt-2 text-lg font-semibold" style={{ color: "var(--accent)" }}>
-                soit {fmtDec(resultats.thm)} &euro; / heure
+                soit {resultats.joursFacturablesAn > 0 ? <>{fmtDec(resultats.thm)} &euro;</> : "—"} / heure
               </p>
               {resultats.joursFacturablesAn > 0 ? (
                 <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
@@ -156,12 +156,12 @@ export default function CalculateurTJMFreelance() {
                 </p>
               ) : (
                 <p className="mt-4 text-sm font-semibold" style={{ color: "#dc2626" }}>
-                  Aucun jour facturable : les jours de congé dépassent les jours travaillés sur l&apos;année
-                  (jours/mois × 12). Ajustez vos paramètres.
+                  Aucun jour facturable : indiquez vos jours travaillés par mois, et vérifiez que les congés
+                  ne dépassent pas le total annuel.
                 </p>
               )}
               <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
-                Le salaire souhaité s&apos;entend avant impôt sur le revenu (ni IR ni versement libératoire ne sont inclus).
+                Hors impôt sur le revenu.
               </p>
             </div>
 
@@ -191,12 +191,12 @@ export default function CalculateurTJMFreelance() {
                 {
                   name: "Estimer votre salaire net cible",
                   text:
-                    "Définissez le revenu net mensuel que vous souhaitez vous verser. Pour un repère, un cadre confirmé du privé en CDI gagne 3 000 à 4 500 € net en région, 4 500 à 7 000 € en Île-de-France. Pensez à viser au moins 20 à 30 pourcent de plus en freelance pour compenser le risque (inter-contrats, maladie, perte de client).",
+                    "Définissez le revenu net mensuel que vous souhaitez vous verser. Pour un repère, un cadre confirmé du privé en CDI gagne 3 000 à 4 500 € net en région, 4 500 à 7 000 € en Île-de-France. Pensez à viser au moins 20 à 30 % de plus en freelance pour compenser le risque (inter-contrats, maladie, perte de client).",
                 },
                 {
                   name: "Renseigner vos charges sociales et frais",
                   text:
-                    "Barème micro 2026 : BIC vente 12,3 pourcent, BIC services / artisanal 21,2 pourcent, BNC libéral hors CIPAV 25,6 pourcent (depuis le 1er janvier 2026), BNC libéral CIPAV 23,2 pourcent. Ajoutez la CFP (0,1 pourcent vente et services commerciaux / 0,2 pourcent libéraux / 0,3 pourcent artisans) et la CFE (annuelle, variable selon commune). En EURL ou SASU IS : entre 30 et 45 pourcent selon le statut TNS ou assimilé salarié. Ajoutez vos frais réels mensuels : mutuelle (50-150 €), assurance RC Pro (15-50 €), comptable (100-300 €), logiciels, coworking, matériel.",
+                    "Barème micro 2026 : BIC vente 12,3 %, BIC services / artisanal 21,2 %, BNC libéral hors CIPAV 25,6 % (depuis le 1er janvier 2026), BNC libéral CIPAV 23,2 %. Ajoutez la CFP (0,1 % vente et services commerciaux / 0,2 % libéraux / 0,3 % artisans) et la CFE (annuelle, variable selon commune). En EURL ou SASU IS : entre 30 et 45 % selon le statut TNS ou assimilé salarié. Ajoutez vos frais réels mensuels : mutuelle (50-150 €), assurance RC Pro (15-50 €), comptable (100-300 €), logiciels, coworking, matériel.",
                 },
                 {
                   name: "Calculer vos jours facturables réels",
@@ -223,7 +223,7 @@ export default function CalculateurTJMFreelance() {
                     Développeur fullstack senior
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Objectif 4 500 € net/mois en SASU, 45 pourcent de charges, 400 € de frais
+                    Objectif 4 500 € net/mois en SASU, 45 % de charges, 400 € de frais
                     mensuels, 200 jours facturables : TJM cible autour de 535 €. Marché français
                     senior fullstack 2026 (indicatif) : entre 600 et 800 €, ce qui laisse de la marge. Au-delà de 800, mieux vaut viser
                     des missions ESN ou freelance plateforme grand compte.
@@ -234,7 +234,7 @@ export default function CalculateurTJMFreelance() {
                     Designer UX/UI freelance
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Objectif 3 200 € net en micro-BNC libéral hors CIPAV (25,6 pourcent en 2026),
+                    Objectif 3 200 € net en micro-BNC libéral hors CIPAV (25,6 % en 2026),
                     250 € de frais, 180 jours facturables (clients PME plus chronophages) : TJM cible autour de 310 €.
                     Marché réel 2026 : 350-550 € selon séniorité et niche (UX research, design
                     system, branding).
@@ -280,36 +280,34 @@ export default function CalculateurTJMFreelance() {
                 <p>
                   <strong>TJM n&apos;égale pas salaire.</strong> Un TJM de 500 € n&apos;est pas
                   équivalent à 500 € de salaire journalier. Sur ces 500 € de chiffre
-                  d&apos;affaires, il faut déduire 21 à 45 pourcent de charges sociales, les frais
+                  d&apos;affaires, il faut déduire 21 à 45 % de charges sociales, les frais
                   professionnels (200-500 €/mois), la TVA si vous êtes assujetti (art. 256 CGI),
                   et les jours non facturés (congés, fériés, prospection). Le net dans la poche
-                  est rarement plus de 50 à 60 pourcent du TJM brut.
+                  est rarement plus de 50 à 60 % du TJM brut.
                 </p>
                 <p>
                   <strong>Sous-estimer les jours non facturés.</strong> Sur environ 252 jours
                   ouvrés (week-ends et fériés déjà exclus), comptez 25 jours de congés, 5-10 jours de
                   maladie ou imprévus, et 15 à 30 jours d&apos;administratif/prospection/formation.
                   Résultat réaliste : environ 190 à 210 jours facturés, jamais 220+. Diviser le revenu
-                  cible par 220 sous-estime le TJM nécessaire d&apos;environ 6 à 15 pourcent.
+                  cible par 220 sous-estime le TJM nécessaire d&apos;environ 6 à 15 %.
                 </p>
                 <p>
                   <strong>Charges sociales : statut compte énormément.</strong> Barème micro 2026 :
-                  BIC vente 12,3 pourcent (CFP 0,1 pourcent), BIC services / artisanal 21,2 pourcent
-                  (CFP 0,1 pourcent commerçant / 0,3 pourcent artisan), BNC libéral hors CIPAV 25,6
-                  pourcent en 2026 (CFP 0,2 pourcent), BNC libéral CIPAV 23,2
-                  pourcent. La CFE est annuelle et varie selon la commune. EURL avec gérant
-                  majoritaire TNS : environ 30-35 pourcent sur la rémunération. SASU avec président
-                  assimilé salarié : 75-80 pourcent en charges patronales + salariales additionnées,
-                  soit l&apos;équivalent de 45 pourcent du brut total. La SASU est confortable
+                  BIC vente 12,3 % (CFP 0,1 %), BIC services / artisanal 21,2 %
+                  (CFP 0,1 % commerçant / 0,3 % artisan), BNC libéral hors CIPAV 25,6 % en 2026 (CFP 0,2 %), BNC libéral CIPAV 23,2 %. La CFE est annuelle et varie selon la commune. EURL avec gérant
+                  majoritaire TNS : environ 30-35 % sur la rémunération. SASU avec président
+                  assimilé salarié : 75-80 % en charges patronales + salariales additionnées,
+                  soit l&apos;équivalent de 45 % du brut total. La SASU est confortable
                   socialement mais lourde fiscalement sous 80-100 k€ de CA.
                 </p>
                 <p>
                   <strong>TVA et franchise en base.</strong> En 2026, la franchise en base TVA
-                  s&apos;applique en dessous des seuils fixés par l&apos;art. 293 B du CGI (à
-                  vérifier sur impots.gouv.fr car ils évoluent). Un TJM HT de 500 € = 600 €
+                  s&apos;applique jusqu&apos;à 37 500 € de chiffre d&apos;affaires en prestations de
+                  services (41 250 € en cours d&apos;année). Un TJM HT de 500 € = 600 €
                   TTC pour le client si vous êtes assujetti. Pour des clients particuliers ou
                   associations non récupératrices de TVA, restez sous le seuil le plus longtemps
-                  possible : c&apos;est 20 pourcent de compétitivité tarifaire en plus.
+                  possible : c&apos;est 20 % de compétitivité tarifaire en plus.
                 </p>
               </div>
             </section>
@@ -320,7 +318,7 @@ export default function CalculateurTJMFreelance() {
                 {
                   question: "Quel TJM pour un développeur freelance en France en 2026 ?",
                   answer:
-                    "TJM moyen marché 2026 : 400-550 € pour un junior (1-3 ans), 550-750 € pour un senior (5+ ans), 750-1 000 € pour un expert / lead / architecte. Les technos rares (Rust, Elixir, IA gen, data engineering Snowflake) tirent les TJM vers le haut. Paris et grandes plateformes ESN type Malt premium permettent +10 à 20 pourcent par rapport aux régions.",
+                    "TJM moyen marché 2026 : 400-550 € pour un junior (1-3 ans), 550-750 € pour un senior (5+ ans), 750-1 000 € pour un expert / lead / architecte. Les technos rares (Rust, Elixir, IA gen, data engineering Snowflake) tirent les TJM vers le haut. Paris et grandes plateformes ESN type Malt premium permettent +10 à 20 % par rapport aux régions.",
                 },
                 {
                   question: "Quelle différence entre TJM et THM ?",
@@ -330,12 +328,12 @@ export default function CalculateurTJMFreelance() {
                 {
                   question: "Combien de jours un freelance facture-t-il par an ?",
                   answer:
-                    "Réaliste : environ 190 à 210 jours facturables / an. Sur 365 jours, retirez 104 week-ends, 25 congés, 5-7 fériés en semaine, 5-10 jours de maladie/imprévus, et 15-30 jours d'administratif (prospection, devis, formation, comptabilité, factures impayées à relancer). Tabler sur plus de 220 jours est irréaliste sauf en régie longue durée (mission ESN +12 mois).",
+                    "Réaliste : environ 190 à 210 jours facturables / an. Sur 365 jours, retirez 104 week-ends, 25 congés, 8 à 10 jours fériés en semaine, 5-10 jours de maladie/imprévus, et 15-30 jours d'administratif (prospection, devis, formation, comptabilité, factures impayées à relancer). Tabler sur plus de 220 jours est irréaliste sauf en régie longue durée (mission ESN +12 mois).",
                 },
                 {
                   question: "Comment négocier son TJM avec un client ?",
                   answer:
-                    "Basez la négociation sur la valeur apportée (gain client mesurable, expertise rare), pas sur vos coûts internes. Connaissez votre TJM plancher (la limite sous laquelle vous perdez de l'argent compte tenu de vos charges et de votre objectif net). Annoncez 10 à 15 pourcent au-dessus de votre cible pour laisser de la marge. Refusez les missions sous votre plancher même en période creuse : un mauvais client coûte toujours plus cher qu'un mois sans CA.",
+                    "Basez la négociation sur la valeur apportée (gain client mesurable, expertise rare), pas sur vos coûts internes. Connaissez votre TJM plancher (la limite sous laquelle vous perdez de l'argent compte tenu de vos charges et de votre objectif net). Annoncez 10 à 15 % au-dessus de votre cible pour laisser de la marge. Refusez les missions sous votre plancher même en période creuse : un mauvais client coûte toujours plus cher qu'un mois sans CA.",
                 },
                 {
                   question: "Quel statut juridique choisir pour optimiser son TJM ?",
@@ -345,12 +343,12 @@ export default function CalculateurTJMFreelance() {
                 {
                   question: "Comment intégrer la TVA dans son TJM ?",
                   answer:
-                    "Le TJM est toujours exprimé en HT entre professionnels. Si vous êtes assujetti TVA, ajoutez 20 pourcent au moment de facturer (ex : TJM 500 € HT = 600 € TTC). Sous franchise en base TVA (art. 293 B du CGI), vous facturez sans TVA mais ne pouvez pas la récupérer sur vos achats. Pour un client B2B qui récupère la TVA, c'est neutre. Pour un particulier, être en franchise = 20 pourcent moins cher en visuel.",
+                    "Le TJM est toujours exprimé en HT entre professionnels. Si vous êtes assujetti TVA, ajoutez 20 % au moment de facturer (ex : TJM 500 € HT = 600 € TTC). Sous franchise en base TVA (art. 293 B du CGI), vous facturez sans TVA mais ne pouvez pas la récupérer sur vos achats. Pour un client B2B qui récupère la TVA, c'est neutre. Pour un particulier, être en franchise = 20 % moins cher en visuel.",
                 },
                 {
                   question: "Mon TJM est-il compétitif sur le marché ?",
                   answer:
-                    "Comparez via les baromètres Malt, Free-Work (ex Freelance-Info), Comet, Hopwork, ou les CCI régionales. Pour un même profil, écart courant : +10 à 20 pourcent en Île-de-France vs province. +15 à 25 pourcent en mission grand compte vs PME. Si votre TJM est très en dessous de la fourchette : sous-évaluation, vous perdez de l'argent. Si très au-dessus : positionnement haut de gamme avec moins de missions mais plus rentables.",
+                    "Comparez via les baromètres Malt, Free-Work (ex Freelance-Info), Comet, Hopwork, ou les CCI régionales. Pour un même profil, écart courant : +10 à 20 % en Île-de-France vs province. +15 à 25 % en mission grand compte vs PME. Si votre TJM est très en dessous de la fourchette : sous-évaluation, vous perdez de l'argent. Si très au-dessus : positionnement haut de gamme avec moins de missions mais plus rentables.",
                 },
               ]}
             />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
 import { impotRevenu } from "@/lib/impot";
+import { imposableTNS } from "../choisir-statut-juridique/calcul";
 
 /* ─── TJM Presets ─── */
 const TJM_PRESETS = [
@@ -31,11 +32,11 @@ const CSG_CRDS_NON_DEDUCTIBLE = 0.024 + 0.005;
 function imposableSalaire(net: number, brut: number) {
   return Math.max(0, (net + brut * 0.9825 * CSG_CRDS_NON_DEDUCTIBLE) * 0.9);
 }
-// Gerant TNS (EURL, art. 62) : hypothese simplificatrice, assiette CSG/CRDS = remuneration +
-// cotisations obligatoires (F2971 pour les taux) ; les ajustements d'assiette propres aux TNS
-// ne sont pas modelises. Abattement de 10 % comme pour les salaires.
-function imposableTNS(net: number, cotisations: number) {
-  return Math.max(0, (net + (net + cotisations) * CSG_CRDS_NON_DEDUCTIBLE) * 0.9);
+// Gerant TNS (EURL, art. 62) : meme fonction que le comparateur de statuts (imposableTNS de
+// choisir-statut-juridique/calcul.ts, assiette CSG/CRDS apres abattement de 26 %), puis
+// abattement de 10 % comme pour les salaires.
+function imposableGerantTNS(net: number, cotisations: number) {
+  return imposableTNS(net, cotisations) * 0.9;
 }
 
 /* ─── Micro BNC : plafond 2026 et franchise en base de TVA (prestations de services) ─── */
@@ -105,7 +106,7 @@ function calcMicro(p: MicroParams) {
     ca <= SEUIL_FRANCHISE_TVA
       ? "Franchise TVA (CA ≤ 37 500 €)"
       : ca <= SEUIL_FRANCHISE_TVA_MAJORE
-        ? "Franchise TVA possible (seuil majoré 41 250 €, si CA N-1 ≤ 37 500 €)"
+        ? "Franchise de TVA encore possible si votre CA de l'an dernier ne dépassait pas 37 500 €"
         : null;
   return {
     ca,
@@ -254,7 +255,7 @@ function calcEURL(p: EURLParams) {
   const dividendesNets = dividendesBruts - prelDividendes;
 
   // IR sur la remuneration (+ CSG non deductible/CRDS, apres abattement de 10%)
-  const impotRemuneration = calcImpot(imposableTNS(remunerationNette, cotisationsTNS), p.parts, p.couple, p.parentIsole);
+  const impotRemuneration = calcImpot(imposableGerantTNS(remunerationNette, cotisationsTNS), p.parts, p.couple, p.parentIsole);
 
   const totalNet = remunerationNette - impotRemuneration + dividendesNets;
 
@@ -287,6 +288,12 @@ function calcEURL(p: EURLParams) {
     ],
   };
 }
+
+/* ─── Lecture des champs : un 0 saisi reste 0, seul un champ vide ou invalide prend la valeur par défaut ─── */
+const num = (v: string, d: number) => {
+  const n = parseFloat(v.replace(",", "."));
+  return Number.isFinite(n) ? Math.max(0, n) : d;
+};
 
 /* ─── Formatter ─── */
 const fmt = (n: number) =>
@@ -339,8 +346,8 @@ export default function FreelanceVsCDI() {
     () =>
       calcCDI({
         brutAnnuel: parseFloat(salaireBrut) || 0,
-        tauxChargesSalariales: (parseFloat(cdiTauxSalariales) || 22) / 100,
-        tauxChargesPatronales: (parseFloat(cdiTauxPatronales) || 45) / 100,
+        tauxChargesSalariales: num(cdiTauxSalariales, 22) / 100,
+        tauxChargesPatronales: num(cdiTauxPatronales, 45) / 100,
         parts: partsNum,
         couple,
         parentIsole,
@@ -354,7 +361,7 @@ export default function FreelanceVsCDI() {
       calcMicro({
         tjm: tjmNum,
         joursAn: joursNum,
-        tauxCotisations: (parseFloat(microTauxCotisations) || 25.6) / 100,
+        tauxCotisations: num(microTauxCotisations, 25.6) / 100,
         parts: partsNum,
         couple,
         parentIsole,
@@ -368,9 +375,9 @@ export default function FreelanceVsCDI() {
         tjm: tjmNum,
         joursAn: joursNum,
         pctRemuneration: sasuPctRemuneration / 100,
-        tauxChargesPatronales: (parseFloat(sasuTauxPatronales) || 45) / 100,
-        tauxChargesSalariales: (parseFloat(sasuTauxSalariales) || 22) / 100,
-        pctFraisPro: (parseFloat(sasuPctFrais) || 5) / 100,
+        tauxChargesPatronales: num(sasuTauxPatronales, 45) / 100,
+        tauxChargesSalariales: num(sasuTauxSalariales, 22) / 100,
+        pctFraisPro: num(sasuPctFrais, 5) / 100,
         parts: partsNum,
         couple,
         parentIsole,
@@ -394,9 +401,9 @@ export default function FreelanceVsCDI() {
         tjm: tjmNum,
         joursAn: joursNum,
         pctRemuneration: eurlPctRemuneration / 100,
-        tauxCotisationsTNS: (parseFloat(eurlTauxTNS) || 45) / 100,
-        pctFraisPro: (parseFloat(eurlPctFrais) || 5) / 100,
-        capitalSocial: parseFloat(eurlCapitalCCA) || 1000,
+        tauxCotisationsTNS: num(eurlTauxTNS, 45) / 100,
+        pctFraisPro: num(eurlPctFrais, 5) / 100,
+        capitalSocial: num(eurlCapitalCCA, 1000),
         parts: partsNum,
         couple,
         parentIsole,
@@ -415,7 +422,7 @@ export default function FreelanceVsCDI() {
         return calcMicro({
           tjm: t,
           joursAn: joursNum,
-          tauxCotisations: (parseFloat(microTauxCotisations) || 25.6) / 100,
+          tauxCotisations: num(microTauxCotisations, 25.6) / 100,
           parts: partsNum,
           couple,
           parentIsole,
@@ -425,9 +432,9 @@ export default function FreelanceVsCDI() {
           tjm: t,
           joursAn: joursNum,
           pctRemuneration: sasuPctRemuneration / 100,
-          tauxChargesPatronales: (parseFloat(sasuTauxPatronales) || 45) / 100,
-          tauxChargesSalariales: (parseFloat(sasuTauxSalariales) || 22) / 100,
-          pctFraisPro: (parseFloat(sasuPctFrais) || 5) / 100,
+          tauxChargesPatronales: num(sasuTauxPatronales, 45) / 100,
+          tauxChargesSalariales: num(sasuTauxSalariales, 22) / 100,
+          pctFraisPro: num(sasuPctFrais, 5) / 100,
           parts: partsNum,
           couple,
           parentIsole,
@@ -437,9 +444,9 @@ export default function FreelanceVsCDI() {
           tjm: t,
           joursAn: joursNum,
           pctRemuneration: eurlPctRemuneration / 100,
-          tauxCotisationsTNS: (parseFloat(eurlTauxTNS) || 45) / 100,
-          pctFraisPro: (parseFloat(eurlPctFrais) || 5) / 100,
-          capitalSocial: parseFloat(eurlCapitalCCA) || 1000,
+          tauxCotisationsTNS: num(eurlTauxTNS, 45) / 100,
+          pctFraisPro: num(eurlPctFrais, 5) / 100,
+          capitalSocial: num(eurlCapitalCCA, 1000),
           parts: partsNum,
           couple,
           parentIsole,
@@ -690,7 +697,7 @@ export default function FreelanceVsCDI() {
                   onChange={(e) => {
                     const estCouple = e.target.value === "couple";
                     setCouple(estCouple);
-                    if (estCouple && (parseFloat(parts) || 1) < 2) setParts("2");
+                    if (estCouple && num(parts, 1) < 2) setParts("2");
                     if (!estCouple && parts === "2") setParts("1");
                   }}
                   className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
@@ -717,9 +724,9 @@ export default function FreelanceVsCDI() {
             )}
             {!micro.eligible && !joursInvalides && (
               <p className="rounded-lg border-l-4 px-3 py-2 text-xs" style={{ borderColor: "#dc2626", background: "var(--surface-alt)", color: "var(--foreground)" }}>
-                Avec {fmt(micro.ca)} &euro; de CA, la micro-entreprise n&apos;est pas possible (plafond micro BNC
-                2026 : {fmt(PLAFOND_MICRO_BNC)} &euro;) : elle est exclue du classement. Le CA dépasse aussi le
-                seuil de franchise de TVA, la TVA doit donc être facturée.
+                Avec {fmt(micro.ca)} &euro; de CA, la micro-entreprise ne tient pas dans la durée : le régime se
+                perd après deux années de suite au-dessus de {fmt(PLAFOND_MICRO_BNC)} &euro;. Elle est exclue du
+                classement. À ce niveau, la TVA doit aussi être facturée.
               </p>
             )}
             {!couple && partsNum >= 1.5 && (
@@ -1547,9 +1554,9 @@ export default function FreelanceVsCDI() {
                   <li><strong className="text-[var(--foreground)]">EURL (IS)</strong> : gérant TNS, cotisations ~45% mais base plus avantageuse, dividendes soumis à cotisations au-delà de 10% du capital</li>
                 </ul>
                 <p>
-                  En règle générale, un freelance doit facturer un TJM (taux journalier moyen) 1,5 à 2 fois supérieur
-                  à l&apos;équivalent salarié brut journalier pour obtenir un revenu net comparable, en raison des charges
-                  sociales, de l&apos;absence de congés payés et de la mutuelle à sa charge.
+                  Dans ce simulateur, le TJM (taux journalier moyen) d&apos;équilibre vaut environ 1,1 à 1,5 fois le brut
+                  journalier du salarié (brut annuel divisé par ses jours travaillés) selon le statut. Visez plutôt 1,5
+                  à 2 fois pour couvrir les périodes sans mission, la mutuelle et la prévoyance.
                 </p>
               </div>
             </div>
@@ -1560,12 +1567,12 @@ export default function FreelanceVsCDI() {
                 {
                   question: "Quel TJM pour gagner autant qu'en CDI ?",
                   answer:
-                    "Cela dépend de votre statut juridique et de votre salaire CDI de référence. Avec les paramètres par défaut du simulateur (200 jours facturés, 1 part fiscale), un salaire brut annuel de 45 000 € en CDI (environ 32 170 € net après impôt) est égalé à partir d'environ 231 €/jour en micro-entreprise, 303 €/jour en SASU et 308 €/jour en EURL. Ce TJM d'équilibre n'inclut aucune marge pour l'intercontrat : prévoyez-en une. Utilisez le simulateur pour un calcul précis adapté à votre situation et au nombre de jours facturés par an.",
+                    "Cela dépend de votre statut juridique et de votre salaire CDI de référence. Avec les paramètres par défaut du simulateur (200 jours facturés, 1 part fiscale), un salaire brut annuel de 45 000 € en CDI est égalé à partir d'environ 230 €/jour en micro-entreprise et 300 à 310 €/jour en SASU ou EURL. Ce TJM d'équilibre n'inclut aucune marge pour l'intercontrat : prévoyez-en une. Utilisez le simulateur pour un calcul précis adapté à votre situation et au nombre de jours facturés par an.",
                 },
                 {
                   question: "Micro-entreprise ou SASU : quel statut choisir ?",
                   answer:
-                    "La micro-entreprise convient pour débuter : pas de comptabilité complexe, cotisations simples (25,6 % du CA pour BNC en 2026). La SASU est plus avantageuse au-delà de 50 000 € de CA grâce à l'optimisation rémunération/dividendes. Elle offre aussi une meilleure protection sociale (régime général) et aucun plafond de chiffre d'affaires.",
+                    "La micro-entreprise convient pour débuter : pas de comptabilité complexe, cotisations simples (25,6 % du CA pour BNC en 2026). La SASU devient intéressante à l'approche du plafond de 83 600 €, si vos frais réels sont élevés ou si vous voulez conserver vos allocations chômage. En revenu net seul, la micro-entreprise reste devant dans ce simulateur jusqu'au plafond. La SASU offre aussi une meilleure protection sociale (régime général) et n'a pas de plafond de chiffre d'affaires.",
                 },
                 {
                   question: "Comment sont calculés les impôts en freelance ?",
@@ -1575,7 +1582,7 @@ export default function FreelanceVsCDI() {
                 {
                   question: "Combien de jours travaillés par an en freelance ?",
                   answer:
-                    "En moyenne, un freelance facture entre 180 et 220 jours par an. Le calcul : 365 jours - 104 weekends - 10 jours fériés - 25 jours de congés - 10-20 jours de prospection/admin/formation = 206-216 jours nets facturés. C'est cette base qu'il faut multiplier par votre TJM pour estimer votre CA annuel.",
+                    "En moyenne, un freelance facture environ 190 à 215 jours par an. Le calcul : 365 jours - 104 weekends - 9 jours fériés en semaine - 25 jours de congés - 10-20 jours de prospection/admin/formation = 207-217 jours nets facturés. C'est cette base qu'il faut multiplier par votre TJM pour estimer votre CA annuel.",
                 },
                 {
                   question: "Faut-il une assurance professionnelle obligatoire ?",

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Capacité d’emprunt 2026 : combien puis-je emprunter ? - Gratuit",
   description:
-    "Calculez votre capacité d’emprunt immobilier 2026 selon la règle HCSF des 35 % (assurance comprise) : mensualité maximale, capital empruntable, budget total avec apport, frais de notaire, reste à vivre et sensibilité au taux et à la durée. Gratuit, sans inscription.",
+    "Calculez votre capacité d’emprunt immobilier 2026 selon la règle des 35 % : mensualité maximale, capital empruntable, budget avec apport et frais de notaire. Gratuit.",
   keywords: [
     "capacité d'emprunt",
     "calcul capacité d'emprunt",

@@ -21,11 +21,13 @@ export default function CalculateurIMC() {
   const p = parseFloat(poids) || 0;
   const tailleSaisie = parseFloat(taille) || 0;
   // Taille attendue en cm ; une saisie en metres (ex. 1,75) est convertie.
-  const enMetres = tailleSaisie > 0 && tailleSaisie < 3;
+  // Saisie decimale uniquement : pendant la frappe de "175", le "1" n'est pas pris pour 1 m.
+  const enMetres = tailleSaisie >= 1 && tailleSaisie < 3 && !Number.isInteger(tailleSaisie);
   const tailleCm = enMetres ? tailleSaisie * 100 : tailleSaisie;
   const tailleValide = tailleCm >= 50 && tailleCm <= 250;
   const t = tailleCm / 100;
-  const valide = p > 0 && tailleValide;
+  const poidsValide = p >= 20 && p <= 400;
+  const valide = poidsValide && tailleValide;
   const imc = valide ? p / (t * t) : 0;
   const cat = valide ? CATEGORIES.find((c) => imc >= c.min && imc < c.max) ?? null : null;
   const couleur = cat ? cat.color : "var(--muted)";
@@ -33,7 +35,9 @@ export default function CalculateurIMC() {
     ? "Saisissez un poids et une taille"
     : !tailleValide
       ? "Taille à saisir en centimètres (entre 50 et 250 cm)"
-      : null;
+      : !poidsValide
+        ? "Poids à saisir en kilos (entre 20 et 400 kg)"
+        : null;
 
   const poidsMin = 18.5 * t * t;
   const poidsMax = 25 * t * t;
@@ -86,7 +90,7 @@ export default function CalculateurIMC() {
               )}
               {valide && enMetres && (
                 <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                  Taille interprétée en mètres et convertie en {fmt(tailleCm)} cm.
+                  Taille interprétée en mètres et convertie en {Math.round(tailleCm)} cm.
                 </p>
               )}
             </div>
@@ -100,7 +104,11 @@ export default function CalculateurIMC() {
                     <div className="h-3 w-3 rounded-full" style={{ background: c.color }} />
                     <span className="w-44 text-sm font-medium">{c.label}</span>
                     <span className="text-xs" style={{ color: "var(--muted)" }}>
-                      {c.min} - {c.max === Infinity ? "+" : c.max}
+                      {c.min === 0
+                        ? `moins de ${c.max.toLocaleString("fr-FR")}`
+                        : c.max === Infinity
+                          ? `${c.min.toLocaleString("fr-FR")} et plus`
+                          : `${c.min.toLocaleString("fr-FR")} à ${c.max.toLocaleString("fr-FR")}`}
                     </span>
                     {valide && imc >= c.min && imc < c.max && (
                       <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style={{ background: c.color }}>VOUS</span>
@@ -124,7 +132,7 @@ export default function CalculateurIMC() {
 
             <ToolHowToSection
               title="Comment calculer votre IMC en 3 étapes"
-              description="L'IMC (Indice de Masse Corporelle) est l'indicateur utilisé par l'OMS pour estimer la corpulence de l'adulte ; ses seuils sont les mêmes quel que soit l'âge adulte et le sexe."
+              description="L'IMC (Indice de Masse Corporelle) est l'indicateur utilisé par l'OMS pour estimer la corpulence de l'adulte ; ses seuils sont les mêmes pour tous les adultes, quels que soient l'âge et le sexe."
               steps={[
                 {
                   name: "Mesurer votre poids",
@@ -200,7 +208,7 @@ export default function CalculateurIMC() {
                 {
                   question: "À partir de quel IMC faut-il consulter un médecin ?",
                   answer:
-                    "Il est recommandé de consulter un médecin si votre IMC est inférieur à 18,5 (insuffisance pondérale ; c'est l'un des critères de dénutrition retenus par la HAS, avec un seuil de 22 à partir de 70 ans) ou supérieur ou égal à 30 (obésité). Un IMC supérieur à 35 correspond à une obésité sévère qui augmente significativement les risques cardiovasculaires, de diabète de type 2 et de certains cancers. Votre médecin pourra vous orienter vers un suivi nutritionnel adapté.",
+                    "Il est recommandé de consulter un médecin si votre IMC est inférieur à 18,5 (insuffisance pondérale) ou supérieur ou égal à 30 (obésité). À partir de 70 ans, consultez dès que l'IMC passe sous 22 : c'est l'un des critères de dénutrition retenus par la HAS. À partir de 35, on parle d'obésité sévère, qui augmente nettement les risques cardiovasculaires, de diabète de type 2 et de certains cancers. Votre médecin pourra vous orienter vers un suivi nutritionnel adapté.",
                 },
                 {
                   question: "L'IMC s'applique-t-il aux enfants ?",

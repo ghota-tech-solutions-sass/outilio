@@ -12,7 +12,6 @@ const MILESTONES = [
   { week: 16, label: "Le sexe peut être déterminé" },
   { week: 20, label: "Mouvements ressentis par la maman" },
   { week: 22, label: "Échographie morphologique" },
-  { week: 24, label: "Viabilité : seuil variable selon les équipes" },
   { week: 28, label: "Début du 3e trimestre" },
   { week: 32, label: "Échographie de croissance" },
   { week: 37, label: "Bébé à terme" },
@@ -149,7 +148,7 @@ export default function CalculateurGrossesse() {
                   <p className="text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: daysRemaining < 0 ? "#dc2626" : "var(--primary)" }}>
                     {Math.max(0, daysRemaining)}
                   </p>
-                  <p className="mt-1 text-xs font-medium" style={{ color: "var(--muted)" }}>Jours restants</p>
+                  <p className="mt-1 text-xs font-medium" style={{ color: "var(--muted)" }}>Jours avant la date prévue (40 SA)</p>
                 </div>
               </div>
 
@@ -218,7 +217,7 @@ export default function CalculateurGrossesse() {
                     "Le calculateur affiche : la date prévue d'accouchement (DPA), la date estimée de conception (J+14 en cycle de 28 jours), votre nombre de semaines de grossesse en SA, le trimestre en cours et les jours restants jusqu'à la DPA.",
                 },
                 {
-                  name: "Suivre les étapes clés (milestones)",
+                  name: "Suivre les étapes clés",
                   text:
                     "Le calendrier des étapes liste les rendez-vous médicaux importants : échographie de datation (12 SA), morphologique (22 SA), de croissance (32 SA) et la naissance prévue (40 SA selon Naegele, 41 SA selon la convention française). Ces dates sont indicatives, votre suivi médical les précisera.",
                 },
@@ -249,24 +248,24 @@ export default function CalculateurGrossesse() {
                   DPA = DDR + 280 jours. Elle suppose un cycle régulier de 28 jours et une ovulation au
                   14e jour. Pour des cycles plus longs ou plus courts, l&apos;estimation est ajustée par
                   l&apos;échographie de datation. En France, le terme est souvent fixé à 41 SA
-                  (DDR + 287 jours) ; une naissance est dite à terme entre 37 SA et 41 SA + 6 jours,
-                  soit 259 à 293 jours après la DDR.
+                  (DDR + 287 jours).
                 </p>
                 <p>
                   <strong>Peu de bébés naissent le jour prévu.</strong> Seule une petite minorité des
                   naissances a lieu exactement à la DPA. Selon le CNGOF, le terme s&apos;étend de 37 SA à
-                  41 SA + 6 jours ; on parle de grossesse prolongée à partir de 41 SA (un suivi
+                  41 SA + 6 jours (259 à 293 jours après la DDR) ; on parle de grossesse prolongée à partir de 41 SA (un suivi
                   rapproché est alors mis en place) et de terme dépassé à partir de 42 SA.
                 </p>
                 <p>
                   <strong>Les 3 échographies recommandées en France.</strong> Échographie de datation
                   (11-13 SA) pour confirmer la DPA et détecter les anomalies précoces. Échographie
-                  morphologique (20-25 SA, souvent vers 22 SA) pour examen détaillé des organes.
+                  morphologique (20-24 SA, souvent vers 22 SA) pour examen détaillé des organes.
                   Échographie de croissance (30-35 SA, souvent vers 32 SA) pour évaluer la position du bébé et la croissance.
                 </p>
                 <p>
                   <strong>Sources médicales de référence.</strong> Haute Autorité de Santé (HAS), Collège
-                  National des Gynécologues et Obstétriciens Français (CNGOF), Santé publique France.
+                  National des Gynécologues et Obstétriciens Français (CNGOF), Santé publique France,
+                  Assurance Maladie (ameli.fr).
                   Ce calculateur ne remplace pas le suivi prénatal et n&apos;a pas vocation à poser ou
                   exclure un diagnostic.
                 </p>
@@ -294,7 +293,7 @@ export default function CalculateurGrossesse() {
                 {
                   question: "Pourquoi ma DPA diffère-t-elle de celle de mon médecin ?",
                   answer:
-                    "Le calculateur utilise la règle de Naegele de base. Votre professionnel de santé peut ajuster la DPA selon votre cycle réel, l'échographie de datation ou la longueur cranio-caudale du fœtus. Faites toujours confiance à la date donnée par votre suivi médical.",
+                    "Première raison : en France, la date de terme annoncée correspond souvent à 41 SA, soit 7 jours après la date de Naegele (40 SA) affichée en premier ici ; comparez avec l'étape « Terme à 41 SA ». Ensuite, votre professionnel de santé peut ajuster la date selon votre cycle réel ou l'échographie de datation (mesure de la longueur cranio-caudale). Faites toujours confiance à la date donnée par votre suivi médical.",
                 },
                 {
                   question: "À quel moment l'échographie de datation est-elle réalisée ?",
@@ -304,7 +303,7 @@ export default function CalculateurGrossesse() {
                 {
                   question: "Quels sont les rendez-vous médicaux remboursables en France ?",
                   answer:
-                    "Le suivi prénatal comprend 7 consultations mensuelles obligatoires et 3 échographies recommandées (vers 12, 22 et 32 SA) : celles réalisées jusqu'à la fin du 5e mois sont remboursées à 70 %, celle réalisée à partir du 1er jour du 6e mois est prise en charge à 100 %. S'y ajoutent l'entretien prénatal précoce (obligatoire) et 7 séances de préparation à la naissance et à la parentalité, pris en charge à 100 %. Le tout est suivi par sage-femme, médecin généraliste ou gynécologue.",
+                    "Le suivi prénatal comprend 7 examens obligatoires (une première consultation, puis un examen par mois à partir du 4e mois), pris en charge à 100 %, et 3 échographies recommandées (vers 12, 22 et 32 SA) : celles réalisées jusqu'à la fin du 5e mois sont remboursées à 70 %, celle réalisée à partir du 1er jour du 6e mois est prise en charge à 100 %. S'y ajoutent l'entretien prénatal précoce (obligatoire) et 7 séances de préparation à la naissance et à la parentalité, pris en charge à 100 %. Le tout est suivi par sage-femme, médecin généraliste ou gynécologue.",
                 },
                 {
                   question: "Mes données sont-elles confidentielles ?",

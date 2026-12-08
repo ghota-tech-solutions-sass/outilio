@@ -677,7 +677,7 @@ export default function ChoisirStatutJuridique() {
                 </li>
                 <li>
                   Impôt sur le revenu : barème 2026 avec quotient familial, plafonnement (case T des parents isolés comprise) et décote, abattement de 10 % sur les
-                  rémunérations de dirigeant, aucun autre revenu dans le foyer. EI au réel et EURL / SASU à l&apos;IR (options) non modélisées.
+                  rémunérations de dirigeant, CSG non déductible et CRDS ajoutées au revenu imposable (estimation), aucun autre revenu dans le foyer. EI au réel et EURL / SASU à l&apos;IR (options) non modélisées.
                 </li>
                 <li>
                   Franchise de TVA jusqu&apos;à {eur(SEUIL_TVA[activite])} de CA pour votre activité ; la TVA ne change pas le revenu

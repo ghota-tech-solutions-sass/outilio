@@ -20,9 +20,10 @@ const RATES: Record<string, { label: string; rate: number }> = {
 const SMIC_BRUT_2026 = 1897.35;
 const SMIC_NET_2026 = 1501.94;
 
-// Repères Insee (Insee Première n° 2079, secteur privé 2024, net mensuel en EQTP)
-const NET_MEDIAN_PRIVE = 2190;
-const NET_D9_PRIVE = 4334; // seuil des 10 % les mieux payés
+// Repères Insee (Insee Première n° 2132, secteur privé 2025, net mensuel en EQTP)
+// https://www.insee.fr/fr/statistiques/9087193
+const NET_MEDIAN_PRIVE = 2238;
+const NET_D9_PRIVE = 4441; // seuil des 10 % les mieux payés
 
 // CSG non déductible (2,4 %) + CRDS (0,5 %) sur 98,25 % du brut : réintégrées au net imposable
 // https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
@@ -37,9 +38,9 @@ const ABATTEMENT_MAX = 14555;
 // pas des montants bruts publiés par l'Insee.
 const PRESETS_BRUT = [
   { label: "SMIC", value: SMIC_BRUT_2026 },
-  { label: "Médian", value: 2810 },
+  { label: "Médian", value: 2870 },
   { label: "Cadre", value: 5333 },
-  { label: "Top 10%", value: 5560 },
+  { label: "Top 10%", value: 5695 },
 ];
 
 const PRESETS_NET = [
@@ -86,7 +87,16 @@ export default function CalculateurSalaire() {
   const netApresImpot = net - monthlyTax;
   const charges = brut - net;
   const tmi = Math.round(ir.tmi * 100);
-  const vsSmic = SMIC_NET_2026 > 0 ? ((netApresImpot / SMIC_NET_2026) - 1) * 100 : 0;
+  // Repère SMIC : on compare ce que l'utilisateur a saisi au SMIC de même nature (brut avec brut,
+  // net avec net). Comparer le net estimé à 22 % au SMIC net officiel afficherait « sous le SMIC »
+  // pour un salaire au SMIC (1 897,35 € brut x 0,78 = 1 479,93 € < 1 501,94 €), car le taux réel
+  // de cotisations au SMIC est plus faible (~21 %). Tolérance de 1 € pour les arrondis.
+  const vsSmic = mode === "brut-to-net"
+    ? ((brut / SMIC_BRUT_2026) - 1) * 100
+    : ((net / SMIC_NET_2026) - 1) * 100;
+  const auSmic = mode === "brut-to-net"
+    ? Math.abs(brut - SMIC_BRUT_2026) < 1
+    : Math.abs(net - SMIC_NET_2026) < 1;
 
   const fmt = (n: number) =>
     n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -355,16 +365,17 @@ export default function CalculateurSalaire() {
                   </div>
                   <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-                      Repère vs SMIC net 2026
+                      Repère vs SMIC 2026
                     </p>
-                    <p className="mt-1 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: vsSmic >= 0 ? "var(--primary)" : "#dc2626" }}>
-                      {vsSmic >= 0 ? "+" : ""}{vsSmic.toFixed(0)}%
+                    <p className="mt-1 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: auSmic || vsSmic >= 0 ? "var(--primary)" : "#dc2626" }}>
+                      {auSmic ? "≈ SMIC" : `${vsSmic >= 0 ? "+" : ""}${vsSmic.toFixed(0)}%`}
                     </p>
                     <p className="mt-1 text-[11px]" style={{ color: "var(--muted)" }}>
-                      {net >= NET_D9_PRIVE && "Parmi les 10 % les mieux payés du privé (plus de 4 334 € net, Insee 2024)."}
-                      {net >= NET_MEDIAN_PRIVE && net < NET_D9_PRIVE && "Au-dessus du salaire médian du privé (2 190 € net, Insee 2024)."}
-                      {net < NET_MEDIAN_PRIVE && vsSmic >= 0 && `Au-dessus du SMIC net (${fmt(SMIC_NET_2026)} €).`}
-                      {net < NET_MEDIAN_PRIVE && vsSmic < 0 && `En-dessous du SMIC net (${fmt(SMIC_NET_2026)} €).`}
+                      {net >= NET_D9_PRIVE && `Parmi les 10 % les mieux payés du privé (plus de ${NET_D9_PRIVE.toLocaleString("fr-FR")} € net, Insee 2025).`}
+                      {net >= NET_MEDIAN_PRIVE && net < NET_D9_PRIVE && `Au-dessus du salaire médian du privé (${NET_MEDIAN_PRIVE.toLocaleString("fr-FR")} € net, Insee 2025).`}
+                      {net < NET_MEDIAN_PRIVE && auSmic && `Au niveau du SMIC : le net officiel est de ${fmt(SMIC_NET_2026)} € (l'outil applique un taux moyen de ${Math.round(rate * 100)} %).`}
+                      {net < NET_MEDIAN_PRIVE && !auSmic && vsSmic >= 0 && `Au-dessus du SMIC (${fmt(SMIC_BRUT_2026)} € brut, ${fmt(SMIC_NET_2026)} € net).`}
+                      {net < NET_MEDIAN_PRIVE && !auSmic && vsSmic < 0 && `En dessous du SMIC (${fmt(SMIC_BRUT_2026)} € brut, ${fmt(SMIC_NET_2026)} € net).`}
                     </p>
                   </div>
                 </div>
@@ -408,7 +419,7 @@ export default function CalculateurSalaire() {
                   desc="Barème officiel + TMI détaillé"
                 />
                 <CrossLinkCard
-                  href="/outils/calculateur-pret-immobilier"
+                  href="/outils/capacite-emprunt"
                   emoji="🏠"
                   title="Capacité d'emprunt"
                   desc="Mensualité max selon HCSF 35%"
@@ -423,7 +434,7 @@ export default function CalculateurSalaire() {
                 {
                   name: "Choisir votre statut",
                   text:
-                    "Non-cadre privé (~22 % de charges salariales), cadre privé (~25 %), fonction publique (~19 %, approximatif). Cadres et non-cadres cotisent tous à l'AGIRC-ARRCO : l'écart vient surtout de la cotisation APEC, de la contribution d'équilibre technique (CET), de la prévoyance cadre et de la tranche 2 au-delà du plafond de la Sécurité sociale. La fonction publique relève de régimes spécifiques.",
+                    "Non-cadre privé (~22 % de cotisations salariales), cadre privé (~25 %), fonction publique (~19 %). Ce sont des moyennes : l'écart entre cadre et non-cadre vient surtout de la prévoyance et de cotisations propres aux cadres (détail dans la FAQ).",
                 },
                 {
                   name: "Saisir votre salaire brut",
@@ -495,12 +506,12 @@ export default function CalculateurSalaire() {
                 {
                   question: "Quelle différence entre salaire brut et net ?",
                   answer:
-                    "Le salaire brut est la rémunération totale avant toute déduction. Le salaire net est ce que vous percevez réellement après déduction des cotisations salariales (assurance maladie, retraite, chômage, CSG, CRDS). En France, la différence représente environ 19 % à 25 % du brut selon votre statut. Depuis 2019, le net 'après impôt' figurant sur votre fiche de paie tient également compte du prélèvement à la source.",
+                    "Le salaire brut est la rémunération totale avant toute déduction. Le salaire net est ce que vous percevez réellement après déduction des cotisations salariales (retraite de base et complémentaire, CSG, CRDS, et selon l'entreprise mutuelle et prévoyance). En France, la différence représente environ 19 % à 25 % du brut selon votre statut. Depuis 2019, le net 'après impôt' figurant sur votre fiche de paie tient également compte du prélèvement à la source.",
                 },
                 {
                   question: "Quel est le taux de charges salariales en 2026 ?",
                   answer:
-                    "En 2026, les cotisations salariales représentent en moyenne 22 % du salaire brut pour un non-cadre et 25 % pour un cadre dans le secteur privé. Ces charges incluent la CSG (9,2 % dont 6,8 % déductibles), la CRDS (0,5 %), les cotisations retraite de base et complémentaire, et l'assurance chômage. Les taux exacts dépendent de votre convention collective et de votre tranche de salaire.",
+                    "En 2026, les cotisations salariales représentent en moyenne 22 % du salaire brut pour un non-cadre et 25 % pour un cadre dans le secteur privé. Ces charges incluent la CSG (9,2 % dont 6,8 % déductibles), la CRDS (0,5 %), les cotisations retraite de base et complémentaire, ainsi que la mutuelle et la prévoyance d'entreprise. Le salarié ne paie plus de cotisation maladie ni chômage (sauf maladie en Alsace-Moselle). Les taux exacts dépendent de votre convention collective et de votre tranche de salaire.",
                 },
                 {
                   question: "Comment est calculé le prélèvement à la source ?",
@@ -515,7 +526,7 @@ export default function CalculateurSalaire() {
                 {
                   question: "Comment calculer son salaire annuel net ?",
                   answer:
-                    "Multipliez votre net mensuel par 12 (ou 13 si vous avez un 13e mois). Attention : pour un calcul précis, n'oubliez pas les primes (intéressement, participation, ancienneté), qui peuvent être soumises à des règles fiscales différentes (PEE, PERCO).",
+                    "Multipliez votre net mensuel par 12 (ou 13 si vous avez un 13e mois). Attention : pour un calcul précis, n'oubliez pas les primes (intéressement, participation, ancienneté), qui peuvent être soumises à des règles fiscales différentes (PEE, PER collectif).",
                 },
                 {
                   question: "Le calculateur garde-t-il mes données ?",

@@ -210,6 +210,9 @@ export default function SimulateurPrimeActivite() {
                   </label>
                   <input id="pa-revenus" type="number" min="0" value={revenus} onChange={(e) => setRevenus(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                  <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+                    Indiquez le « montant net social » de votre bulletin de paie.
+                  </p>
                 </div>
                 {situation === "couple" && (
                   <div>

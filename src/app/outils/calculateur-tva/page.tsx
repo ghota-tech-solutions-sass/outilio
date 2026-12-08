@@ -143,7 +143,7 @@ export default function CalculateurTVA() {
                         color: rate === t.value ? "white" : "var(--foreground)",
                       }}
                     >
-                      {t.value}%
+                      {t.value.replace(".", ",")} %
                     </button>
                   ))}
                 </div>
@@ -152,7 +152,7 @@ export default function CalculateurTVA() {
 
             <div className="grid grid-cols-3 gap-4">
               <ResultCard label="Montant HT" value={`${fmt(ht)} €`} />
-              <ResultCard label={`TVA (${rate}%)`} value={`${fmt(tva)} €`} accent />
+              <ResultCard label={`TVA (${rate.replace(".", ",")} %)`} value={`${fmt(tva)} €`} accent />
               <ResultCard label="Montant TTC" value={`${fmt(ttc)} €`} primary />
             </div>
 
@@ -167,7 +167,7 @@ export default function CalculateurTVA() {
                 </div>
                 <div className="space-y-1">
                   <Row label="Montant HT" value={`${fmt(ht)} €`} sub dotColor="#0d4f3c" />
-                  <Row label={`TVA (${rate}%)`} value={`${fmt(tva)} €`} sub dotColor="#e8963e" />
+                  <Row label={`TVA (${rate.replace(".", ",")} %)`} value={`${fmt(tva)} €`} sub dotColor="#e8963e" />
                   <Row label="Montant TTC" value={`${fmt(ttc)} €`} highlight primary dotColor="var(--primary)" />
                 </div>
               </div>
@@ -182,7 +182,7 @@ export default function CalculateurTVA() {
                     x {(1 + r).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })}
                   </p>
                   <p className="mt-1 text-[11px]" style={{ color: "var(--muted)" }}>
-                    Pour passer du HT au TTC à {rate}%, multipliez par {(1 + r).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })}.
+                    Pour passer du HT au TTC à {rate.replace(".", ",")} %, multipliez par {(1 + r).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })}.
                   </p>
                 </div>
                 <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
@@ -376,12 +376,12 @@ export default function CalculateurTVA() {
                 {
                   question: "Quel taux de TVA pour la restauration ?",
                   answer:
-                    "Le taux normal en restauration est 10 % pour la consommation sur place et pour les plats à emporter ou livrés destinés à une consommation immédiate. À emporter, les produits alimentaires non destinés à une consommation immédiate relèvent en principe de 5,5 %. L'alcool reste à 20 %. La restauration scolaire et certains repas livrés en lien avec une prestation de services (traiteur) peuvent être à 5,5 % ou 10 % selon le cas.",
+                    "En restauration, le taux habituel est de 10 % pour la consommation sur place et pour les plats à emporter ou livrés destinés à une consommation immédiate. À emporter, les produits alimentaires non destinés à une consommation immédiate relèvent en principe de 5,5 %. L'alcool reste à 20 %. La restauration scolaire et certains repas livrés en lien avec une prestation de services (traiteur) peuvent être à 5,5 % ou 10 % selon le cas.",
                 },
                 {
                   question: "Quel taux de TVA pour des travaux dans un logement ?",
                   answer:
-                    "Travaux d'amélioration, transformation et entretien dans un logement de plus de 2 ans : 10 %. Travaux de rénovation énergétique éligibles (isolation, chaudière à haute performance, pompe à chaleur, etc.) : 5,5 %. Construction neuve ou logement de moins de 2 ans : 20 %.",
+                    "Travaux d'amélioration, transformation et entretien dans un logement de plus de 2 ans : 10 %. Travaux de rénovation énergétique éligibles (isolation, pompe à chaleur, etc.) : 5,5 %. Fourniture ou pose d'une chaudière au gaz ou au fioul : 20 % depuis le 1er mars 2025 (son entretien reste à 10 %). Construction neuve ou logement de moins de 2 ans : 20 %.",
                 },
                 {
                   question: "Suis-je obligé de facturer la TVA en tant qu'auto-entrepreneur ?",
@@ -532,7 +532,7 @@ function DonutChartTVA({
         fill="var(--primary)"
         style={{ fontFamily: "var(--font-display)" }}
       >
-        {rate}%
+        {rate.replace(".", ",")} %
       </text>
     </svg>
   );

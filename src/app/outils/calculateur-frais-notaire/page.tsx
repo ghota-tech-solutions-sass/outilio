@@ -455,7 +455,7 @@ function DonutChartFraisNotaire({
         fill="var(--primary)"
         style={{ fontFamily: "var(--font-display)" }}
       >
-        {pct.toFixed(1)}%
+        {pct.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %
       </text>
     </svg>
   );
@@ -517,7 +517,7 @@ export default function CalculateurFraisNotaire() {
 
   const deptNom = DEPARTEMENTS.find((d) => d.code === departement)?.nom ?? "";
   const tauxDeptLabel = typeBien === "ancien"
-    ? `${(result.tauxDepartemental * 100).toFixed(2)}%`
+    ? `${(result.tauxDepartemental * 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`
     : "0,715% (TPF neuf)";
 
   return (
@@ -656,7 +656,7 @@ export default function CalculateurFraisNotaire() {
                     <span>
                       Primo-accédant achetant sa résidence principale
                       <span className="block text-xs" style={{ color: "var(--muted)" }}>
-                        Exonéré de la majoration de 0,5 point : taux départemental plafonné à 4,50 % (4,00 % en Savoie, taux réduit « première propriété »).
+                        Pas de majoration : taux départemental de 4,50 % au plus (4,00 % en Savoie).
                       </span>
                     </span>
                   </label>
@@ -726,7 +726,7 @@ export default function CalculateurFraisNotaire() {
                 </div>
                 <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                   <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-                    Soit X% du prix du bien
+                    Part du prix du bien
                   </p>
                   <p className="mt-1 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: result.pourcentage >= 7 ? "#dc2626" : "var(--accent)" }}>
                     {fmtPct(result.pourcentage)}%
@@ -734,7 +734,7 @@ export default function CalculateurFraisNotaire() {
                   <p className="mt-1 text-[11px]" style={{ color: "var(--muted)" }}>
                     {typeBien === "neuf"
                       ? "Ratio typique pour du neuf (2 à 3%) grâce au taux réduit de TPF."
-                      : "Ratio typique pour de l'ancien (7 à 8%) avec DMTO majoritairement à 5%."}
+                      : "Ratio typique pour de l'ancien (7 à 8,5 %) avec un taux départemental le plus souvent à 5 %."}
                   </p>
                 </div>
               </div>
@@ -843,7 +843,7 @@ export default function CalculateurFraisNotaire() {
                     {result.emolumentsDetails.map((d, i) => (
                       <tr key={i} className="border-t" style={{ borderColor: "var(--surface-alt)" }}>
                         <td className="py-3">{d.tranche}</td>
-                        <td className="py-3 text-right font-semibold" style={{ color: "var(--accent)" }}>{(d.taux * 100).toFixed(3)}%</td>
+                        <td className="py-3 text-right font-semibold" style={{ color: "var(--accent)" }}>{(d.taux * 100).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} %</td>
                         <td className="py-3 text-right">{fmt(d.base)} &euro;</td>
                         <td className="py-3 text-right">{fmt(d.montant)} &euro;</td>
                       </tr>
@@ -999,8 +999,8 @@ export default function CalculateurFraisNotaire() {
                 </p>
                 <p>
                   <strong>Source.</strong> Code général des impôts art. 1594 D et 1594 H, décrets
-                  fixant les émoluments du notaire (Décret n2016-230 modifié). Vérifications à
-                  notaires.fr.
+                  fixant les émoluments du notaire (décret n° 2016-230 modifié). Tarifs à vérifier
+                  sur notaires.fr.
                 </p>
               </div>
             </section>
@@ -1011,7 +1011,7 @@ export default function CalculateurFraisNotaire() {
                 {
                   question: "Quels sont les frais de notaire pour un bien ancien en 2026 ?",
                   answer:
-                    "Environ 7,5 à 8 % du prix d'achat dans la majorité des départements (taux 5 %), un peu moins dans les départements à 4,5 % (~7 %). Exemple : pour un appartement ancien à 300 000 € dans un département majoré, comptez environ 23 000 à 24 000 € de frais.",
+                    "Environ 7,5 à 8 % du prix d'achat dans la majorité des départements (taux 5 %), un peu moins dans les départements à 4,5 % (~7,5 %). Exemple : pour un appartement ancien à 300 000 € dans un département majoré, comptez environ 23 000 à 24 000 € de frais.",
                 },
                 {
                   question: "Et pour un bien neuf (VEFA) ?",
@@ -1021,7 +1021,7 @@ export default function CalculateurFraisNotaire() {
                 {
                   question: "Les frais de notaire sont-ils négociables ?",
                   answer:
-                    "Les émoluments du notaire (sa rémunération) sont fixés par un tarif réglementé. Pour les transactions d'un montant élevé, le Code de commerce permet au notaire d'accorder une remise sur une partie de ses émoluments, dans des limites et conditions fixées par les textes, à condition de l'appliquer de la même façon à tous ses clients. Renseignez-vous auprès de votre notaire. Les DMTO (partie fiscale) ne sont pas négociables.",
+                    "Les émoluments du notaire (sa rémunération) sont fixés par un tarif réglementé. Le notaire peut seulement accorder une remise de 20 % au plus sur la part de ses émoluments calculée au-delà de 100 000 € de prix ; en dessous de 100 000 €, aucune remise n'est possible. S'il la pratique, il doit l'appliquer à tous ses clients (source : notaires.fr, art. R444-10 et A444-174 du Code de commerce). Les droits de mutation (partie fiscale) ne sont pas négociables.",
                 },
                 {
                   question: "Quand paie-t-on les frais de notaire ?",
@@ -1041,7 +1041,7 @@ export default function CalculateurFraisNotaire() {
                 {
                   question: "Que valent les débours dans les frais de notaire ?",
                   answer:
-                    "Les débours sont les sommes avancées par le notaire pour votre compte : extrait cadastral, état hypothécaire, documents d'urbanisme, copie du titre. Il n'existe pas de barème officiel : le calculateur retient un forfait indicatif de 1 400 €. La contribution de sécurité immobilière (0,10 % du prix, minimum 15 €) est un impôt distinct, ajoutée à part dans le calcul.",
+                    "Les débours sont les sommes avancées par le notaire pour votre compte : extrait cadastral, état hypothécaire, documents d'urbanisme, copie du titre. Il n'existe pas de barème officiel : le calculateur retient un forfait indicatif de 1 400 €. La contribution de sécurité immobilière (0,10 % du prix, minimum 15 €) est un impôt distinct, ajouté à part dans le calcul.",
                 },
                 {
                   question: "Le calculateur garde-t-il mes données ?",

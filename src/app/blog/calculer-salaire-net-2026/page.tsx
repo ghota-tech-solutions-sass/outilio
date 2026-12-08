@@ -76,12 +76,12 @@ export default function ArticleSalaireNet2026() {
         rows={[
           ["Net à payer avant impôt", "brut − toutes les cotisations salariales (CSG et CRDS comprises)", "comparer des salaires, budget"],
           ["Net imposable", "net avant impôt + CSG non déductible + CRDS (+ part patronale de la mutuelle)", "déclaration de revenus, base du prélèvement à la source"],
-          ["Montant net social", "brut − cotisations sociales hors CSG/CRDS", "à déclarer tel quel pour la prime d’activité et le RSA"],
+          ["Montant net social", "brut − toutes les cotisations et contributions sociales obligatoires (CSG et CRDS comprises)", "à déclarer tel quel pour la prime d’activité et le RSA"],
           ["Net payé", "net à payer − impôt prélevé à la source", "ce qui arrive sur votre compte"],
         ]}
       />
       <p>
-        Le <strong>montant net social</strong> figure obligatoirement sur les bulletins depuis 2024. Il a été
+        Le <strong>montant net social</strong> figure obligatoirement sur les bulletins depuis le 1er juillet 2023. Il a été
         créé pour simplifier les déclarations trimestrielles à la CAF : c’est lui qu’il faut reporter, pas le net à
         payer. Le net imposable, lui, est un peu plus élevé que le net à payer, parce qu’une partie de la CSG et la
         CRDS ne sont pas déductibles : vous êtes imposé sur de l’argent que vous ne touchez pas.
@@ -104,7 +104,7 @@ export default function ArticleSalaireNet2026() {
           ["CSG déductible", "98,25 % du brut", "6,80 %"],
           ["CSG non déductible", "98,25 % du brut", "2,40 %"],
           ["CRDS", "98,25 % du brut", "0,50 %"],
-          ["Assurance maladie, chômage", "—", "0 % (hors Alsace-Moselle : 1,30 % maladie)"],
+          ["Assurance maladie, chômage", "—", "0 % (sauf en Alsace-Moselle : 1,30 % pour la maladie)"],
         ]}
         caption="Taux salariaux légaux 2026. S’y ajoutent la part salariale de la mutuelle et de la prévoyance, variables selon l’entreprise."
       />
@@ -139,8 +139,9 @@ export default function ArticleSalaireNet2026() {
           <strong>Net imposable</strong> : 2 374,79 + 70,74 + 14,74 = <strong>2 460,27 €</strong> par mois.
         </li>
         <li>
-          <strong>Montant net social</strong> : 3 000 − (207 + 12 + 94,50 + 25,80) = environ{" "}
-          <strong>2 660,70 €</strong>.
+          <strong>Montant net social</strong> : dans cet exemple sans mutuelle ni prévoyance, il est égal au net
+          avant impôt, soit <strong>2 374,79 €</strong>. Sur une vraie fiche de paie il s’en écarte un peu
+          (complémentaire santé, titres-restaurant) : reprenez toujours le montant imprimé sur le bulletin.
         </li>
         <li>
           <strong>Avec une mutuelle obligatoire</strong> à 30 à 50 € de part salariale et une prévoyance, le net
@@ -187,11 +188,12 @@ export default function ArticleSalaireNet2026() {
         la mutuelle, souvent plus généreuses et donc plus chères, font monter le taux réel autour de 22 à 25 % :
         le calculateur retient 25 % par prudence. Consultez votre bulletin pour affiner.
       </p>
-      <H3>Fonction publique : environ 17 %</H3>
+      <H3>Fonction publique : environ 19 %</H3>
       <p>
         Les fonctionnaires ne cotisent pas au chômage et leur retraite de base (pension civile, 11,10 % du
         traitement indiciaire) ne porte pas sur les primes, soumises à la retraite additionnelle (RAFP) dans une
-        limite de 20 % du traitement. Résultat : un taux global d’environ 17 %, très dépendant de la part des primes.
+        limite de 20 % du traitement. Résultat : un taux global d’environ 19 % (Insee, fonction publique de l’État 2024), très dépendant de la
+        part des primes.
       </p>
 
       <H2 id="impot">Du net au net après impôt</H2>
