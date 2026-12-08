@@ -33,6 +33,7 @@ const CLUSTERS: string[][] = [
     "/outils/calculateur-tjm-freelance",
     "/outils/generateur-facture",
     "/outils/calculateur-tva",
+    "/outils/franchise-tva",
     "/outils/calculateur-marge",
   ],
   [

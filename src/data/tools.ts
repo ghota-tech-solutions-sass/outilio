@@ -77,6 +77,15 @@ export const tools: Tool[] = [
     category: "Business",
   },
   {
+    title: "Franchise en base de TVA 2026",
+    description:
+      "Devez-vous facturer la TVA ? Seuils 37 500 € et 85 000 €, seuils majorés, année de création et date de passage.",
+    href: "/outils/franchise-tva",
+    icon: "\u{1F9FE}",
+    badge: "Nouveau",
+    category: "Business",
+  },
+  {
     title: "Calculateur de pourcentage",
     description:
       "X% de Y, variation en %, part d'un total. Trois modes de calcul.",

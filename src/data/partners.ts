@@ -77,6 +77,7 @@ export const TOOL_PARTNERS: Record<string, PartnerCategory[]> = {
   "/outils/generateur-facture": ["facturation", "banque-pro"],
   "/outils/calculateur-marge": ["banque-pro"],
   "/outils/calculateur-tva": ["facturation"],
+  "/outils/franchise-tva": ["facturation", "banque-pro"],
   "/outils/calculateur-epargne": ["epargne", "banque-en-ligne"],
   "/outils/calculateur-inflation": ["epargne"],
   "/outils/simulateur-impot": ["epargne"],

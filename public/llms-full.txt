@@ -77,6 +77,24 @@ Source : article 281 du CGI. Franchise en base de TVA (art. 293 B du CGI) en 202
 
 ---
 
+## Franchise en base de TVA 2026
+
+URL : https://outilis.fr/outils/franchise-tva
+
+Indique si un micro-entrepreneur ou une petite entreprise doit facturer la TVA, et à partir de quelle date.
+
+Seuils 2026 (art. 293 B du CGI, inchangés, la réforme à 25 000 € a été abandonnée) :
+- Ventes, restauration sur place, hébergement : 85 000 € (seuil majoré 93 500 €)
+- Prestations de services, professions libérales : 37 500 € (seuil majoré 41 250 €)
+- Avocats (activité réglementée), auteurs et artistes-interprètes (œuvres, droits) : 50 000 € (majoré 55 000 €)
+- Avocats (autres activités), auteurs et artistes-interprètes (autres recettes) : 35 000 € (majoré 38 500 €)
+
+Règles : franchise en N si CA N-1 ≤ seuil de base et CA N ≤ seuil majoré. Seuil de base dépassé en N sans dépasser le seuil majoré : TVA due au 1er janvier N+1. Seuil majoré dépassé : TVA due dès le jour du dépassement. Année de création : seuils ajustés au prorata des jours d'activité (CA réel non proratisé). Activité mixte : CA total ≤ seuil ventes et CA services ≤ seuil services.
+
+Sources : service-public.gouv.fr (F21746), BOFiP BOI-TVA-DECLA-40-10-10.
+
+---
+
 ## Calculateur de pourcentage
 
 URL : https://outilis.fr/outils/calculateur-pourcentage

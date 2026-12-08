@@ -23,6 +23,7 @@ const MEDIUM_PRIORITY_TOOLS = new Set([
   "/outils/calculateur-pret-immobilier",
   "/outils/freelance-vs-cdi",
   "/outils/calculateur-tva",
+  "/outils/franchise-tva",
   "/outils/generateur-facture",
   "/outils/calculateur-rentabilite-locative",
   "/outils/calculateur-retraite",
