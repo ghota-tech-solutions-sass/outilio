@@ -1,4 +1,5 @@
 import { impotRevenu } from "@/lib/impot";
+import { SEUILS } from "../franchise-tva/calcul";
 
 /*
  * Logique de calcul pure du comparateur de statuts juridiques (micro / EI / EURL / SASU).
@@ -76,11 +77,22 @@ export const MICRO_PLAFOND: Record<Activite, number> = {
   services_bic: 83600,
   liberal_bnc: 83600,
 };
-export const SEUIL_TVA: Record<Activite, number> = {
-  vente: 85000,
-  services_bic: 37500,
-  liberal_bnc: 37500,
-};
+/** Repère pour une projection annuelle, pas un verdict sur la situation actuelle. */
+export function repereTVA(activite: Activite, ca: number) {
+  const { base, majore } = activite === "vente" ? SEUILS.vente : SEUILS.services;
+  if (ca > majore) return {
+    titre: "Le seuil majoré serait dépassé",
+    detail: `Si vous êtes en franchise, la TVA s’applique dès le jour où votre CA réel dépasse ${fmtEur(majore)}, pas à la date de cette estimation.`,
+  };
+  if (ca > base) return {
+    titre: "Pas de sortie immédiate",
+    detail: `Si vous étiez en franchise au 1er janvier et terminez l’année au-dessus de ${fmtEur(base)} sans dépasser ${fmtEur(majore)}, vous la conservez jusqu’au 31 décembre. La TVA s’applique au 1er janvier suivant.`,
+  };
+  return {
+    titre: "Seuil de base non dépassé",
+    detail: `Le CA prévu ne dépasse pas ${fmtEur(base)}. Cela ne prouve pas que vous êtes en franchise : un dépassement du seuil de base l’année précédente peut déjà vous rendre redevable depuis le 1er janvier.`,
+  };
+}
 
 /* Taux simplifiés identiques à freelance-vs-cdi (paramètres par défaut) */
 export const TAUX_TNS = 0.45; // cotisations TNS rapportées au revenu net (EI réel, gérant EURL)
@@ -531,9 +543,6 @@ export function comparer(i: Inputs): { resultats: Record<StatutKey, ResultatStat
     vigilance.push(`Au-delà de ${fmtEur(plafond)} de CA, la micro-entreprise n'est plus possible (sortie après 2 années consécutives de dépassement).`);
   else if (i.ca > plafond * 0.85)
     vigilance.push(`Votre CA approche le plafond micro de ${fmtEur(plafond)} : prévoyez le passage au réel.`);
-  const seuilTva = SEUIL_TVA[i.activite];
-  if (i.ca > seuilTva)
-    vigilance.push(`CA supérieur au seuil de franchise de TVA (${fmtEur(seuilTva)}) : vous devrez facturer et reverser la TVA, quel que soit le statut.`);
   if (statut === "sasu" && resultats.sasu.taxePuma > 0)
     vigilance.push("Rémunération inférieure à 20 % du PASS avec d'importants dividendes : la taxe PUMa s'applique. Un petit salaire peut l'éviter.");
   if (statut === "sasu" && r.pctRemuneration === 0)
