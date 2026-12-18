@@ -225,13 +225,11 @@ export default function SimulateurMaPrimeRenov() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Immobilier · Rénovation énergétique</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Simulateur <span style={{ color: "var(--primary)" }}>MaPrimeRénov’ 2026</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier · Rénovation énergétique</div>
+          <h1>Simulateur MaPrimeRénov’ 2026</h1>
+          <p className="tool-intro">
             Catégorie de revenus, montant de la prime par geste ou en rénovation d’ampleur, écrêtement et reste à charge, selon les règles en vigueur après la réforme du 1er septembre 2026.
           </p>
           <p className="animate-fade-up stagger-3 mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)", color: "var(--primary)" }}>
@@ -240,11 +238,11 @@ export default function SimulateurMaPrimeRenov() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 py-10 2xl:max-w-[1400px]">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             {/* Foyer */}
-            <div className="rounded-2xl border p-6" style={cardStyle}>
+            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>1. Votre foyer</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>

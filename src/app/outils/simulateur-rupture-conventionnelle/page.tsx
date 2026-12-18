@@ -75,38 +75,36 @@ export default function SimulateurRuptureConventionnelle() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Emploi</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Simulateur <span style={{ color: "var(--primary)" }}>Rupture Conventionnelle</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Emploi</div>
+          <h1>Simulateur Rupture Conventionnelle</h1>
+          <p className="tool-intro">
             Calculez votre indemnité de rupture conventionnelle, la fiscalité applicable et le montant net estimé.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="tool-panel">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Votre situation</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Salaire brut mensuel moyen (euros)</label>
-                  <input type="number" value={salaireBrut} onChange={(e) => setSalaireBrut(e.target.value)}
+                  <label htmlFor="rc-salaireBrut" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Salaire brut mensuel moyen (euros)</label>
+                  <input id="rc-salaireBrut" type="number" value={salaireBrut} onChange={(e) => setSalaireBrut(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Ancienneté (années)</label>
-                  <input type="number" min="0" value={annees} onChange={(e) => setAnnees(e.target.value)}
+                  <label htmlFor="rc-annees" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Ancienneté (années)</label>
+                  <input id="rc-annees" type="number" min="0" value={annees} onChange={(e) => setAnnees(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Ancienneté (mois)</label>
-                  <input type="number" min="0" max="11" value={mois} onChange={(e) => setMois(e.target.value)}
+                  <label htmlFor="rc-mois" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Ancienneté (mois)</label>
+                  <input id="rc-mois" type="number" min="0" max="11" value={mois} onChange={(e) => setMois(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>

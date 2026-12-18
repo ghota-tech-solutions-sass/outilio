@@ -165,23 +165,21 @@ export default function SimulateurPrimeActivite() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Emploi</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Simulateur <span style={{ color: "var(--primary)" }}>Prime d&apos;Activité</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Emploi</div>
+          <h1>Simulateur Prime d&apos;Activité</h1>
+          <p className="tool-intro">
             Estimez le montant de votre prime d&apos;activité 2026 selon vos revenus, votre situation familiale et votre logement.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
               <div>
                 <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Situation</label>
                 <div className="mt-2 flex flex-wrap gap-3">
@@ -189,7 +187,7 @@ export default function SimulateurPrimeActivite() {
                     <button
                       key={s}
                       type="button"
-                      onClick={() => setSituation(s)}
+                      aria-pressed={situation === s} onClick={() => setSituation(s)}
                       className="rounded-xl border px-4 py-2 text-sm font-semibold transition-colors"
                       style={{
                         borderColor: situation === s ? "var(--primary)" : "var(--border)",
@@ -260,7 +258,7 @@ export default function SimulateurPrimeActivite() {
                     <button
                       key={l}
                       type="button"
-                      onClick={() => setLogement(l)}
+                      aria-pressed={logement === l} onClick={() => setLogement(l)}
                       className="rounded-xl border px-4 py-2 text-sm font-semibold transition-colors"
                       style={{
                         borderColor: logement === l ? "var(--primary)" : "var(--border)",

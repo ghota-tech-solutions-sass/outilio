@@ -152,49 +152,33 @@ export default function SimulateurDroitsSuccession() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Finance
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Simulateur{" "}
-            <span style={{ color: "var(--primary)" }}>droits de succession</span>
-          </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            Estimez les droits de succession à payer selon le montant de l&apos;héritage
-            et votre lien de parenté avec le défunt.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</div>
+          <h1>Simulateur{" "}
+            droits de succession</h1>
+          <p className="tool-intro">Estimez les droits de succession à payer selon le montant de l&apos;héritage
+            et votre lien de parenté avec le défunt.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Inputs */}
             <div
-              className="rounded-2xl border p-6"
-              style={{ background: "var(--surface)", borderColor: "var(--border)" }}
+              className="tool-panel"
             >
               <div className="space-y-4">
                 <div>
-                  <label
+                  <label htmlFor="droits-succession-montant"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Montant de l&apos;héritage
                   </label>
                   <div className="relative mt-2">
-                    <input
+                    <input id="droits-succession-montant"
                       type="number"
                       value={montant}
                       onChange={(e) => setMontant(e.target.value)}
@@ -214,13 +198,13 @@ export default function SimulateurDroitsSuccession() {
                 </div>
 
                 <div>
-                  <label
+                  <label htmlFor="droits-succession-lien"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Lien de parenté
                   </label>
-                  <select
+                  <select id="droits-succession-lien"
                     value={lien}
                     onChange={(e) => setLien(e.target.value as LienParente)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"

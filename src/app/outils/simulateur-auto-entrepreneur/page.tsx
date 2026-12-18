@@ -261,6 +261,7 @@ function Toggle({
   return (
     <button
       type="button"
+      aria-pressed={checked}
       onClick={() => onChange(!checked)}
       className="flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all"
       style={{
@@ -336,51 +337,35 @@ export default function SimulateurAutoEntrepreneur() {
   return (
     <>
       {/* Hero */}
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Auto-entrepreneur
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Simulateur{" "}
-            <span style={{ color: "var(--primary)" }}>charges micro-entreprise</span>
-          </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            Estimez vos cotisations sociales, impôt sur le revenu, CFE et revenu net en tant
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Auto-entrepreneur</div>
+          <h1>Simulateur{" "}
+            charges micro-entreprise</h1>
+          <p className="tool-intro">Estimez vos cotisations sociales, impôt sur le revenu, CFE et revenu net en tant
             qu&apos;auto-entrepreneur. Taux {annee} à jour
-            {isEstime ? " (estimés)" : ""}.
-          </p>
+            {isEstime ? " (estimés)" : ""}.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* ---- Colonne principale ---- */}
           <div className="lg:col-span-2 space-y-6">
             {/* Formulaire */}
             <div
-              className="animate-fade-up stagger-2 rounded-2xl border p-6"
-              style={{ background: "var(--surface)", borderColor: "var(--border)" }}
+              className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6"
             >
               <div className="space-y-4">
                 {/* Annee */}
                 <div>
-                  <label
+                  <label htmlFor="auto-entrepreneur-annee"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Année
                   </label>
-                  <select
+                  <select id="auto-entrepreneur-annee"
                     value={annee}
                     onChange={(e) => setAnnee(Number(e.target.value))}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
@@ -409,6 +394,7 @@ export default function SimulateurAutoEntrepreneur() {
                         <button
                           key={key}
                           type="button"
+                          aria-pressed={activite === key}
                           onClick={() => setActivite(key)}
                           className="rounded-xl border px-4 py-3 text-left transition-all"
                           style={{
@@ -438,7 +424,7 @@ export default function SimulateurAutoEntrepreneur() {
 
                 {/* Chiffre d'affaires */}
                 <div>
-                  <label
+                  <label htmlFor="auto-entrepreneur-ca-input"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
@@ -446,7 +432,7 @@ export default function SimulateurAutoEntrepreneur() {
                   </label>
                   <div className="mt-2 flex gap-2">
                     <div className="relative flex-1">
-                      <input
+                      <input id="auto-entrepreneur-ca-input"
                         type="number"
                         value={caInput}
                         onChange={(e) => setCaInput(e.target.value)}
@@ -464,7 +450,7 @@ export default function SimulateurAutoEntrepreneur() {
                         &euro;
                       </span>
                     </div>
-                    <select
+                    <select aria-label="Période du chiffre d’affaires"
                       value={periodeCA}
                       onChange={(e) => setPeriodeCA(e.target.value as "annuel" | "mensuel")}
                       className="rounded-xl border px-4 py-3 text-sm font-semibold"
@@ -549,13 +535,13 @@ export default function SimulateurAutoEntrepreneur() {
                       </select>
                     </div>
                     <div>
-                      <label
+                      <label htmlFor="auto-entrepreneur-parts-i-r"
                         className="text-xs font-semibold uppercase tracking-wider"
                         style={{ color: "var(--muted)" }}
                       >
                         Parts fiscales (pour estimation IR)
                       </label>
-                      <input
+                      <input id="auto-entrepreneur-parts-i-r"
                         type="number"
                         step="0.5"
                         min="1"

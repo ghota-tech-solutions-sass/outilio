@@ -101,49 +101,33 @@ export default function SimulateurAllocationChomage() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Emploi
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Simulateur{" "}
-            <span style={{ color: "var(--primary)" }}>allocation chômage (ARE)</span>
-          </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            Estimez votre allocation de retour à l&apos;emploi (ARE), la durée
-            d&apos;indemnisation et le montant total de vos droits.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Emploi</div>
+          <h1>Simulateur{" "}
+            allocation chômage (ARE)</h1>
+          <p className="tool-intro">Estimez votre allocation de retour à l&apos;emploi (ARE), la durée
+            d&apos;indemnisation et le montant total de vos droits.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Inputs */}
             <div
-              className="rounded-2xl border p-6"
-              style={{ background: "var(--surface)", borderColor: "var(--border)" }}
+              className="tool-panel"
             >
               <div className="space-y-4">
                 <div>
-                  <label
+                  <label htmlFor="allocation-chomage-salaire"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Salaire brut mensuel moyen (12 derniers mois)
                   </label>
                   <div className="relative mt-2">
-                    <input
+                    <input id="allocation-chomage-salaire"
                       type="number"
                       value={salaire}
                       onChange={(e) => setSalaire(e.target.value)}
@@ -164,13 +148,13 @@ export default function SimulateurAllocationChomage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label
+                    <label htmlFor="allocation-chomage-mois-travailles"
                       className="text-xs font-semibold uppercase tracking-wider"
                       style={{ color: "var(--muted)" }}
                     >
                       Mois travaillés (24 derniers mois, 36 dès 55 ans)
                     </label>
-                    <input
+                    <input id="allocation-chomage-mois-travailles"
                       type="number"
                       min="0"
                       max="36"
@@ -181,13 +165,13 @@ export default function SimulateurAllocationChomage() {
                     />
                   </div>
                   <div>
-                    <label
+                    <label htmlFor="allocation-chomage-age"
                       className="text-xs font-semibold uppercase tracking-wider"
                       style={{ color: "var(--muted)" }}
                     >
                       Âge
                     </label>
-                    <input
+                    <input id="allocation-chomage-age"
                       type="number"
                       min="16"
                       max="67"
@@ -200,13 +184,13 @@ export default function SimulateurAllocationChomage() {
                 </div>
 
                 <div>
-                  <label
+                  <label htmlFor="allocation-chomage-motif"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Motif de fin de contrat
                   </label>
-                  <select
+                  <select id="allocation-chomage-motif"
                     value={motif}
                     onChange={(e) => setMotif(e.target.value as MotifFin)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"

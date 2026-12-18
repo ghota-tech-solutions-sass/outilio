@@ -50,52 +50,48 @@ export default function SimulateurFlatTaxCrypto() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Finance</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Simulateur <span style={{ color: "var(--primary)" }}>Flat Tax Crypto</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez l&apos;impôt sur vos plus-values de cession de cryptomonnaies en France. Flat tax (PFU) de 31,4 % : 12,8 % d&apos;IR + 18,6 % de prélèvements sociaux (LFSS 2026).
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</div>
+          <h1>Simulateur Flat Tax Crypto</h1>
+          <p className="tool-intro">Calculez l&apos;impôt sur vos plus-values de cession de cryptomonnaies en France. Flat tax (PFU) de 31,4 % : 12,8 % d&apos;IR + 18,6 % de prélèvements sociaux (LFSS 2026).</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <div className="grid grid-cols-2 gap-4">
+            <div className="tool-panel">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;acquisition total du portefeuille</label>
+                  <label htmlFor="flat-tax-crypto-prix-acquisition" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;acquisition total du portefeuille</label>
                   <div className="relative mt-2">
-                    <input type="number" value={prixAcquisition} onChange={(e) => setPrixAcquisition(e.target.value)}
+                    <input id="flat-tax-crypto-prix-acquisition" type="number" value={prixAcquisition} onChange={(e) => setPrixAcquisition(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Valeur globale du portefeuille au moment de la cession</label>
+                  <label htmlFor="flat-tax-crypto-prix-cession" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Valeur globale du portefeuille au moment de la cession</label>
                   <div className="relative mt-2">
-                    <input type="number" value={prixCession} onChange={(e) => setPrixCession(e.target.value)}
+                    <input id="flat-tax-crypto-prix-cession" type="number" value={prixCession} onChange={(e) => setPrixCession(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant de la cession</label>
+                  <label htmlFor="flat-tax-crypto-montant-cession" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant de la cession</label>
                   <div className="relative mt-2">
-                    <input type="number" value={montantCession} onChange={(e) => setMontantCession(e.target.value)}
+                    <input id="flat-tax-crypto-montant-cession" type="number" value={montantCession} onChange={(e) => setMontantCession(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Total cessions annuelles</label>
+                  <label htmlFor="flat-tax-crypto-total-cessions-annuelles" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Total cessions annuelles</label>
                   <div className="relative mt-2">
-                    <input type="number" value={totalCessionsAnnuelles} onChange={(e) => setTotalCessionsAnnuelles(e.target.value)}
+                    <input id="flat-tax-crypto-total-cessions-annuelles" type="number" value={totalCessionsAnnuelles} onChange={(e) => setTotalCessionsAnnuelles(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
