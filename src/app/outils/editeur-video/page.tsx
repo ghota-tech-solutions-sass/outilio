@@ -571,7 +571,7 @@ export default function EditeurVideo() {
               <p className="tool-intro">Combinez coupe, vitesse, rotation et plus. Exportez en un clic. 100% dans votre navigateur.</p>
             </div>
           </section>
-          <div className="atelier-wrap">
+          <div className="atelier-workbench atelier-wrap">
             <div
               onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
               onDragLeave={() => setDragOver(false)}
@@ -586,11 +586,11 @@ export default function EditeurVideo() {
               role="button"
               tabIndex={0}
               aria-label="Choisir une vidéo à éditer"
-              className="mx-auto mt-10 max-w-lg cursor-pointer rounded-2xl border-2 border-dashed px-5 py-10 text-center sm:p-12 transition-all hover:shadow-xl hover:scale-[1.01]"
-              style={{ borderColor: dragOver ? "var(--primary)" : "var(--border)", background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)" }}
+              className="atelier-workbench-panel mx-auto mt-10 max-w-lg cursor-pointer rounded-2xl border-2 border-dashed px-5 py-10 text-center sm:p-12 transition-all hover:shadow-xl hover:scale-[1.01]"
+              style={{ borderColor: dragOver ? "var(--primary)" : "var(--border)", background: dragOver ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)" }}
             >
               <input ref={inputRef} type="file" accept="video/*,.mp4,.webm,.mov,.avi,.mkv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) loadVideo(f); }} />
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl" style={{ background: "rgba(13,79,60,0.08)" }}>
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl" style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)" }}>
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "var(--primary)" }}><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" /></svg>
               </div>
               <p className="mt-4 text-lg tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Déposez votre vidéo ici</p>
@@ -821,8 +821,8 @@ export default function EditeurVideo() {
 
       {/* SEO Content */}
       <section className="py-12" style={{ background: "var(--surface-alt)" }}>
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 space-y-8">
-          <div className="rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+        <div className="atelier-workbench mx-auto max-w-4xl px-4 sm:px-6 space-y-8">
+          <div className="atelier-workbench-panel rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
             <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
               Éditeur vidéo en ligne gratuit
             </h2>
@@ -843,7 +843,7 @@ export default function EditeurVideo() {
             </div>
           </div>
 
-          <div className="rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="atelier-workbench-panel rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
             <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
               Questions fréquentes
             </h2>

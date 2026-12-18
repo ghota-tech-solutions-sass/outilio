@@ -239,15 +239,16 @@ export default function ConvertisseurJsonCsv() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div
-              className="rounded-xl p-6 shadow-sm"
+              className="atelier-workbench-panel rounded-xl p-6 shadow-sm"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <div className="flex gap-2">
                 <button
+                  aria-pressed={mode === "json-to-csv"}
                   onClick={() => { setMode("json-to-csv"); setOutput(""); setError(""); }}
                   className="flex-1 rounded-lg px-4 py-2 text-sm font-medium transition"
                   style={
@@ -259,6 +260,7 @@ export default function ConvertisseurJsonCsv() {
                   JSON &rarr; CSV
                 </button>
                 <button
+                  aria-pressed={mode === "csv-to-json"}
                   onClick={() => { setMode("csv-to-json"); setOutput(""); setError(""); }}
                   className="flex-1 rounded-lg px-4 py-2 text-sm font-medium transition"
                   style={
@@ -347,7 +349,7 @@ export default function ConvertisseurJsonCsv() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2

@@ -76,11 +76,11 @@ export default function CalculateurEpargne() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres</h2>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Paramètres</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="calculateur-epargne-capitalInitial" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Capital initial (&euro;)</label>
@@ -115,23 +115,23 @@ export default function CalculateurEpargne() {
             {result && (
               <>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant final</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result.montantFinal)} &euro;</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Total versé</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(result.totalVersements)} &euro;</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Intérêts gagnés</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>{result.totalInterets >= 0 ? "+" : ""}{fmt(result.totalInterets)} &euro;</p>
                   </div>
                 </div>
 
                 {/* Growth chart */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Croissance de l&apos;épargne</h2>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Croissance de l&apos;épargne</h2>
                   <div className="mt-4 space-y-2">
                     {result.data.map((d) => (
                       <div key={d.year} className="flex items-center gap-3">
@@ -151,8 +151,8 @@ export default function CalculateurEpargne() {
                 </div>
 
                 {/* Table */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail par année</h2>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Détail par année</h2>
                   <div className="mt-4 overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>

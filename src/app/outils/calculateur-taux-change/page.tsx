@@ -116,12 +116,12 @@ export default function CalculateurTauxChange() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Converter */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Conversion</h2>
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Conversion</h2>
               <div className="mt-4 space-y-4">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-3">
                   <div>
@@ -169,7 +169,7 @@ export default function CalculateurTauxChange() {
 
             {/* Result card */}
             {result && (
-              <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
                   {amount} {result.from.flag} {result.from.code}
                 </p>
@@ -183,8 +183,8 @@ export default function CalculateurTauxChange() {
             )}
 
             {/* All conversions */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 {amount || "0"} {CURRENCIES[fromCurrency].code} dans toutes les devises
               </h2>
               <div className="mt-4 space-y-2">
@@ -204,8 +204,8 @@ export default function CalculateurTauxChange() {
             </div>
 
             {/* Rate table */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Taux de référence (base EUR)
                 {ratesDate && (
                   <span className="ml-2 text-[10px] font-normal normal-case tracking-normal" style={{ color: "var(--muted)" }}>

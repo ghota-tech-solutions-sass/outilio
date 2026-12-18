@@ -229,11 +229,11 @@ export default function Minuteur() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode selector */}
-            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div className="flex gap-2">
                 <button aria-pressed={mode === "timer"} onClick={() => setMode("timer")}
                   className="flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
@@ -251,8 +251,8 @@ export default function Minuteur() {
             {mode === "timer" && (
               <>
                 {/* Presets */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Présélections</h2>
+                <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Présélections</h2>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {PRESETS.map((p) => (
                       <button key={p.seconds} onClick={() => applyPreset(p.seconds)}
@@ -266,26 +266,26 @@ export default function Minuteur() {
 
                 {/* Timer input */}
                 {timerStatus === "idle" && (
-                  <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Durée personnalisée</h2>
+                  <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Durée personnalisée</h2>
                     <div className="mt-4 flex items-center justify-center gap-4">
                       <div className="text-center">
                         <label htmlFor="minutes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Minutes</label>
                         <input id="minutes" type="number" min="0" max="999" value={timerMinutes} onChange={(e) => { setTimerMinutes(e.target.value); setTimerRemainingMs(inputToSeconds(e.target.value, timerSeconds) * 1000); }}
-                          className="mt-2 w-24 rounded-xl border px-4 py-3 text-center text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                          className="mt-2 w-24 rounded-md border px-4 py-3 text-center text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       </div>
                       <span className="mt-6 text-3xl font-bold" style={{ color: "var(--muted)" }}>:</span>
                       <div className="text-center">
                         <label htmlFor="secondes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Secondes</label>
                         <input id="secondes" type="number" min="0" max="59" value={timerSeconds} onChange={(e) => { setTimerSeconds(e.target.value); setTimerRemainingMs(inputToSeconds(timerMinutes, e.target.value) * 1000); }}
-                          className="mt-2 w-24 rounded-xl border px-4 py-3 text-center text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                          className="mt-2 w-24 rounded-md border px-4 py-3 text-center text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       </div>
                     </div>
                   </div>
                 )}
 
                 {/* Timer display */}
-                <div className="rounded-2xl border p-10 text-center" style={{
+                <div className="atelier-workbench-result border p-4 sm:p-10 text-center" style={{
                   background: timerDone ? "var(--accent)" : "var(--surface)",
                   borderColor: timerDone ? "var(--accent)" : "var(--border)",
                 }}>
@@ -321,7 +321,7 @@ export default function Minuteur() {
             {mode === "stopwatch" && (
               <>
                 {/* Stopwatch display */}
-                <div className="rounded-2xl border p-10 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result border p-4 sm:p-10 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-[clamp(2rem,9vw,5rem)] font-bold tabular-nums" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                     {formatTime(swElapsed)}
                   </p>
@@ -350,8 +350,8 @@ export default function Minuteur() {
 
                 {/* Laps */}
                 {laps.length > 0 && (
-                  <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Tours</h2>
+                  <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Tours</h2>
                     <div className="mt-4 space-y-2">
                       {laps.map((lap, i) => {
                         const previous = laps[i + 1] ?? 0;

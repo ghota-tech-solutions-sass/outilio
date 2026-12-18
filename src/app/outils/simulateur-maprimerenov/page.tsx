@@ -238,12 +238,12 @@ export default function SimulateurMaPrimeRenov() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
+          <div className="min-w-0 space-y-6 lg:col-span-2">
             {/* Foyer */}
-            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>1. Votre foyer</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>1. Votre foyer</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="mpr-nb" className={labelCls} style={{ color: "var(--muted)" }}>Personnes dans le foyer</label>
@@ -300,8 +300,8 @@ export default function SimulateurMaPrimeRenov() {
             </div>
 
             {/* Projet */}
-            <div className="rounded-2xl border p-6" style={cardStyle}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>2. Votre projet</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={cardStyle}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>2. Votre projet</h2>
               <Toggle value={parcours} onChange={(v) => setParcours(v as Parcours)} options={[{ value: "geste", label: "Rénovation par geste" }, { value: "ampleur", label: "Rénovation d’ampleur" }]} />
 
               {parcours === "geste" ? (
@@ -412,7 +412,7 @@ export default function SimulateurMaPrimeRenov() {
             </div>
 
             {/* Résultat */}
-            <div className="rounded-2xl border p-8" style={cardStyle} aria-live="polite">
+            <div className="atelier-workbench-result border p-4 sm:p-8" style={cardStyle} aria-live="polite">
               {eligible ? (
                 <div className="text-center">
                   <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold" style={{ background: "#16a34a20", color: "#16a34a" }}>

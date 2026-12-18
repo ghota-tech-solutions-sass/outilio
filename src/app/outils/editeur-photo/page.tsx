@@ -1195,7 +1195,7 @@ export default function EditeurPhoto() {
           </div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:max-w-[1400px] py-10 sm:py-16">
+        <div className="atelier-workbench mx-auto max-w-7xl px-4 sm:px-6 2xl:max-w-[1400px] py-10 sm:py-16">
           <div
             onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
             onDragLeave={() => setDragging(false)}
@@ -1210,13 +1210,13 @@ export default function EditeurPhoto() {
             role="button"
             tabIndex={0}
             aria-label="Choisir une photo à éditer"
-            className="cursor-pointer rounded-2xl border-2 border-dashed px-5 py-12 text-center transition-all sm:p-20"
+            className="atelier-workbench-panel cursor-pointer rounded-2xl border-2 border-dashed px-5 py-12 text-center transition-all sm:p-20"
             style={{
               borderColor: dragging ? "var(--primary)" : "var(--border)",
-              background: dragging ? "rgba(13,79,60,0.04)" : "var(--surface)",
+              background: dragging ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)",
             }}
           >
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl" style={{ background: "rgba(13,79,60,0.08)" }}>
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl" style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)" }}>
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <circle cx="8.5" cy="8.5" r="1.5" />
@@ -1243,7 +1243,7 @@ export default function EditeurPhoto() {
           )}
 
           {/* SEO block */}
-          <div className="mt-12 rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="atelier-workbench-panel mt-12 rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
             <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Retouche photo professionnelle en ligne</h2>
             <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
               <p>Un éditeur photo complet avec ajustements fins (luminosité, contraste, saturation, température, teinte, netteté), 15 filtres style VSCO/Instagram, des courbes de luminosité interactives par canal RGB, des calques d&apos;ajustement et des outils IA (suppression d&apos;arrière-plan, bokeh, super-résolution).</p>
@@ -1774,8 +1774,8 @@ export default function EditeurPhoto() {
       <canvas ref={offscreenCanvasRef} className="hidden" />
 
       {/* SEO Content */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:max-w-[1400px] py-10 space-y-6" style={{ background: DARK.bg }}>
-        <div className="rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+      <div className="atelier-workbench mx-auto max-w-7xl px-4 sm:px-6 2xl:max-w-[1400px] py-10 space-y-6" style={{ background: DARK.bg }}>
+        <div className="atelier-workbench-panel rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             Comment utiliser l&apos;éditeur photo en ligne
           </h2>
@@ -1793,7 +1793,7 @@ export default function EditeurPhoto() {
           </div>
         </div>
 
-        <div className="rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+        <div className="atelier-workbench-panel rounded-2xl border p-5 sm:p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>Questions fréquentes</h2>
           <div className="mt-6 space-y-5">
             <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>

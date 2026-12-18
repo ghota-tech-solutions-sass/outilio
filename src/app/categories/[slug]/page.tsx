@@ -4,6 +4,7 @@ import { categoryContent } from "@/data/category-content";
 import { CATEGORY_REDIRECTS, categoryLabel } from "@/data/categories";
 import type { Metadata } from "next";
 import Link from "next/link";
+import styles from "./category.module.css";
 
 function slugify(str: string) {
   return str
@@ -102,20 +103,11 @@ export default async function CategoryPage({
 
   return (
     <>
-      {/* Breadcrumb */}
-      <nav className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] pt-6">
-        <ol className="flex items-center gap-1.5 text-xs" style={{ color: "var(--muted)" }}>
-          <li>
-            <Link href="/" className="transition-colors hover:text-[var(--primary)]">Accueil</Link>
-          </li>
-          <li>/</li>
-          <li>
-            <Link href="/#outils" className="transition-colors hover:text-[var(--primary)]">Catégories</Link>
-          </li>
-          <li>/</li>
-          <li style={{ color: "var(--foreground)" }} className="font-medium">
-            {category?.name ?? slug}
-          </li>
+      <nav className={`atelier-wrap ${styles.breadcrumb}`} aria-label="Fil d’Ariane">
+        <ol>
+          <li><Link href="/">Accueil</Link></li>
+          <li><span aria-hidden="true">/</span><Link href="/#outils">Catégories</Link></li>
+          <li><span aria-hidden="true">/</span><span aria-current="page">{category?.name ?? slug}</span></li>
         </ol>
       </nav>
 
@@ -128,30 +120,60 @@ export default async function CategoryPage({
         </div><span className="category-tab" aria-hidden="true">N° {String(categories.findIndex(c=>c.slug===slug)+1).padStart(2,"0")}</span></div>
       </section>
 
+      <nav className={`atelier-wrap ${styles.jump}`} aria-label="Dans cette catégorie">
+        <a href="#liste-outils">Outils</a>
+        {Boolean(content?.useCases.length) && <a href="#usages">Cas pratiques</a>}
+        {content?.guide && <a href="#guide">Guide</a>}
+        {Boolean(content?.faqItems.length) && <a href="#questions">FAQ</a>}
+      </nav>
+
       <section className="atelier-wrap category-index">
-        <h2>Tous les outils {(category?.name ?? slug).toLowerCase()}</h2>
+        <h2 id="liste-outils" tabIndex={-1} className={styles.target}>Tous les outils {(category?.name ?? slug).toLowerCase()}</h2>
         <div className="workshop-list">{categoryTools.map(tool=><ToolCard key={tool.href} {...tool}/>)}</div>
       </section>
 
-      {/* Use cases */}
-      {content?.useCases && (
-        <section className="py-10" style={{ background: "var(--surface-alt)", borderBottom: "1px solid var(--border)" }}>
-          <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-            <h2 className="text-xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-              À quoi servent ces outils ?
-            </h2>
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {content.useCases.map((uc, i) => (
-                <div
-                  key={i}
-                  className="flex items-start gap-3 rounded-xl border p-4"
-                  style={{ background: "var(--surface)", borderColor: "var(--border)" }}
-                >
-                  <svg className="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
-                    <polyline points="22 4 12 14.01 9 11.01"/>
-                  </svg>
-                  <span className="text-sm leading-relaxed">{uc}</span>
+      {Boolean(content?.useCases.length) && (
+        <section className={styles.band}>
+          <div className={`atelier-wrap ${styles.spread}`}>
+            <div>
+              <p className={styles.kicker}>Cas pratiques</p>
+              <h2 id="usages" tabIndex={-1} className={styles.target}>À quoi servent ces outils ?</h2>
+            </div>
+            <ul className={styles.uses}>
+              {content.useCases.map((useCase, i) => (
+                <li key={useCase}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{useCase}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {content?.guide && (
+        <section className={styles.band}>
+          <div className={`atelier-wrap ${styles.spread}`}>
+            <div>
+              <p className={styles.kicker}>Mode d’emploi</p>
+              <h2 id="guide" tabIndex={-1} className={styles.target}>Guide : tout savoir sur les outils {(category?.name ?? slug).toLowerCase()}</h2>
+            </div>
+            <div className={styles.prose}>
+              {content.guide.split("\n\n").map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {Boolean(content?.faqItems.length) && (
+        <section className={styles.band}>
+          <div className={`atelier-wrap ${styles.spread}`}>
+            <div>
+              <p className={styles.kicker}>En pratique</p>
+              <h2 id="questions" tabIndex={-1} className={styles.target}>Questions fréquentes</h2>
+            </div>
+            <div className={styles.questions}>
+              {content.faqItems.map((faq) => (
+                <div key={faq.question}>
+                  <h3>{faq.question}</h3>
+                  <p>{faq.answer}</p>
                 </div>
               ))}
             </div>
@@ -159,89 +181,25 @@ export default async function CategoryPage({
         </section>
       )}
 
-      {/* Editorial guide */}
-      {content?.guide && (
-        <section className="py-12" style={{ background: "var(--surface-alt)", borderTop: "1px solid var(--border)" }}>
-          <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-            <div className="mx-auto max-w-3xl">
-              <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-                Guide : tout savoir sur les outils{" "}
-                <span style={{ color: "var(--primary)" }}>{(category?.name ?? slug).toLowerCase()}</span>
-              </h2>
-              <div
-                className="mt-6 space-y-4 text-[15px] leading-[1.8]"
-                style={{ color: "var(--foreground)" }}
-              >
-                {content.guide.split("\n\n").map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
+      <nav className={styles.band} aria-labelledby="autres-categories">
+        <div className={`atelier-wrap ${styles.spread}`}>
+          <div>
+            <p className={styles.kicker}>Répertoire</p>
+            <h2 id="autres-categories">Autres catégories</h2>
           </div>
-        </section>
-      )}
-
-      {/* FAQ */}
-      {content?.faqItems && content.faqItems.length > 0 && (
-        <section className="py-12" style={{ borderTop: "1px solid var(--border)" }}>
-          <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-            <div className="mx-auto max-w-3xl">
-              <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-                Questions fréquentes
-              </h2>
-              <div className="mt-6 space-y-6">
-                {content.faqItems.map((faq, i) => (
-                  <div key={i} className="rounded-xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                    <h3 className="text-base font-semibold" style={{ fontFamily: "var(--font-display)" }}>
-                      {faq.question}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                      {faq.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Other categories */}
-      <section
-        className="border-t py-12"
-        style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}
-      >
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <h2
-            className="text-2xl tracking-tight"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Autres catégories
-          </h2>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <ul className={styles.related}>
             {otherCategories.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/categories/${c.slug}`}
-                className="rounded-full border px-4 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:shadow-md"
-                style={{
-                  background: "var(--surface)",
-                  borderColor: "var(--border)",
-                  color: "var(--foreground)",
-                }}
-              >
-                {c.name}
-                <span
-                  className="ml-1.5 text-xs"
-                  style={{ color: "var(--muted)" }}
-                >
-                  {c.count}
-                </span>
-              </Link>
+              <li key={c.slug}>
+                <Link href={`/categories/${c.slug}`}>
+                  <span>{c.name}</span>
+                  <span className={styles.count}>{c.count}<span className="sr-only"> outils</span></span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-      </section>
+      </nav>
 
       {/* JSON-LD with FAQ */}
       <script

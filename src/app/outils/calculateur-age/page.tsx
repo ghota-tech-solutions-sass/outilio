@@ -94,12 +94,12 @@ export default function CalculateurAge() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Input */}
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Date de naissance</h2>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Date de naissance</h2>
               <div className="mt-4">
                 <input aria-label="Date de naissance" type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)}
                   className="w-full rounded-xl border px-4 py-3 text-lg" style={{ borderColor: "var(--border)" }} />
@@ -109,8 +109,8 @@ export default function CalculateurAge() {
             {results && (
               <>
                 {/* Main result */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Votre âge</h2>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Votre âge</h2>
                   <div className="mt-4 flex items-baseline gap-3 text-center justify-center">
                     <div>
                       <span className="text-5xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{results.years}</span>
@@ -128,8 +128,8 @@ export default function CalculateurAge() {
                 </div>
 
                 {/* Stats */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Statistiques</h2>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Statistiques</h2>
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     <StatBox label="Jours vécus" value={results.totalDays.toLocaleString("fr-FR")} />
                     <StatBox label="Semaines vécues" value={results.totalWeeks.toLocaleString("fr-FR")} />
@@ -139,8 +139,8 @@ export default function CalculateurAge() {
                 </div>
 
                 {/* Next birthday */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Prochain anniversaire</h2>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Prochain anniversaire</h2>
                   <div className="mt-4 text-center">
                     {results.isBirthdayToday ? (
                       <div>
@@ -169,8 +169,8 @@ export default function CalculateurAge() {
                 </div>
 
                 {/* Fun facts */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Informations</h2>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Informations</h2>
                   <div className="mt-4 space-y-2">
                     <InfoRow label="Né(e) un" value={`${results.bornDay} (${new Date(birthDate + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })})`} />
                     <InfoRow label="Signe astrologique" value={`${results.zodiac.symbol} ${results.zodiac.sign}`} />

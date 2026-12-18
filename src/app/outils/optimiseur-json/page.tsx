@@ -277,13 +277,13 @@ export default function OptimiseurJson() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Input */}
-            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>JSON en entrée</h2>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>JSON en entrée</h2>
                 <button onClick={loadExample} className="text-xs font-semibold px-3 py-1 rounded-lg transition-all hover:bg-[var(--surface-alt)]" style={{ color: "var(--primary)" }}>
                   Charger un exemple
                 </button>
@@ -292,7 +292,7 @@ export default function OptimiseurJson() {
                 aria-label="JSON source" value={input}
                 onChange={(e) => { setInput(e.target.value); setError(""); setOutput(""); }}
                 rows={10}
-                className="mt-4 w-full rounded-xl border px-4 py-3 text-sm"
+                className="mt-4 w-full rounded-md border px-4 py-3 text-sm"
                 style={{ borderColor: "var(--border)", fontFamily: "monospace", resize: "vertical" }}
                 placeholder='{"clé": "valeur", ...}'
               />
@@ -300,8 +300,8 @@ export default function OptimiseurJson() {
             </div>
 
             {/* Options */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Options</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Options</h2>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <label className="text-sm font-medium">Indentation :</label>
                 {[2, 4, 8].map((n) => (
@@ -357,9 +357,9 @@ export default function OptimiseurJson() {
 
             {/* Output */}
             {output && (
-              <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="px-5 py-3 border-b flex flex-wrap items-center justify-between gap-2" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Résultat</h2>
+                  <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Résultat</h2>
                   <div className="flex items-center gap-3">
                     {output !== "JSON valide !" && (
                       <span className="text-xs" style={{ color: "var(--muted)" }}>

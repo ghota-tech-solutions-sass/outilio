@@ -146,12 +146,12 @@ export default function CalculateurRachatCredit() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Credits existants */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -240,14 +240,14 @@ export default function CalculateurRachatCredit() {
 
             {/* Nouveau credit */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
               }}
             >
               <h2
-                className="text-xs font-semibold uppercase tracking-[0.15em]"
+                className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl"
                 style={{ color: "var(--accent)" }}
               >
                 Nouveau crédit unique
@@ -324,14 +324,14 @@ export default function CalculateurRachatCredit() {
 
             {/* Frais de rachat */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
               }}
             >
               <h2
-                className="text-xs font-semibold uppercase tracking-[0.15em]"
+                className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl"
                 style={{ color: "var(--accent)" }}
               >
                 Frais de rachat (optionnel)
@@ -410,9 +410,9 @@ export default function CalculateurRachatCredit() {
                 </div>
 
                 {/* DonutChart + cartes contextuelles */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2
-                    className="text-xs font-semibold uppercase tracking-[0.15em]"
+                    className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl"
                     style={{ color: "var(--accent)" }}
                   >
                     Visualisation
@@ -425,7 +425,7 @@ export default function CalculateurRachatCredit() {
                       />
                     </div>
                     <div className="grid grid-cols-1 gap-3">
-                      <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                      <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                         <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                           Gain mensuel
                         </p>
@@ -445,7 +445,7 @@ export default function CalculateurRachatCredit() {
                             : result.economieMensuelle < 0 ? "Votre mensualité augmente." : "Votre mensualité reste identique."}
                         </p>
                       </div>
-                      <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                      <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                         <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                           Délai amortissement frais
                         </p>
@@ -513,14 +513,14 @@ export default function CalculateurRachatCredit() {
 
                 {/* Tableau comparatif detaille */}
                 <div
-                  className="rounded-2xl border p-6"
+                  className="atelier-workbench-result rounded-2xl border p-4 sm:p-6"
                   style={{
                     background: "var(--surface)",
                     borderColor: "var(--border)",
                   }}
                 >
                   <h2
-                    className="text-xs font-semibold uppercase tracking-[0.15em]"
+                    className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl"
                     style={{ color: "var(--accent)" }}
                   >
                     Comparaison détaillée
@@ -617,14 +617,14 @@ export default function CalculateurRachatCredit() {
 
                 {/* Barre visuelle */}
                 <div
-                  className="rounded-2xl border p-6"
+                  className="atelier-workbench-result rounded-2xl border p-4 sm:p-6"
                   style={{
                     background: "var(--surface)",
                     borderColor: "var(--border)",
                   }}
                 >
                   <h2
-                    className="text-xs font-semibold uppercase tracking-[0.15em]"
+                    className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl"
                     style={{ color: "var(--accent)" }}
                   >
                     Comparaison visuelle du coût total
@@ -1010,7 +1010,7 @@ function StatCard({
 }) {
   return (
     <div
-      className="rounded-2xl border p-4 text-center"
+      className="atelier-workbench-result rounded-2xl border p-4 text-center"
       style={{ background: "var(--surface)", borderColor: "var(--border)" }}
     >
       <p

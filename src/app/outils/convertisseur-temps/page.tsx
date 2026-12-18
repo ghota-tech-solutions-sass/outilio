@@ -57,7 +57,7 @@ export default function ConvertisseurTemps() {
         <p className="tool-intro">Un jour de 24 heures compte 86 400 secondes. Entrez votre durée pour la lire en jours entiers, puis en heures, minutes et secondes restantes.</p>
       </div></section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div className="tool-panel">
@@ -111,7 +111,7 @@ export default function ConvertisseurTemps() {
             </div>
 
             {conversions && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Résultats</h2>
                 <div className="mt-4 space-y-2">
                   {conversions.map((c) => (
@@ -129,7 +129,7 @@ export default function ConvertisseurTemps() {
               </div>
             )}
 
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Repères temporels</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">24 heures</strong> : 1 440 minutes, soit 86 400 secondes (24 × 60 × 60).</p>
@@ -163,7 +163,7 @@ export default function ConvertisseurTemps() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
@@ -323,7 +323,7 @@ export default function ConvertisseurTemps() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Conversions rapides</h3>
               <div className="mt-3 space-y-2">
                 {[

@@ -1,3 +1,4 @@
+import "./atelier-workbench.css";
 import RelatedTools from "@/components/RelatedTools";
 import ShareButtons from "@/components/ShareButtons";
 import FavoriteButton from "@/components/FavoriteButton";

@@ -63,12 +63,12 @@ export default function CalculateurMarge() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Mode de calcul</h2>
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Mode de calcul</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <button onClick={() => setMode("forward")}
                   className="rounded-xl border px-4 py-3 text-center transition-all"
@@ -94,8 +94,8 @@ export default function CalculateurMarge() {
             </div>
 
             {/* Inputs */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres</h2>
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Paramètres</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 {mode === "forward" ? (
                   <>
@@ -131,21 +131,21 @@ export default function CalculateurMarge() {
             {result && (
               <>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Bénéfice</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result.profit)} &euro;</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux de marque</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>{result.tauxMarquePct.toFixed(1)}%</p>
                     <p className="mt-1 text-[10px]" style={{ color: "var(--muted)" }}>(PV-PA)/PV</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux de marge</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.tauxMargePct.toFixed(1)}%</p>
                     <p className="mt-1 text-[10px]" style={{ color: "var(--muted)" }}>(PV-PA)/PA - PCG</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Coefficient</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.coefficient.toFixed(2)}</p>
                     <p className="mt-1 text-[10px]" style={{ color: "var(--muted)" }}>PV / PA</p>
@@ -153,15 +153,15 @@ export default function CalculateurMarge() {
                 </div>
 
                 {mode === "reverse" && (
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--primary)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--primary)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "rgba(255,255,255,0.8)" }}>Prix de vente recommandé</p>
                     <p className="mt-2 text-4xl font-bold text-white" style={{ fontFamily: "var(--font-display)" }}>{fmt(result.vente)} &euro;</p>
                   </div>
                 )}
 
                 {/* Visual bar */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Répartition du prix de vente</h2>
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Répartition du prix de vente</h2>
                   <div className="mt-4 flex h-8 overflow-hidden rounded-full">
                     <div className="flex items-center justify-center text-xs font-bold text-white" style={{ width: `${(result.achat / result.vente) * 100}%`, background: "var(--primary)", minWidth: "20%" }}>
                       Coût {fmt(result.achat)} &euro;

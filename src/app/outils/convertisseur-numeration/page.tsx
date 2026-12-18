@@ -91,10 +91,10 @@ export default function ConvertisseurNumeration() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex flex-wrap gap-2 mb-4">
                 {BASES.map((b) => (
                   <button key={b.id} aria-pressed={source === b.id} onClick={() => changeSource(b.id)}
@@ -115,7 +115,7 @@ export default function ConvertisseurNumeration() {
             {/* Results */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {results.map((r) => (
-                <div key={r.id} className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: r.id === source ? "var(--primary)" : "var(--border)" }}>
+                <div key={r.id} className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: r.id === source ? "var(--primary)" : "var(--border)" }}>
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: r.id === source ? "var(--primary)" : "var(--accent)" }}>{r.label}</p>
                     {r.value && (
@@ -135,7 +135,7 @@ export default function ConvertisseurNumeration() {
 
             {/* Bit table */}
             {BIT_TABLE && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Représentation binaire (8 bits)</h2>
                 <div className="mx-auto mt-4 grid max-w-sm grid-cols-8 gap-1">
                   {bits.map((bit, i) => (
@@ -180,7 +180,7 @@ export default function ConvertisseurNumeration() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2

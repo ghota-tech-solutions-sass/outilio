@@ -93,15 +93,15 @@ export default function AssuranceEmprunteur() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             <div
-              className="animate-fade-up stagger-2 rounded-2xl border p-6 shadow-sm"
+              className="atelier-workbench-panel animate-fade-up stagger-2 rounded-2xl border p-4 sm:p-6 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               {/* Prêt */}
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Votre prêt en cours
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -138,7 +138,7 @@ export default function AssuranceEmprunteur() {
               </div>
 
               {/* Contrat actuel */}
-              <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+              <h2 className="mt-8 font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Votre assurance actuelle
               </h2>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Mode de saisie du contrat actuel">
@@ -183,7 +183,7 @@ export default function AssuranceEmprunteur() {
               </p>
 
               {/* Alternative */}
-              <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+              <h2 className="mt-8 font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Assurance alternative (délégation)
               </h2>
               <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
@@ -236,7 +236,7 @@ export default function AssuranceEmprunteur() {
 
             {/* Résultats */}
             {!result && (
-              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p style={{ color: "var(--muted)" }}>Indiquez le capital restant dû et la durée restante pour lancer le calcul.</p>
               </div>
             )}
@@ -244,7 +244,7 @@ export default function AssuranceEmprunteur() {
             {result && (
               <>
                 {result.economie > 0 ? (
-                  <div className="rounded-2xl border p-8 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
                       Économie estimée jusqu’à la fin du prêt
                     </p>
@@ -257,7 +257,7 @@ export default function AssuranceEmprunteur() {
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <div
                       className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold"
                       style={{ background: "#16a34a20", color: "#16a34a" }}
@@ -291,8 +291,8 @@ export default function AssuranceEmprunteur() {
                 </div>
 
                 {/* Questionnaire de santé */}
-                <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                     Questionnaire de santé : êtes-vous dispensé ?
                   </h2>
                   <ul className="mt-4 space-y-2 text-sm">
@@ -542,7 +542,7 @@ function Pill({
 
 function StatCard({ label, value, sub, primary }: { label: string; value: string; sub?: string; primary?: boolean }) {
   return (
-    <div className="rounded-2xl border p-5 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result rounded-2xl border p-5 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-sm" style={{ color: "var(--muted)" }}>{label}</p>
       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: primary ? "var(--primary)" : "var(--foreground)" }}>
         {value}

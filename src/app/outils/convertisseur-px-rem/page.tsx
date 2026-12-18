@@ -47,11 +47,11 @@ export default function ConvertisseurPxRem() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Base font size */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Taille de base (html font-size)</h2>
               <div className="mt-4 flex flex-wrap items-center gap-4">
                 <input
@@ -98,7 +98,7 @@ export default function ConvertisseurPxRem() {
             </div>
 
             {/* Mode selector */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Mode de conversion</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <button
@@ -127,7 +127,7 @@ export default function ConvertisseurPxRem() {
             </div>
 
             {/* Converter */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
                 <div>
                   <label htmlFor="longueur-source" className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: mode === "px-to-rem" ? "var(--accent)" : "var(--muted)" }}>
@@ -196,7 +196,7 @@ export default function ConvertisseurPxRem() {
             </div>
 
             {/* Quick convert buttons */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Conversion rapide</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {COMMON_PX.slice(0, 10).map((px) => (
@@ -213,7 +213,7 @@ export default function ConvertisseurPxRem() {
             </div>
 
             {/* Conversion table */}
-            <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="px-5 py-3 border-b" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                   Tableau de correspondance (base : {baseFontSize}px)
@@ -254,7 +254,7 @@ export default function ConvertisseurPxRem() {
             </div>
 
             {/* About */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>PX vs REM : guide rapide</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">PX (pixels)</strong> : Unité fixe, qui ne suit pas la taille de texte choisie par l&apos;utilisateur dans son navigateur. Idéal pour les bordures et les ombres.</p>
@@ -265,7 +265,7 @@ export default function ConvertisseurPxRem() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment utiliser le convertisseur PX / REM
               </h2>
@@ -286,7 +286,7 @@ export default function ConvertisseurPxRem() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
@@ -313,7 +313,7 @@ export default function ConvertisseurPxRem() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Formules</h3>
               <div className="mt-3 space-y-3">
                 <div className="rounded-xl p-3" style={{ background: "var(--surface-alt)" }}>

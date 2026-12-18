@@ -132,16 +132,16 @@ export default function GenerateurCV() {
       <div className="mx-auto max-w-[1400px] px-5 py-8">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
           {/* ===================== FORM ===================== */}
-          <div className="space-y-6 no-print">
+          <div className="atelier-workbench space-y-6 no-print">
             {/* Template selector */}
             <div
-              className="rounded-xl p-5 animate-fade-up stagger-1"
+              className="atelier-workbench-panel rounded-xl p-5 animate-fade-up stagger-1"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <h2 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
                 Modèle
               </h2>
-              <div className="mt-3 flex gap-3">
+              <div className="mt-3 flex flex-wrap gap-3">
                 {(["classique", "moderne"] as Template[]).map((t) => (
                   <button
                     key={t}
@@ -161,7 +161,7 @@ export default function GenerateurCV() {
 
             {/* Infos personnelles */}
             <div
-              className="rounded-xl p-5 animate-fade-up stagger-2"
+              className="atelier-workbench-panel rounded-xl p-5 animate-fade-up stagger-2"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <h2 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
@@ -179,7 +179,7 @@ export default function GenerateurCV() {
 
             {/* Profil / Resume */}
             <div
-              className="rounded-xl p-5 animate-fade-up stagger-3"
+              className="atelier-workbench-panel rounded-xl p-5 animate-fade-up stagger-3"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <h2 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
@@ -197,7 +197,7 @@ export default function GenerateurCV() {
 
             {/* Experiences */}
             <div
-              className="rounded-xl p-5 animate-fade-up stagger-4"
+              className="atelier-workbench-panel rounded-xl p-5 animate-fade-up stagger-4"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <h2 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
@@ -254,7 +254,7 @@ export default function GenerateurCV() {
 
             {/* Formations */}
             <div
-              className="rounded-xl p-5 animate-fade-up stagger-5"
+              className="atelier-workbench-panel rounded-xl p-5 animate-fade-up stagger-5"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <h2 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
@@ -298,7 +298,7 @@ export default function GenerateurCV() {
 
             {/* Competences */}
             <div
-              className="rounded-xl p-5 animate-fade-up stagger-6"
+              className="atelier-workbench-panel rounded-xl p-5 animate-fade-up stagger-6"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <h2 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
@@ -413,9 +413,9 @@ export default function GenerateurCV() {
       </div>
 
       {/* ===================== SEO CONTENT ===================== */}
-      <div className="mx-auto max-w-[1400px] px-5 pb-8 space-y-6 no-print">
+      <div className="atelier-workbench mx-auto max-w-[1400px] px-5 pb-8 space-y-6 no-print">
         {/* SEO Content */}
-        <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+        <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
             Comment créer votre CV en ligne gratuitement
           </h2>
@@ -434,7 +434,7 @@ export default function GenerateurCV() {
         </div>
 
         {/* FAQ */}
-        <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+        <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
           <div className="mt-6 space-y-5">
             <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>

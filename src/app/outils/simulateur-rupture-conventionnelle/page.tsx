@@ -85,27 +85,27 @@ export default function SimulateurRuptureConventionnelle() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="tool-panel">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Votre situation</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Votre situation</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label htmlFor="rc-salaireBrut" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Salaire brut mensuel moyen (euros)</label>
                   <input id="rc-salaireBrut" type="number" value={salaireBrut} onChange={(e) => setSalaireBrut(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label htmlFor="rc-annees" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Ancienneté (années)</label>
                   <input id="rc-annees" type="number" min="0" value={annees} onChange={(e) => setAnnees(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label htmlFor="rc-mois" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Ancienneté (mois)</label>
                   <input id="rc-mois" type="number" min="0" max="11" value={mois} onChange={(e) => setMois(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
             </div>
@@ -113,7 +113,7 @@ export default function SimulateurRuptureConventionnelle() {
             {/* Results */}
             {result && (
               <>
-                <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Indemnité brute minimale</p>
                   <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                     {fmt(result.indemnite)} euros
@@ -124,25 +124,25 @@ export default function SimulateurRuptureConventionnelle() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>Indemnité nette estimée</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#16a34a" }}>
                       {fmt(result.indemniteNette)} euros
                     </p>
                   </div>
-                  <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>IR estimé</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
                       {fmt(result.irEstime)} euros
                     </p>
                   </div>
-                  <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>CSG / CRDS estimée</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
                       {fmt(result.csgCrds)} euros
                     </p>
                   </div>
-                  <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>Contribution patronale (40%)</p>
                     <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
                       {fmt(result.contributionPatronale)} euros
@@ -154,8 +154,8 @@ export default function SimulateurRuptureConventionnelle() {
                 </div>
 
                 {/* Detail calcul */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
+                <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
                   <div className="mt-4 space-y-3 text-sm" style={{ color: "var(--muted)" }}>
                     <div className="flex justify-between">
                       <span>Salaire de référence</span>

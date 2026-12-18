@@ -89,11 +89,11 @@ export default function FranchiseTva() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div
-              className="animate-fade-up stagger-2 rounded-2xl border p-6 shadow-sm"
+              className="atelier-workbench-panel animate-fade-up stagger-2 rounded-2xl border p-6 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
@@ -220,7 +220,7 @@ export default function FranchiseTva() {
               </div>
             )}
 
-            <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--copper)" }}>
                 Seuils de franchise en base de TVA {ANNEE}
               </h2>
@@ -315,7 +315,7 @@ export default function FranchiseTva() {
               ]}
             />
 
-            <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--copper)" }}>
                 Outils liés
               </h2>
@@ -330,7 +330,7 @@ export default function FranchiseTva() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>Franchise de TVA en bref</h3>
               <ul className="mt-2 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <li>Pas de TVA facturée, pas de TVA récupérée sur les achats</li>
@@ -421,7 +421,7 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function StatCard({ label, value, sub, primary }: { label: string; value: string; sub?: string; primary?: boolean }) {
   return (
-    <div className="rounded-2xl border p-5 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result rounded-2xl border p-5 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-sm" style={{ color: "var(--muted)" }}>{label}</p>
       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: primary ? "var(--primary)" : "var(--foreground)" }}>
         {value}

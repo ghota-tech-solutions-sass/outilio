@@ -124,17 +124,17 @@ export default function SimulateurPTZ2026() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="tool-panel">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Votre projet</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Votre projet</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label htmlFor="ptz-zone" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Zone géographique</label>
                   <select id="ptz-zone" value={zone} onChange={(e) => setZone(e.target.value as Zone)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-lg font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-lg font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                     {(Object.entries(ZONE_LABELS) as [Zone, string][]).map(([value, label]) => (
                       <option key={value} value={value}>{label}</option>
                     ))}
@@ -143,12 +143,12 @@ export default function SimulateurPTZ2026() {
                 <div>
                   <label htmlFor="ptz-revenus" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Revenus fiscaux de référence N−2 du foyer (euros)</label>
                   <input id="ptz-revenus" min="0" type="number" value={revenus} onChange={(e) => setRevenus(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label htmlFor="ptz-nbPersonnes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de personnes dans le foyer</label>
                   <select id="ptz-nbPersonnes" value={nbPersonnes} onChange={(e) => setNbPersonnes(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", background: "var(--surface)", fontFamily: "var(--font-display)" }}>
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", background: "var(--surface)", fontFamily: "var(--font-display)" }}>
                     {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                       <option key={n} value={n}>{n}{n === 8 ? "+" : ""}</option>
                     ))}
@@ -157,12 +157,12 @@ export default function SimulateurPTZ2026() {
                 <div>
                   <label htmlFor="ptz-prixBien" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix du bien (euros)</label>
                   <input id="ptz-prixBien" type="number" value={prixBien} onChange={(e) => setPrixBien(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label htmlFor="ptz-typeBien" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Type de bien</label>
                   <select id="ptz-typeBien" value={typeBien} onChange={(e) => setTypeBien(e.target.value as TypeBien)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-lg font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-lg font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                     <option value="neuf-collectif">Neuf - collectif (appartement)</option>
                     <option value="neuf-individuel">Neuf - individuel (maison)</option>
                     <option value="ancien">Ancien avec travaux (zones B2 et C)</option>
@@ -176,7 +176,7 @@ export default function SimulateurPTZ2026() {
               <>
                 {result.eligible ? (
                   <>
-                    <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-result border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold" style={{ background: "#16a34a20", color: "#16a34a" }}>
                         Potentiellement éligible au PTZ
                       </div>
@@ -190,27 +190,27 @@ export default function SimulateurPTZ2026() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                      <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                      <div className="atelier-workbench-result border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                         <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>Durée totale</p>
                         <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.dureeTotale} ans</p>
                       </div>
-                      <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                      <div className="atelier-workbench-result border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                         <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>Différé</p>
                         <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.differe} ans</p>
                       </div>
-                      <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                      <div className="atelier-workbench-result border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                         <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>Remboursement</p>
                         <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.dureeRemboursement} ans</p>
                       </div>
-                      <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                      <div className="atelier-workbench-result border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                         <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>Mensualité après différé</p>
                         <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#16a34a" }}>{fmt2(result.mensualite)} euros</p>
                       </div>
                     </div>
 
                     {/* Detail */}
-                    <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                      <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
+                    <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                      <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
                       <div className="mt-4 space-y-3 text-sm" style={{ color: "var(--muted)" }}>
                         <div className="flex justify-between">
                           <span>Plafond de revenus (zone {zone}, {nbPersonnes} pers.)</span>

@@ -81,11 +81,11 @@ export default function EncodeurBase64() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Mode selector */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Mode</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <button aria-pressed={mode === "encode"} onClick={() => { setMode("encode"); setOutput(""); setError(""); }}
@@ -110,7 +110,7 @@ export default function EncodeurBase64() {
             </div>
 
             {/* Input */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                 {mode === "encode" ? "Texte à encoder" : "Base64 à décoder"}
               </h2>
@@ -145,7 +145,7 @@ export default function EncodeurBase64() {
 
             {/* Output */}
             {output && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="flex items-center justify-between">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                     {mode === "encode" ? "Base64" : "Texte décodé"}
@@ -197,7 +197,7 @@ export default function EncodeurBase64() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
@@ -341,7 +341,7 @@ export default function EncodeurBase64() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Alphabet Base64</h3>
               <div className="mt-3 rounded-xl p-3" style={{ background: "var(--surface-alt)" }}>
                 <code className="text-[10px] leading-relaxed break-all" style={{ fontFamily: "monospace", color: "var(--primary)" }}>

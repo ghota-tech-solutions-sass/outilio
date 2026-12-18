@@ -72,12 +72,12 @@ export default function CalculateurDate() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode 1: Différence */}
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Jours entre deux dates</h2>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Jours entre deux dates</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="calculateur-date-dateA" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de début</label>
@@ -93,8 +93,8 @@ export default function CalculateurDate() {
             </div>
 
             {diff && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Résultat</h2>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Résultat</h2>
                 <div className="mt-4 text-center">
                   <p className="text-5xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                     {diff.totalDays}
@@ -110,8 +110,8 @@ export default function CalculateurDate() {
             )}
 
             {/* Mode 2: Add/Subtract */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Ajouter / Soustraire des jours</h2>
+            <div className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Ajouter / Soustraire des jours</h2>
               <div className="mt-4 space-y-4">
                 <div>
                   <label htmlFor="calculateur-date-baseDate" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de départ</label>
@@ -140,8 +140,8 @@ export default function CalculateurDate() {
 
             {!resultDate && <p role="status" className="text-sm" style={{ color: "var(--copper)" }}>Saisissez une date et un nombre entier de jours positif ou nul.</p>}
             {resultDate && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Date calculée</h2>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Date calculée</h2>
                 <p className="mt-4 text-2xl font-bold capitalize" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                   {formatDate(resultDate)}
                 </p>

@@ -155,10 +155,10 @@ export default function SimulateurImpot() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div className="space-y-4">
                 {/* Annee de revenus */}
                 <div>
@@ -168,7 +168,7 @@ export default function SimulateurImpot() {
                   <select id="impot-annee"
                     value={annee}
                     onChange={(e) => setAnnee(Number(e.target.value))}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-sm font-semibold"
                     style={{ borderColor: "var(--border)" }}
                   >
                     {BAREMES.map((b) => (
@@ -185,7 +185,7 @@ export default function SimulateurImpot() {
                   </label>
                   <div className="relative mt-2">
                     <input id="impot-revenu" type="number" value={revenu} onChange={(e) => setRevenu(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
+                      className="w-full rounded-md border px-4 py-4 text-2xl font-bold tracking-tight"
                       style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-lg" style={{ color: "var(--muted)" }}>&euro;/an</span>
                   </div>
@@ -197,7 +197,7 @@ export default function SimulateurImpot() {
                     step={REVENU_STEP}
                     value={Math.min(Math.max(parseFloat(revenu) || 0, REVENU_MIN), REVENU_MAX)}
                     onChange={(e) => setRevenu(e.target.value)}
-                    className="mt-3 w-full accent-[#0d4f3c]"
+                    className="mt-3 w-full accent-[var(--ink-alt)]"
                     aria-label="Curseur revenu net imposable"
                   />
                   {/* Presets */}
@@ -234,7 +234,7 @@ export default function SimulateurImpot() {
                       if (v === "couple" && (parseFloat(parts) || 1) < 2) setParts("2");
                       if (v === "celibataire" && parts === "2") setParts("1");
                     }}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }}>
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }}>
                       <option value="celibataire">Célibataire</option>
                       <option value="couple">Couple (marié/pacsé)</option>
                     </select>
@@ -242,7 +242,7 @@ export default function SimulateurImpot() {
                   <div>
                     <label htmlFor="impot-parts" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de parts</label>
                     <input id="impot-parts" type="number" step="0.5" min="1" value={parts} onChange={(e) => setParts(e.target.value)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
                   </div>
                 </div>
                 {parentIsolePossible && (
@@ -261,7 +261,7 @@ export default function SimulateurImpot() {
             </div>
 
             {/* Big results */}
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
               <StatBox label="Impôt total" value={`${fmt(result.impotTotal)} €`} primary />
               <StatBox label="Par mois" value={`${fmt(result.impotTotal / 12)} €`} />
               <StatBox label="Taux moyen" value={`${fmtPct(result.tauxMoyen)}%`} />
@@ -269,8 +269,8 @@ export default function SimulateurImpot() {
             </div>
 
             {/* Remaining income + Donut visualisation */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>
                 Répartition du revenu
               </h2>
               <div className="mt-5 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
@@ -353,12 +353,12 @@ export default function SimulateurImpot() {
             </div>
 
             {/* Breakdown by bracket */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>
                 Détail par tranche
               </h2>
               <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-sm tabular-nums">
                   <thead>
                     <tr style={{ color: "var(--muted)" }}>
                       <th className="pb-3 text-left font-medium">Tranche</th>
@@ -560,7 +560,7 @@ export default function SimulateurImpot() {
 
 function StatBox({ label, value, primary, accent }: { label: string; value: string; primary?: boolean; accent?: boolean }) {
   return (
-    <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</p>
       <p className="mt-1 text-lg font-bold" style={{ fontFamily: "var(--font-display)", color: primary ? "var(--primary)" : accent ? "var(--accent)" : "var(--foreground)" }}>
         {value}

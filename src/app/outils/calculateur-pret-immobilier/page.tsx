@@ -79,10 +79,10 @@ export default function CalculateurPret() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               {/* Prix du bien : input principal avec slider + presets */}
               <div>
                 <label htmlFor="calculateur-pret-immobilier-capital" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
@@ -144,7 +144,7 @@ export default function CalculateurPret() {
             </div>
 
             {!result && (
-              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p style={{ color: "var(--muted)" }}>
                   {(parseFloat(capital) || 0) <= 0
                     ? "Saisissez le prix du bien."
@@ -167,8 +167,8 @@ export default function CalculateurPret() {
                 </div>
 
                 {/* Donut + repartition + cartes contextuelles */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                     Répartition du montant total remboursé
                   </h2>
                   <div className="mt-5 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
@@ -200,7 +200,7 @@ export default function CalculateurPret() {
                     const ratioSurcout = prixBien > 0 ? (surcoutCredit / prixBien) * 100 : 0;
                     return (
                       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                        <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                           <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                             Capacité HCSF 35%
                           </p>
@@ -211,7 +211,7 @@ export default function CalculateurPret() {
                             Revenu net mensuel minimum recommandé pour respecter le seuil de 35% d&apos;endettement (mensualité assurance comprise).
                           </p>
                         </div>
-                        <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                        <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                           <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                             Surcoût du crédit
                           </p>
@@ -256,9 +256,9 @@ export default function CalculateurPret() {
                   </div>
                 </div>
 
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2
-                    className="text-lg font-semibold"
+                    className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl"
                     style={{ color: "var(--foreground)" }}
                   >
                     Tableau d&apos;amortissement
@@ -531,7 +531,7 @@ function Field({
 function StatCard({ label, value, primary }: { label: string; value: string; primary?: boolean }) {
   return (
     <div
-      className="rounded-2xl border p-5 text-center shadow-sm"
+      className="atelier-workbench-result rounded-2xl border p-5 text-center shadow-sm"
       style={{ background: "var(--surface)", borderColor: "var(--border)" }}
     >
       <p className="text-sm" style={{ color: "var(--muted)" }}>{label}</p>

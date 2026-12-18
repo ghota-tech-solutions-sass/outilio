@@ -58,17 +58,17 @@ export default function SimulateurFlatTaxCrypto() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="tool-panel">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="flat-tax-crypto-prix-acquisition" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;acquisition total du portefeuille</label>
                   <div className="relative mt-2">
                     <input id="flat-tax-crypto-prix-acquisition" type="number" value={prixAcquisition} onChange={(e) => setPrixAcquisition(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                      className="w-full rounded-md border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
@@ -76,7 +76,7 @@ export default function SimulateurFlatTaxCrypto() {
                   <label htmlFor="flat-tax-crypto-prix-cession" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Valeur globale du portefeuille au moment de la cession</label>
                   <div className="relative mt-2">
                     <input id="flat-tax-crypto-prix-cession" type="number" value={prixCession} onChange={(e) => setPrixCession(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                      className="w-full rounded-md border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
@@ -84,7 +84,7 @@ export default function SimulateurFlatTaxCrypto() {
                   <label htmlFor="flat-tax-crypto-montant-cession" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant de la cession</label>
                   <div className="relative mt-2">
                     <input id="flat-tax-crypto-montant-cession" type="number" value={montantCession} onChange={(e) => setMontantCession(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                      className="w-full rounded-md border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
@@ -92,7 +92,7 @@ export default function SimulateurFlatTaxCrypto() {
                   <label htmlFor="flat-tax-crypto-total-cessions-annuelles" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Total cessions annuelles</label>
                   <div className="relative mt-2">
                     <input id="flat-tax-crypto-total-cessions-annuelles" type="number" value={totalCessionsAnnuelles} onChange={(e) => setTotalCessionsAnnuelles(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                      className="w-full rounded-md border px-4 py-4 pr-10 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export default function SimulateurFlatTaxCrypto() {
                   </div>
                 )}
 
-                <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Plus-value imposable</p>
                   <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: results.plusValue >= 0 ? "#16a34a" : "#dc2626" }}>
                     {fmt(results.plusValue)} &euro;
@@ -120,22 +120,22 @@ export default function SimulateurFlatTaxCrypto() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Impôt sur le revenu</p>
                     <p className="mt-2 text-xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(results.montantIR)} &euro;</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>12,8%</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prélèvements sociaux</p>
                     <p className="mt-2 text-xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(results.montantPS)} &euro;</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>18,6%</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Impôt total (PFU)</p>
                     <p className="mt-2 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#dc2626" }}>{fmt(results.impotTotal)} &euro;</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>31,4%</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Net après impôt</p>
                     <p className="mt-2 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#16a34a" }}>{fmt(results.netApresImpot)} &euro;</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>sur {fmt(parseFloat(montantCession) || 0)} &euro;</p>
@@ -143,8 +143,8 @@ export default function SimulateurFlatTaxCrypto() {
                 </div>
 
                 {/* Detail breakdown */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
+                <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
                   <div className="mt-4 space-y-3 text-sm" style={{ color: "var(--muted)" }}>
                     <div className="flex justify-between">
                       <span>Prix d&apos;acquisition total</span>

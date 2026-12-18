@@ -51,12 +51,12 @@ export default function CalculateurCO2() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Transport */}
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Transports (par an)</h2>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Transports (par an)</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {TRANSPORT.map((t) => (
                   <div key={t.id}>
@@ -71,8 +71,8 @@ export default function CalculateurCO2() {
             </div>
 
             {/* Energy */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Énergie domestique (par an)</h2>
+            <div className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Énergie domestique (par an)</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {ENERGY.map((e) => (
                   <div key={e.id}>
@@ -88,9 +88,9 @@ export default function CalculateurCO2() {
             </div>
 
             {/* Results */}
-            <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Émissions totales estimées</p>
-              <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: total > 5000 ? "#dc2626" : total > 2000 ? "#f59e0b" : "var(--primary)" }}>
+              <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: total > 5000 ? "#dc2626" : total > 2000 ? "#f59e0b" : "#0d4f3c" }}>
                 {fmt(total / 1000)}
               </p>
               <p className="mt-1 text-lg font-semibold" style={{ color: "var(--muted)" }}>tonnes CO2 / an</p>
@@ -117,8 +117,8 @@ export default function CalculateurCO2() {
 
             {/* Equivalences */}
             {total > 0 && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Équivalences</h2>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Équivalences</h2>
                 <div className="mt-4 space-y-3">
                   {EQUIVALENCES.map((eq) => (
                     <div key={eq.label} className="flex items-center gap-3">

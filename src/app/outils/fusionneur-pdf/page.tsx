@@ -154,7 +154,7 @@ export default function FusionneurPdf() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Drop zone */}
@@ -175,10 +175,10 @@ export default function FusionneurPdf() {
               role="button"
               tabIndex={0}
               aria-label="Ajouter des fichiers PDF"
-              className="rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all"
+              className="atelier-workbench-panel rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all"
               style={{
                 borderColor: dragOver ? "var(--primary)" : "var(--border)",
-                background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)",
+                background: dragOver ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)",
               }}
             >
               <input
@@ -211,7 +211,7 @@ export default function FusionneurPdf() {
 
             {/* File list */}
             {files.length > 0 && (
-              <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                     {files.length} fichier{files.length > 1 ? "s" : ""} &middot; {totalPages} page{totalPages > 1 ? "s" : ""} &middot; {formatSize(totalSize)}
@@ -244,7 +244,7 @@ export default function FusionneurPdf() {
                       onDragEnd={handleRowDragEnd}
                       className="flex items-center gap-3 px-5 py-3 transition-all"
                       style={{
-                        background: dragOverIndex === i ? "rgba(13,79,60,0.06)" : "transparent",
+                        background: dragOverIndex === i ? "color-mix(in srgb, var(--primary) 6%, transparent)" : "transparent",
                         opacity: dragIndex === i ? 0.5 : 1,
                         borderTop: dragOverIndex === i ? "2px solid var(--primary)" : undefined,
                         cursor: "grab",
@@ -307,7 +307,7 @@ export default function FusionneurPdf() {
             )}
 
             {files.length === 0 && (
-              <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-4xl">&#128195;</p>
                 <p className="mt-3 text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>
                   Aucun fichier sélectionné
@@ -319,7 +319,7 @@ export default function FusionneurPdf() {
             )}
 
             {/* About */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>À propos du fusionneur</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">Glisser-déposer</strong> : Ajoutez vos PDF par drag &amp; drop ou en cliquant sur la zone de dépôt.</p>
@@ -331,7 +331,7 @@ export default function FusionneurPdf() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Comment faire ?</h3>
               <ol className="mt-3 space-y-3 text-xs" style={{ color: "var(--muted)" }}>
                 <li className="flex gap-2">

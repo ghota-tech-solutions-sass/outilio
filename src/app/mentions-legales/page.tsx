@@ -1,32 +1,18 @@
 import Link from "next/link";
+import InfoHeader from "../_info/InfoHeader";
+import s from "../_info/info.module.css";
 
 export default function MentionsLegales() {
   return (
-    <section className="py-16">
-      <div className="mx-auto max-w-3xl px-5">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1 text-sm font-medium transition-colors hover:underline"
-          style={{ color: "var(--primary)" }}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-          Retour à l&apos;accueil
-        </Link>
-
-        <h1
-          className="mt-6 text-4xl tracking-tight"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Mentions légales
-        </h1>
-
-        <div className="mt-10 space-y-8 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+    <div className={s.page}>
+      <InfoHeader label="Informations du site" title="Mentions légales">
+        <Link className="underline" href="/">Retour à l&apos;accueil</Link>
+      </InfoHeader>
+      <div className={`${s.wrap} ${s.body} ${s.legal}`}>
           <Section title="1. Éditeur du site">
-            <p>Le site <strong className="text-[var(--foreground)]">outilis.fr</strong> est édité par :</p>
+            <p>Le site <strong className="text-[var(--ink)]">outilis.fr</strong> est édité par :</p>
             <ul className="mt-3 space-y-1">
-              <li><strong className="text-[var(--foreground)]">Ghota Tech Solutions (GTS)</strong></li>
+              <li><strong className="text-[var(--ink)]">Ghota Tech Solutions (GTS)</strong></li>
               <li>Forme juridique : Entreprise unipersonnelle à responsabilité limitée (EURL)</li>
               <li>Gérant : Mickael Villers</li>
               <li>SIREN : 988 597 209</li>
@@ -40,13 +26,13 @@ export default function MentionsLegales() {
           <Section title="2. Hébergement">
             <p>Le site est hébergé par :</p>
             <ul className="mt-3 space-y-1">
-              <li><strong className="text-[var(--foreground)]">GitHub, Inc.</strong></li>
+              <li><strong className="text-[var(--ink)]">GitHub, Inc.</strong></li>
               <li>88 Colin P Kelly Jr St, San Francisco, CA 94107, USA</li>
               <li>Service : GitHub Pages</li>
             </ul>
             <p className="mt-3">
               Le code source du site est disponible en open source sur{" "}
-              <a href="https://github.com/ghota-tech-solutions-sass/outilio" className="font-medium underline underline-offset-2" style={{ color: "var(--primary)" }}>
+              <a href="https://github.com/ghota-tech-solutions-sass/outilio" className="font-medium underline underline-offset-2" style={{ color: "var(--copper)" }}>
                 GitHub
               </a>.
             </p>
@@ -61,31 +47,31 @@ export default function MentionsLegales() {
           </Section>
 
           <Section title="4. Protection des données personnelles">
-            <div className="mt-3 rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
-              <p className="font-semibold text-[var(--foreground)]">
+            <div className="mt-3 rounded-xl p-5" style={{ background: "var(--paper)" }}>
+              <p className="font-semibold text-[var(--ink)]">
                 Les outils d&apos;Outilis.fr ne collectent pas les données que vous y saisissez.
               </p>
               <ul className="mt-3 space-y-2">
                 <li className="flex items-start gap-2">
-                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d4f3c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="var(--copper)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                   </svg>
-                  <span>Tous les calculs et traitements sont effectués <strong className="text-[var(--foreground)]">100% dans votre navigateur</strong>. Aucune valeur saisie n&apos;est envoyée à un serveur.</span>
+                  <span>Tous les calculs et traitements sont effectués <strong className="text-[var(--ink)]">100% dans votre navigateur</strong>. Aucune valeur saisie n&apos;est envoyée à un serveur.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d4f3c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="var(--copper)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                   </svg>
                   <span>Les valeurs saisies dans les outils (salaires, textes, fichiers...) ne quittent jamais votre appareil.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d4f3c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="var(--copper)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                   </svg>
                   <span>Aucune inscription n&apos;est requise pour utiliser les outils.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d4f3c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="var(--copper)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                   </svg>
                   <span>Les données saisies dans les outils ne sont ni vendues, ni partagées, ni transmises à des tiers.</span>
@@ -131,28 +117,23 @@ export default function MentionsLegales() {
           <Section title="8. Contact">
             <p>
               Pour toute question relative au site, contactez-nous à :{" "}
-              <a href="mailto:contact@ghotatechsolutions.com" className="font-medium underline underline-offset-2" style={{ color: "var(--primary)" }}>
+              <a href="mailto:contact@ghotatechsolutions.com" className="font-medium underline underline-offset-2" style={{ color: "var(--copper)" }}>
                 contact@ghotatechsolutions.com
               </a>
             </p>
           </Section>
 
-          <p className="pt-4 text-xs" style={{ color: "var(--border)" }}>
-            Dernière mise à jour : 23 septembre 2026
-          </p>
-        </div>
+        <p className="mt-8 text-sm">Dernière mise à jour : 23 septembre 2026</p>
       </div>
-    </section>
+    </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-      <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-        {title}
-      </h2>
+    <section className="mb-7 border-b border-[var(--paper-line)] pb-7">
+      <h2>{title}</h2>
       <div className="mt-3">{children}</div>
-    </div>
+    </section>
   );
 }

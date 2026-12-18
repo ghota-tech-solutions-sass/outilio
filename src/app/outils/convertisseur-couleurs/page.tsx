@@ -110,7 +110,7 @@ export default function ConvertisseurCouleurs() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Preview */}
@@ -123,7 +123,7 @@ export default function ConvertisseurCouleurs() {
             </div>
 
             {/* Color picker + HEX */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Color Picker</h2>
               <div className="mt-4 flex items-center gap-4">
                 <input aria-label="Choisir une couleur" type="color" value={hex} onChange={(e) => setHex(e.target.value)}
@@ -138,7 +138,7 @@ export default function ConvertisseurCouleurs() {
             </div>
 
             {/* RGB */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>RGB</h2>
                 <CopyBtn text={rgbStr} label="rgb" copied={copied} onClick={copy} />
@@ -159,7 +159,7 @@ export default function ConvertisseurCouleurs() {
             </div>
 
             {/* HSL */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>HSL</h2>
                 <CopyBtn text={hslStr} label="hsl" copied={copied} onClick={copy} />
@@ -187,7 +187,7 @@ export default function ConvertisseurCouleurs() {
             </div>
 
             {/* All formats */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Tous les formats</h2>
               <div className="mt-4 space-y-2">
                 {[
@@ -209,7 +209,7 @@ export default function ConvertisseurCouleurs() {
               </div>
             </div>
             {/* Common colors */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Codes couleur HEX et RGB courants</h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-sm">
@@ -265,7 +265,7 @@ export default function ConvertisseurCouleurs() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2

@@ -235,11 +235,11 @@ export default function ChoisirStatutJuridique() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_300px]">
           <div className="min-w-0 space-y-6">
             {/* ═══ Formulaire ═══ */}
-            <div className="rounded-2xl border p-5 md:p-6 space-y-6" style={cardStyle}>
+            <div className="atelier-workbench-panel rounded-2xl border p-5 md:p-6 space-y-6" style={cardStyle}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={kickerStyle}>
                 Votre projet
               </h2>
@@ -440,7 +440,7 @@ export default function ChoisirStatutJuridique() {
 
             {/* ═══ Recommandation ═══ */}
             <div
-              className="animate-fade-up rounded-2xl border-2 p-6 md:p-7"
+              className="atelier-workbench-panel animate-fade-up rounded-2xl border-2 p-6 md:p-7"
               style={{ background: "var(--surface)", borderColor: "var(--primary)" }}
               aria-live="polite"
             >
@@ -535,7 +535,7 @@ export default function ChoisirStatutJuridique() {
             </div>
 
             {/* ═══ Barres de comparaison ═══ */}
-            <div className="rounded-2xl border p-6" style={cardStyle}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={cardStyle}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={kickerStyle}>
                 Revenu net disponible par statut
               </h3>
@@ -635,7 +635,7 @@ export default function ChoisirStatutJuridique() {
             {/* ═══ Coûts de création ═══ */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {(["eurl", "sasu"] as const).map((k) => (
-                <div key={k} className="rounded-2xl border p-5" style={cardStyle}>
+                <div key={k} className="atelier-workbench-panel rounded-2xl border p-5" style={cardStyle}>
                   <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={kickerStyle}>
                     Créer une {k === "sasu" ? "SASU" : "EURL"} en 2026
                   </h3>
@@ -659,7 +659,7 @@ export default function ChoisirStatutJuridique() {
             </div>
 
             {/* ═══ Hypothèses ═══ */}
-            <div className="rounded-2xl border p-6" style={cardStyle}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={cardStyle}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={kickerStyle}>
                 Hypothèses et simplifications
               </h3>
@@ -705,7 +705,7 @@ export default function ChoisirStatutJuridique() {
             </div>
 
             {/* ═══ Liens internes ═══ */}
-            <div className="rounded-2xl border p-6" style={cardStyle}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={cardStyle}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={kickerStyle}>
                 Pour aller plus loin
               </h3>
@@ -718,7 +718,7 @@ export default function ChoisirStatutJuridique() {
             </div>
 
             {/* ═══ Contenu SEO ═══ */}
-            <div className="rounded-2xl border p-8" style={cardStyle}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={cardStyle}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Micro, EI, EURL ou SASU : les grandes règles pour choisir
               </h2>

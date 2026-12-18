@@ -117,7 +117,7 @@ export default function GenerateurGradient() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Preview */}
@@ -145,7 +145,7 @@ export default function GenerateurGradient() {
             </div>
 
             {/* Type selector */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Type de dégradé</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <button
@@ -246,7 +246,7 @@ export default function GenerateurGradient() {
             </div>
 
             {/* Color stops */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Couleurs ({stops.length} stops)</h2>
                 <button
@@ -323,7 +323,7 @@ export default function GenerateurGradient() {
             </div>
 
             {/* CSS Output */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Code CSS</h2>
               <div className="mt-4 rounded-xl p-4" style={{ background: "#1a1a1a" }}>
                 <pre className="text-sm whitespace-pre-wrap break-all" style={{ fontFamily: "monospace", color: "#e8e8e8" }}>
@@ -336,7 +336,7 @@ export default function GenerateurGradient() {
             </div>
 
             {/* Presets */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Presets</h2>
               <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
                 {PRESETS.map((preset) => {
@@ -358,7 +358,7 @@ export default function GenerateurGradient() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment créer un dégradé CSS personnalisé
               </h2>
@@ -377,7 +377,7 @@ export default function GenerateurGradient() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
@@ -398,7 +398,7 @@ export default function GenerateurGradient() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Astuces</h3>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
                 <li><strong className="text-[var(--foreground)]">Angle 0&deg;</strong> : de bas en haut</li>

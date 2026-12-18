@@ -93,12 +93,12 @@ export default function CalculateurPeinture() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Dimensions de la piece */}
-            <div className="animate-fade-up stagger-3 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-3 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Dimensions de la pièce
               </h2>
               <div className="mt-4 grid grid-cols-3 gap-4">
@@ -148,8 +148,8 @@ export default function CalculateurPeinture() {
             </div>
 
             {/* Ouvertures */}
-            <div className="animate-fade-up stagger-4 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-4 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Ouvertures à déduire
               </h2>
 
@@ -253,8 +253,8 @@ export default function CalculateurPeinture() {
             </div>
 
             {/* Options */}
-            <div className="animate-fade-up stagger-5 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-5 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Options de peinture
               </h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
@@ -320,7 +320,7 @@ export default function CalculateurPeinture() {
             {result && (
               <>
                 {/* Surface totale a peindre */}
-                <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
                     Surface totale à peindre
                   </p>
@@ -350,7 +350,7 @@ export default function CalculateurPeinture() {
                 </div>
 
                 {/* Litres necessaires */}
-                <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
                     Peinture nécessaire ({result.nCouches} couche{result.nCouches > 1 ? "s" : ""})
                   </p>
@@ -365,7 +365,7 @@ export default function CalculateurPeinture() {
                   {result.pots.map((pot) => (
                     <div
                       key={pot.label}
-                      className="rounded-2xl border p-6 text-center"
+                      className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center"
                       style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                     >
                       <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>

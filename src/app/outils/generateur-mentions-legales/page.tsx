@@ -89,19 +89,19 @@ export default function GenerateurMentionsLegales() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="tool-panel">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Informations du site</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Informations du site</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Nom du site" value={form.siteName} onChange={(v) => update("siteName", v)} />
                 <Input label="URL du site" value={form.siteUrl} onChange={(v) => update("siteUrl", v)} placeholder="https://" />
               </div>
             </div>
 
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Éditeur du site</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Éditeur du site</h2>
               <div className="mt-4 flex flex-wrap gap-1 rounded-xl p-1" style={{ background: "var(--surface-alt)" }}>
                 {types.map((t) => (
                   <button key={t.id} aria-pressed={form.type === t.id} type="button" onClick={() => update("type", t.id)}
@@ -145,8 +145,8 @@ export default function GenerateurMentionsLegales() {
               </div>
             </div>
 
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Hébergeur</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Hébergeur</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Nom / dénomination de l'hébergeur" value={form.host} onChange={(v) => update("host", v)} placeholder="Ex : OVH SAS, Vercel Inc..." />
                 <Input label="Téléphone de l'hébergeur" value={form.hostPhone} onChange={(v) => update("hostPhone", v)} />
@@ -154,9 +154,9 @@ export default function GenerateurMentionsLegales() {
               </div>
             </div>
 
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Mentions légales générées</h2>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Mentions légales générées</h2>
                 <button type="button" onClick={copy}
                   className="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-all hover:opacity-90"
                   style={{ background: copied ? "var(--primary-light)" : "var(--primary)" }}>

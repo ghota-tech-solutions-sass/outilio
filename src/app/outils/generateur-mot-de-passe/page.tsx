@@ -94,11 +94,11 @@ export default function GenerateurMotDePasse() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             <div
-              className="rounded-xl p-6 shadow-sm"
+              className="atelier-workbench-panel p-4 sm:p-6"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               {/* Generated password */}
@@ -154,7 +154,7 @@ export default function GenerateurMotDePasse() {
               </div>
 
               {/* Options */}
-              <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="mt-4 grid gap-3 min-[380px]:grid-cols-2">
                 {(
                   [
                     ["lowercase", "Minuscules (a-z)"],

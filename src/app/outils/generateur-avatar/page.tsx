@@ -115,10 +115,10 @@ export default function GenerateurAvatar() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <label htmlFor="avatar-name" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Nom complet</label>
               <input id="avatar-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
                 className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
@@ -164,7 +164,7 @@ export default function GenerateurAvatar() {
             </div>
 
             {/* Preview */}
-            <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Aperçu</p>
               <div className="mt-6 flex justify-center">
                 <div className="flex items-center justify-center text-white font-bold"
@@ -203,7 +203,7 @@ export default function GenerateurAvatar() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2

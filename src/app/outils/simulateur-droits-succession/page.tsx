@@ -162,12 +162,12 @@ export default function SimulateurDroitsSuccession() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
             <div
-              className="tool-panel"
+              className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
             >
               <div className="space-y-4">
                 <div>
@@ -182,7 +182,7 @@ export default function SimulateurDroitsSuccession() {
                       type="number"
                       value={montant}
                       onChange={(e) => setMontant(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
+                      className="w-full rounded-md border px-4 py-4 text-2xl font-bold tracking-tight"
                       style={{
                         borderColor: "var(--border)",
                         fontFamily: "var(--font-display)",
@@ -207,7 +207,7 @@ export default function SimulateurDroitsSuccession() {
                   <select id="droits-succession-lien"
                     value={lien}
                     onChange={(e) => setLien(e.target.value as LienParente)}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-sm font-semibold"
                     style={{ borderColor: "var(--border)" }}
                   >
                     {LIENS.map((l) => (
@@ -264,7 +264,7 @@ export default function SimulateurDroitsSuccession() {
 
             {/* Net herite */}
             <div
-              className="rounded-2xl border p-6 text-center"
+              className="atelier-workbench-result border p-4 sm:p-6 text-center"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <p
@@ -290,17 +290,17 @@ export default function SimulateurDroitsSuccession() {
             {/* Detail par tranche */}
             {result.details.length > 0 && (
               <div
-                className="rounded-2xl border p-6"
+                className="atelier-workbench-result border p-4 sm:p-6"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <h2
-                  className="text-xs font-semibold uppercase tracking-[0.15em]"
+                  className="text-xl leading-tight [font-family:var(--font-display)]"
                   style={{ color: "var(--accent)" }}
                 >
                   Détail par tranche
                 </h2>
                 <div className="mt-4 overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full text-sm tabular-nums">
                     <thead>
                       <tr style={{ color: "var(--muted)" }}>
                         <th className="pb-3 text-left font-medium">Tranche</th>
@@ -354,11 +354,11 @@ export default function SimulateurDroitsSuccession() {
 
             {/* Visual bar chart */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-result border p-4 sm:p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
-                className="text-xs font-semibold uppercase tracking-[0.15em]"
+                className="text-xl leading-tight [font-family:var(--font-display)]"
                 style={{ color: "var(--accent)" }}
               >
                 Répartition de l&apos;héritage

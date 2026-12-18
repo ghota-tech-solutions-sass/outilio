@@ -331,7 +331,7 @@ function calculerFraisNotaire(prix: number, typeBien: "ancien" | "neuf", codeDep
 
 function StatBox({ label, value, primary, accent }: { label: string; value: string; primary?: boolean; accent?: boolean }) {
   return (
-    <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</p>
       <p className="mt-1 text-lg font-bold" style={{ fontFamily: "var(--font-display)", color: primary ? "var(--primary)" : accent ? "var(--accent)" : "var(--foreground)" }}>
         {value}
@@ -534,11 +534,11 @@ export default function CalculateurFraisNotaire() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Formulaire de saisie */}
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <div className="space-y-4">
                 {/* Prix d'achat */}
                 <div>
@@ -665,7 +665,7 @@ export default function CalculateurFraisNotaire() {
             </div>
 
             {prixNum <= 0 ? (
-              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p style={{ color: "var(--muted)" }}>Saisissez le prix d&apos;achat du bien pour estimer les frais de notaire.</p>
               </div>
             ) : (
@@ -679,7 +679,7 @@ export default function CalculateurFraisNotaire() {
             </div>
 
             {/* Cout total acquisition */}
-            <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Coût total de l&apos;acquisition</p>
               <p className="mt-2 text-4xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                 {fmt(prixNum + result.totalFrais)} &euro;
@@ -690,8 +690,8 @@ export default function CalculateurFraisNotaire() {
             </div>
 
             {/* Visualisation donut */}
-            <div className="animate-scale-in stagger-2 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result animate-scale-in stagger-2 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Répartition des frais
               </h2>
               <div className="mt-5 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
@@ -713,7 +713,7 @@ export default function CalculateurFraisNotaire() {
 
               {/* Cartes contextuelles */}
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                   <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Total à prévoir
                   </p>
@@ -724,7 +724,7 @@ export default function CalculateurFraisNotaire() {
                     À régler le jour de la signature de l&apos;acte authentique chez le notaire.
                   </p>
                 </div>
-                <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                   <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Part du prix du bien
                   </p>
@@ -772,8 +772,8 @@ export default function CalculateurFraisNotaire() {
             {prixNum > 0 && (
             <>
             {/* Detail des droits de mutation */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Détail des droits de mutation {typeBien === "neuf" ? "(Taxe publicité foncière)" : "(DMTO)"}
               </h2>
               <div className="mt-4 overflow-x-auto">
@@ -825,8 +825,8 @@ export default function CalculateurFraisNotaire() {
             </div>
 
             {/* Detail des emoluments */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Détail des émoluments du notaire
               </h2>
               <div className="mt-4 overflow-x-auto">
@@ -868,8 +868,8 @@ export default function CalculateurFraisNotaire() {
             </div>
 
             {/* Detail debours */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Débours et formalités
               </h2>
               <div className="mt-4 overflow-x-auto">
@@ -901,8 +901,8 @@ export default function CalculateurFraisNotaire() {
             </div>
 
             {/* Recap final */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Récapitulatif
               </h2>
               <div className="mt-4 overflow-x-auto">

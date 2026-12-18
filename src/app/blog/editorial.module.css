@@ -1,0 +1,118 @@
+/* Le cahier de lecture prolonge le papier, l’encre et les repères cuivre de l’Atelier. */
+.page {
+  --primary: var(--ink);
+  --muted: var(--paper-muted);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.page :is(a, [tabindex]):focus-visible {
+  outline: 3px solid var(--copper);
+  outline-offset: 3px;
+}
+.mast {
+  padding-block: clamp(2.2rem, 5vw, 4.25rem) clamp(2rem, 4.5vw, 3.75rem);
+  border-bottom: 1px solid var(--paper-line);
+}
+.kicker, .label {
+  color: var(--copper);
+  font: 700 .73rem/1.5 var(--font-body), sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.kicker { display: flex; align-items: center; gap: .75rem; }
+.kicker::before { content: ""; width: 2rem; height: 3px; background: currentColor; }
+.title, .entry h3, .sectionTitle, .subheading, .sources h2, .related h2, .boxTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+.title { margin-top: .75rem; max-width: 24ch; font-size: clamp(2.25rem, 5vw, 4.6rem); line-height: 1.04; text-wrap: balance; }
+.title em { font-style: normal; color: var(--copper); }
+.lead { max-width: 69ch; margin-top: 1rem; color: var(--paper-muted); font-size: clamp(1rem, 1.6vw, 1.125rem); line-height: 1.65; }
+.directory { padding-block: clamp(2rem, 4vw, 3.75rem) 4.5rem; }
+.rows { list-style: none; margin-top: .8rem; border-top: 2px solid var(--ink); }
+.entry {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) minmax(7.5rem, auto);
+  gap: clamp(.8rem, 3vw, 2.75rem);
+  align-items: start;
+  padding: clamp(1.05rem, 2vw, 1.8rem) .4rem;
+  border-bottom: 1px solid var(--paper-line);
+}
+.entry:hover { background: #fffaf0; }
+.entry:hover h3, .entry:focus-visible h3 { color: var(--copper); text-decoration: underline; text-underline-offset: .15em; }
+.index { color: var(--paper-muted); font: 500 .9rem/1.5 ui-monospace, monospace; }
+.entry .label span { color: var(--paper-muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
+.entry h3 { margin: .25rem 0; font-size: clamp(1.35rem, 2.4vw, 1.95rem); line-height: 1.14; }
+.summary { max-width: 78ch; color: var(--paper-muted); font-size: .94rem; line-height: 1.55; }
+.end { display: grid; gap: .5rem; justify-items: end; font-size: .79rem; }
+.end time { color: var(--paper-muted); }
+.end > span { color: var(--copper); font-weight: 700; }
+.crumb { display: flex; align-items: baseline; gap: .5rem; margin-bottom: 1.4rem; color: var(--paper-muted); font-size: .82rem; }
+.crumb a, .textLink, .sources a, .back { color: var(--ink-alt); text-decoration: underline; text-underline-offset: .2em; }
+.crumb a:hover, .textLink:hover, .sources a:hover, .back:hover { color: var(--copper); }
+.byline { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: 1.35rem; color: var(--paper-muted); font-size: .84rem; }
+.byline strong { color: var(--ink); }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: clamp(1.75rem, 4.5vw, 3.6rem) 4.5rem; }
+.prose { min-width: 0; max-width: 74ch; font-size: 1rem; line-height: 1.72; }
+.prose > * + * { margin-top: 1.1rem; }
+.prose > .sectionTitle, .sources, .related { margin-top: 2.6rem; }
+.sectionTitle, .sources h2, .related h2 { font-size: clamp(1.55rem, 2.8vw, 2.18rem); line-height: 1.15; scroll-margin-top: 6rem; }
+.prose > .subheading { margin-top: 1.7rem; font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.28; }
+.list, .toc ol { padding-left: 1.5em; }
+ul.list { list-style: disc; }
+ol.list, .toc ol { list-style: decimal; }
+.list li + li { margin-top: .42rem; }
+.list li::marker, .toc li::marker { color: var(--copper); }
+.toc, .box, .cta { padding: clamp(1rem, 2.5vw, 1.6rem); background: #fffcf4; border: 1px solid var(--paper-line); border-inline-start: 4px solid var(--ink-alt); }
+.toc .label { margin-bottom: .6rem; }
+.toc li { padding-block: .22rem; }
+.toc li a { text-decoration: underline; text-underline-offset: .2em; }
+.toc a:hover { color: var(--copper); }
+.box[data-tone="warning"] { background: #fff4e3; border-inline-start-color: var(--copper); }
+.box[data-tone="tip"] { background: #f0f3ed; }
+.boxTitle { margin-bottom: .5rem; font-size: 1.3rem; line-height: 1.2; }
+.box > div > * + * { margin-top: .7rem; }
+.figure { border: 1px solid var(--paper-line); background: #fffef9; }
+.scroll { max-width: 100%; overflow-x: auto; }
+.figure table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .91rem; line-height: 1.45; }
+.figure th, .figure td { padding: .65rem .85rem; text-align: left; vertical-align: top; }
+.figure th { background: var(--ink); color: white; font-weight: 600; }
+.figure td { border-top: 1px solid var(--paper-line); }
+.figure .numeric { text-align: right; font-variant-numeric: tabular-nums; }
+.total { font-weight: 700; background: #f6f0df; }
+.figure figcaption { padding: .55rem .85rem; color: var(--paper-muted); font-size: .81rem; }
+.cta { margin-top: 2rem; }
+.button { display: inline-flex; gap: .7rem; align-items: center; justify-content: center; min-height: 44px; margin-top: .8rem; padding: .55em 1.1em; background: var(--ink); color: #fff; border-radius: .3rem; font-weight: 650; }
+.button:hover { background: var(--ink-alt); }
+.sources, .related { padding-top: 1rem; border-top: 2px solid var(--ink); }
+.sources > p { margin-block: .65rem; color: var(--paper-muted); font-size: .9rem; }
+.related a { display: grid; gap: .25rem; padding-block: .8rem; border-bottom: 1px solid var(--paper-line); }
+.related a:hover strong { text-decoration: underline; color: var(--copper); }
+.back { display: inline-block; padding-block: .5rem; }
+.notice { padding-block: clamp(2.5rem, 8vw, 6rem); }
+.sidebar { display: none; }
+@media (min-width: 1024px) {
+  .columns { grid-template-columns: minmax(0, 74ch) minmax(200px, 280px); justify-content: space-between; }
+  .sidebar { display: block; }
+  .sidebar > div { position: sticky; top: 6rem; display: grid; gap: 1rem; }
+  /* Le composant promotionnel reste mutualisé ; les cartes s'accordent ici au papier du blog. */
+  .sidebar a { background: #fffaf0 !important; color: var(--ink); border: 1px solid var(--paper-line) !important; border-top: 3px solid var(--copper) !important; border-radius: .3rem; }
+  .sidebar h4 { color: var(--ink) !important; }
+  .sidebar p { color: var(--paper-muted) !important; }
+  .sidebar a > span:last-child { background: var(--ink) !important; color: #fff !important; }
+}
+@media (max-width: 680px) {
+  .entry { grid-template-columns: 1.6rem minmax(0, 1fr); gap: .4rem .5rem; padding-inline: 0; }
+  .end { grid-column: 2; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; }
+  .byline { column-gap: .85rem; }
+}
+@media print {
+  .mast, .directory, .columns { padding-block: .8rem; }
+  .page { background: #fff; }
+  .toc, .sidebar, .back, .related { display: none; }
+  .columns { display: block; }
+  .scroll { overflow: visible; }
+  .figure table { min-width: 0; }
+}

@@ -126,12 +126,12 @@ export default function GenerateurMdpPrononcable() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Options */}
-            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Options</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Options</h2>
               <div className="mt-4 space-y-4">
                 <div>
                   <label htmlFor="nombre-de-syllabes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
@@ -175,7 +175,7 @@ export default function GenerateurMdpPrononcable() {
               {passwords.map(({ pwd, bits }, i) => {
                 const strength = getStrength(bits);
                 return (
-                  <div key={i} className="rounded-2xl border p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div key={i} className="atelier-workbench-result border p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <div className="flex items-center justify-between gap-4">
                       <p className="text-xl font-mono font-bold tracking-wider break-all flex-1">{pwd}</p>
                       <button onClick={() => handleCopy(pwd, i)}

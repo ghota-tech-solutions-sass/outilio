@@ -384,13 +384,13 @@ export default function ScannerQRCode() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* ---- Main column ---- */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Tab switcher */}
             <div
-              className="animate-fade-up stagger-3 inline-flex rounded-xl border overflow-hidden"
+              className="atelier-workbench-panel animate-fade-up stagger-3 inline-flex border overflow-hidden"
               style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}
             >
               {(["camera", "image"] as TabMode[]).map((m) => (
@@ -429,7 +429,7 @@ export default function ScannerQRCode() {
             {/* Camera mode */}
             {tab === "camera" && (
               <div
-                className="animate-fade-up stagger-4 rounded-2xl border overflow-hidden"
+                className="atelier-workbench-panel animate-fade-up stagger-4 border overflow-hidden"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <div className="relative aspect-video bg-black flex items-center justify-center">
@@ -514,7 +514,7 @@ export default function ScannerQRCode() {
                 }}
                 onDragLeave={() => setDragOver(false)}
                 onDrop={handleDrop}
-                className="block rounded-xl border-2 border-dashed p-6 text-center cursor-pointer transition-all focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[var(--ink-alt)] sm:p-12"
+                className="atelier-workbench-panel block border-2 border-dashed p-6 text-center cursor-pointer transition-all focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[var(--ink-alt)] sm:p-12"
                 style={{
                   borderColor: dragOver ? "var(--ink)" : "var(--ink-alt)",
                   background: dragOver ? "var(--paper)" : "#fffef9",
@@ -567,7 +567,7 @@ export default function ScannerQRCode() {
             {/* Scan result */}
             {result && (
               <div
-                className="animate-fade-up rounded-2xl border overflow-hidden"
+                className="atelier-workbench-result animate-fade-up border overflow-hidden"
                 style={{ background: "var(--surface)", borderColor: "var(--primary)" }}
               >
                 <div
@@ -578,7 +578,7 @@ export default function ScannerQRCode() {
                   }}
                 >
                   <h2
-                    className="text-xs font-semibold uppercase tracking-[0.15em]"
+                    className="text-xl leading-tight [font-family:var(--font-display)]"
                     style={{ color: "var(--primary)" }}
                   >
                     &#10003; QR Code détecté
@@ -633,7 +633,7 @@ export default function ScannerQRCode() {
             {/* Scan history */}
             {history.length > 0 && (
               <div
-                className="animate-fade-up rounded-2xl border overflow-hidden"
+                className="atelier-workbench-result animate-fade-up border overflow-hidden"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <div
@@ -644,7 +644,7 @@ export default function ScannerQRCode() {
                   }}
                 >
                   <h2
-                    className="text-xs font-semibold uppercase tracking-[0.15em]"
+                    className="text-xl leading-tight [font-family:var(--font-display)]"
                     style={{ color: "var(--accent)" }}
                   >
                     Historique ({history.length})

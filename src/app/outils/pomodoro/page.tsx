@@ -326,11 +326,11 @@ export default function Pomodoro() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode selector */}
-            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div className="flex gap-2">
                 {(["work", "shortBreak", "longBreak"] as PomodoroMode[]).map((m) => (
                   <button
@@ -355,7 +355,7 @@ export default function Pomodoro() {
 
             {/* Timer circle */}
             <div
-              className="animate-fade-up stagger-4 rounded-2xl border p-8 md:p-12"
+              className="atelier-workbench-result animate-fade-up stagger-4 border p-4 sm:p-8 md:p-12"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <div className="flex flex-col items-center">
@@ -469,12 +469,12 @@ export default function Pomodoro() {
 
             {/* Stats */}
             <div
-              className="animate-fade-up stagger-5 rounded-2xl border p-6"
+              className="atelier-workbench-result animate-fade-up stagger-5 border p-4 sm:p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <div className="flex items-center justify-between">
                 <h2
-                  className="text-xs font-semibold uppercase tracking-[0.15em]"
+                  className="text-xl leading-tight [font-family:var(--font-display)]"
                   style={{ color: "var(--accent)" }}
                 >
                   Statistiques de la session
@@ -537,7 +537,7 @@ export default function Pomodoro() {
 
             {/* Settings */}
             <div
-              className="rounded-2xl border"
+              className="atelier-workbench-panel border"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <button
@@ -545,7 +545,7 @@ export default function Pomodoro() {
                 className="flex w-full items-center justify-between p-6 text-left"
               >
                 <h2
-                  className="text-xs font-semibold uppercase tracking-[0.15em]"
+                  className="text-xl leading-tight [font-family:var(--font-display)]"
                   style={{ color: "var(--accent)" }}
                 >
                   Paramètres
@@ -586,7 +586,7 @@ export default function Pomodoro() {
                         max="120"
                         value={settings.work}
                         onChange={(e) => updateSetting("work", clampInt(e.target.value, 1, 120))}
-                        className="mt-2 w-full rounded-xl border px-4 py-3 text-center text-lg font-bold"
+                        className="mt-2 w-full rounded-md border px-4 py-3 text-center text-lg font-bold"
                         style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}
                       />
                     </div>
@@ -605,7 +605,7 @@ export default function Pomodoro() {
                         onChange={(e) =>
                           updateSetting("shortBreak", clampInt(e.target.value, 1, 60))
                         }
-                        className="mt-2 w-full rounded-xl border px-4 py-3 text-center text-lg font-bold"
+                        className="mt-2 w-full rounded-md border px-4 py-3 text-center text-lg font-bold"
                         style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}
                       />
                     </div>
@@ -624,7 +624,7 @@ export default function Pomodoro() {
                         onChange={(e) =>
                           updateSetting("longBreak", clampInt(e.target.value, 1, 60))
                         }
-                        className="mt-2 w-full rounded-xl border px-4 py-3 text-center text-lg font-bold"
+                        className="mt-2 w-full rounded-md border px-4 py-3 text-center text-lg font-bold"
                         style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}
                       />
                     </div>
@@ -648,7 +648,7 @@ export default function Pomodoro() {
                             clampInt(e.target.value, 2, 10)
                           )
                         }
-                        className="mt-2 w-full rounded-xl border px-4 py-3 text-center text-lg font-bold"
+                        className="mt-2 w-full rounded-md border px-4 py-3 text-center text-lg font-bold"
                         style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}
                       />
                     </div>
@@ -660,7 +660,7 @@ export default function Pomodoro() {
                           type="checkbox"
                           checked={settings.autoStart}
                           onChange={(e) => updateSetting("autoStart", e.target.checked)}
-                          className="h-4 w-4 rounded accent-[#0d4f3c]"
+                          className="h-4 w-4 rounded accent-[var(--ink-alt)]"
                         />
                         <span className="text-sm font-semibold">Enchaînement automatique</span>
                       </label>

@@ -127,7 +127,7 @@ export default function CompresseurImage() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
 
@@ -147,10 +147,10 @@ export default function CompresseurImage() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir une image à compresser"
-                className="cursor-pointer rounded-2xl border-2 border-dashed px-4 py-9 sm:p-16 text-center transition-all"
+                className="atelier-workbench-panel cursor-pointer rounded-2xl border-2 border-dashed px-4 py-9 sm:p-16 text-center transition-all"
                 style={{
                   borderColor: dragging ? "var(--primary)" : "var(--border)",
-                  background: dragging ? "rgba(13,79,60,0.04)" : "var(--surface)",
+                  background: dragging ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)",
                 }}
               >
                 <div className="text-5xl mb-4">🖼️</div>
@@ -177,7 +177,7 @@ export default function CompresseurImage() {
             {originalFile && (
               <>
                 {/* Controls */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-display)" }}>Paramètres</h2>
                     <button onClick={() => { setOriginalFile(null); setOriginalURL(""); setCompressedURL(""); setOriginalSize(0); setCompressedSize(0); setOutputMime(""); setError(""); imgRef.current = null; }}
@@ -198,7 +198,7 @@ export default function CompresseurImage() {
                             className="rounded-lg border px-4 py-2 text-sm font-medium transition-all"
                             style={{
                               borderColor: format === val ? "var(--primary)" : "var(--border)",
-                              background: format === val ? "rgba(13,79,60,0.05)" : "transparent",
+                              background: format === val ? "color-mix(in srgb, var(--primary) 5%, transparent)" : "transparent",
                               color: format === val ? "var(--primary)" : "var(--muted)",
                             }}>
                             {label}
@@ -226,15 +226,15 @@ export default function CompresseurImage() {
 
                 {/* Stats */}
                 <div className="grid grid-cols-3 gap-4">
-                  <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Original</p>
                     <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{formatSize(originalSize)}</p>
                   </div>
-                  <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Compressé</p>
                     <p className="mt-1 text-xl font-bold" style={{ color: "var(--primary)", fontFamily: "var(--font-display)" }}>{formatSize(compressedSize)}</p>
                   </div>
-                  <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Réduction</p>
                     <p className="mt-1 text-xl font-bold" style={{ color: ratio > 0 ? "var(--primary)" : "var(--accent)", fontFamily: "var(--font-display)" }}>
                       {ratio > 0 ? `-${ratio.toFixed(1)}%` : `+${Math.abs(ratio).toFixed(1)}%`}
@@ -250,7 +250,7 @@ export default function CompresseurImage() {
                 )}
 
                 {/* Preview */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-4" style={{ color: "var(--muted)" }}>Comparaison</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -271,7 +271,7 @@ export default function CompresseurImage() {
                   <div className="mt-6 text-center">
                     <button onClick={download}
                       className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.02]"
-                      style={{ background: "linear-gradient(135deg, var(--primary) 0%, #1a6b4f 100%)" }}>
+                      style={{ background: "linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%)" }}>
                       Télécharger l&apos;image compressée
                     </button>
                   </div>
@@ -281,7 +281,7 @@ export default function CompresseurImage() {
 
             <canvas ref={canvasRef} className="hidden" />
 
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Comment fonctionne la compression ?</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p>La compression d&apos;image réduit la taille du fichier en ajustant la qualité d&apos;encodage. Les formats JPEG et WebP utilisent une compression avec perte qui élimine les détails imperceptibles à l&apos;œil nu.</p>

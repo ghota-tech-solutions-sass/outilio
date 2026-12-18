@@ -416,7 +416,7 @@ export default function ExtracteurAudio() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Drop zone */}
@@ -438,10 +438,10 @@ export default function ExtracteurAudio() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir une vidéo dont extraire l'audio"
-                className="rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all"
+                className="atelier-workbench-panel rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all"
                 style={{
                   borderColor: dragOver ? "var(--primary)" : "var(--border)",
-                  background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)",
+                  background: dragOver ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)",
                 }}
               >
                 <input
@@ -474,7 +474,7 @@ export default function ExtracteurAudio() {
             {/* Video info */}
             {videoFile && (
               <>
-                <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                     <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                       Vidéo source
@@ -531,14 +531,14 @@ export default function ExtracteurAudio() {
 
                 {/* Analysis in progress */}
                 {probing && (
-                  <div className="rounded-2xl border p-5 text-sm" style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--muted)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5 text-sm" style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--muted)" }}>
                     {status || "Analyse de la vidéo..."}
                   </div>
                 )}
 
                 {/* Output options */}
                 {audio && !extracting && !result && (
-                  <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                       Format de sortie
                     </h3>
@@ -552,7 +552,7 @@ export default function ExtracteurAudio() {
                           className="rounded-xl border p-3 text-left transition-all disabled:opacity-50"
                           style={{
                             borderColor: mode === opt.key ? "var(--primary)" : "var(--border)",
-                            background: mode === opt.key ? "rgba(13,79,60,0.04)" : "transparent",
+                            background: mode === opt.key ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "transparent",
                           }}
                         >
                           <p className="text-sm font-semibold">{opt.label}</p>
@@ -575,7 +575,7 @@ export default function ExtracteurAudio() {
                               className="rounded-xl border p-2.5 text-center text-sm font-semibold transition-all"
                               style={{
                                 borderColor: mp3Bitrate === br ? "var(--primary)" : "var(--border)",
-                                background: mp3Bitrate === br ? "rgba(13,79,60,0.04)" : "transparent",
+                                background: mp3Bitrate === br ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "transparent",
                               }}
                             >
                               {br.replace("k", " kbps")}
@@ -597,7 +597,7 @@ export default function ExtracteurAudio() {
 
                 {/* Progress */}
                 {extracting && (
-                  <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                         {status || "Extraction en cours..."}
@@ -629,7 +629,7 @@ export default function ExtracteurAudio() {
 
                 {/* Result */}
                 {result && (
-                  <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                       Audio extrait : {result.label}
                     </h3>
@@ -681,7 +681,7 @@ export default function ExtracteurAudio() {
             )}
 
             {!videoFile && !error && (
-              <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-4xl">🎧</p>
                 <p className="mt-3 text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>
                   Déposez une vidéo pour extraire l&apos;audio
@@ -693,7 +693,7 @@ export default function ExtracteurAudio() {
             )}
 
             {/* About */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>À propos de l&apos;extracteur</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">FFmpeg WebAssembly</strong> : la vidéo est lue par FFmpeg compilé en WebAssembly, directement dans votre navigateur. Le moteur (environ 30 Mo) est téléchargé une seule fois au premier usage.</p>
@@ -705,7 +705,7 @@ export default function ExtracteurAudio() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment extraire l&apos;audio d&apos;une vidéo en ligne
               </h2>
@@ -723,7 +723,7 @@ export default function ExtracteurAudio() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
@@ -748,7 +748,7 @@ export default function ExtracteurAudio() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Formats</h3>
               <p className="mt-3 text-xs font-semibold" style={{ color: "var(--primary)" }}>Vidéos acceptées</p>
               <ul className="mt-1 space-y-1 text-xs" style={{ color: "var(--muted)" }}>

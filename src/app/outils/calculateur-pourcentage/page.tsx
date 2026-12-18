@@ -34,7 +34,7 @@ export default function CalculateurPourcentage() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode 1: X% of Y */}
@@ -46,7 +46,7 @@ export default function CalculateurPourcentage() {
                 <input type="number" aria-label="Valeur de référence" value={of} onChange={(e) => setOf(e.target.value)}
                   className="w-32 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span style={{ color: "var(--muted)" }}>=</span>
-                <span className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result1)}</span>
+                <span className="max-w-full break-words rounded-md border-l-2 border-[var(--copper)] bg-[var(--surface-alt)] px-3 py-1 text-2xl font-bold tabular-nums" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result1)}</span>
               </div>
             </CalcBlock>
 
@@ -60,7 +60,7 @@ export default function CalculateurPourcentage() {
                 <input type="number" aria-label="Valeur d’arrivée" value={valB} onChange={(e) => setValB(e.target.value)}
                   className="w-28 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span style={{ color: "var(--muted)" }}>=</span>
-                <span className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: result2 >= 0 ? "var(--primary)" : "#dc2626" }}>
+                <span className="max-w-full break-words rounded-md border-l-2 border-[var(--copper)] bg-[var(--surface-alt)] px-3 py-1 text-2xl font-bold tabular-nums" style={{ fontFamily: "var(--font-display)", color: result2 >= 0 ? "var(--primary)" : "#dc2626" }}>
                   {Number.isFinite(result2) ? `${result2 > 0 ? "+" : ""}${fmt(result2)} %` : "—"}
                 </span>
               </div>
@@ -75,7 +75,7 @@ export default function CalculateurPourcentage() {
                 <input type="number" aria-label="Total" value={total} onChange={(e) => setTotal(e.target.value)}
                   className="w-28 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span style={{ color: "var(--muted)" }}>=</span>
-                <span className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{Number.isFinite(result3) ? `${fmt(result3)} %` : "—"}</span>
+                <span className="max-w-full break-words rounded-md border-l-2 border-[var(--copper)] bg-[var(--surface-alt)] px-3 py-1 text-2xl font-bold tabular-nums" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{Number.isFinite(result3) ? `${fmt(result3)} %` : "—"}</span>
               </div>
             </CalcBlock>
 
@@ -248,7 +248,7 @@ export default function CalculateurPourcentage() {
 
 function CalcBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="tool-panel">
+    <div className="atelier-workbench-panel tool-panel">
       <h2>{title}</h2>
       <div className="mt-4">{children}</div>
     </div>

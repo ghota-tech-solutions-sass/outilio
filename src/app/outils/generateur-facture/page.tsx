@@ -165,8 +165,8 @@ export default function GenerateurFacture() {
         <style>{PRINT_CSS}</style>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* Form */}
-          <div className="lg:col-span-2 space-y-6 no-print">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="atelier-workbench lg:col-span-2 space-y-6 no-print">
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Informations émetteur</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Nom / Dénomination sociale" value={emetteur.nom} onChange={(v) => setEmetteur({ ...emetteur, nom: v })} />
@@ -190,7 +190,7 @@ export default function GenerateurFacture() {
               </p>
             </div>
 
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Informations client</h2>
               <div className="mt-4 flex gap-1 rounded-xl p-1" style={{ background: "var(--surface-alt)" }}>
                 {([
@@ -230,7 +230,7 @@ export default function GenerateurFacture() {
               </p>
             </div>
 
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Détails de la facture</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <Input label="Numéro de facture" value={numero} onChange={setNumero} placeholder="Ex. FAC-2026-042" />
@@ -321,7 +321,7 @@ export default function GenerateurFacture() {
               </div>
             </div>
 
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Lignes de facturation</h2>
               {lignes.map((l, i) => (
                 <div key={i} className="mt-3 grid grid-cols-12 gap-2 items-end">
@@ -416,7 +416,7 @@ export default function GenerateurFacture() {
             </div>
 
             {/* Cross-link CTAs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--copper)" }}>
                 Vous pourriez aussi vouloir
               </h3>
@@ -491,7 +491,7 @@ export default function GenerateurFacture() {
             </div>
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm no-print"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm no-print"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
@@ -537,7 +537,7 @@ export default function GenerateurFacture() {
               </div>
             </section>
 
-            <aside className="no-print rounded-2xl border p-5 text-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <aside className="atelier-workbench-panel no-print rounded-2xl border p-5 text-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="font-semibold" style={{ color: "var(--foreground)" }}>Une facture client est déjà échue ?</p>
               <p className="mt-2" style={{ color: "var(--muted)" }}>
                 Préparez une relance sur Lettrio. L&apos;aperçu est gratuit ; le courrier complet coûte 2,99 €.
@@ -606,9 +606,9 @@ export default function GenerateurFacture() {
             </div>
           </div>
 
-          <aside className="space-y-6 no-print">
+          <aside className="atelier-workbench space-y-6 no-print">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>À propos</h3>
               <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 Ce générateur reprend les mentions obligatoires de l&apos;article L441-9 du Code de commerce.

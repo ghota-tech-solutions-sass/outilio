@@ -348,13 +348,13 @@ export default function SimulateurAutoEntrepreneur() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* ---- Colonne principale ---- */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Formulaire */}
             <div
-              className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6"
+              className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
             >
               <div className="space-y-4">
                 {/* Annee */}
@@ -368,7 +368,7 @@ export default function SimulateurAutoEntrepreneur() {
                   <select id="auto-entrepreneur-annee"
                     value={annee}
                     onChange={(e) => setAnnee(Number(e.target.value))}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-sm font-semibold"
                     style={{ borderColor: "var(--border)" }}
                   >
                     {years.map((y) => (
@@ -436,7 +436,7 @@ export default function SimulateurAutoEntrepreneur() {
                         type="number"
                         value={caInput}
                         onChange={(e) => setCaInput(e.target.value)}
-                        className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
+                        className="w-full rounded-md border px-4 py-4 text-2xl font-bold tracking-tight"
                         style={{
                           borderColor: "var(--border)",
                           fontFamily: "var(--font-display)",
@@ -453,7 +453,7 @@ export default function SimulateurAutoEntrepreneur() {
                     <select aria-label="Période du chiffre d’affaires"
                       value={periodeCA}
                       onChange={(e) => setPeriodeCA(e.target.value as "annuel" | "mensuel")}
-                      className="rounded-xl border px-4 py-3 text-sm font-semibold"
+                      className="rounded-md border px-4 py-3 text-sm font-semibold"
                       style={{ borderColor: "var(--border)" }}
                     >
                       <option value="annuel">/ an</option>
@@ -478,7 +478,7 @@ export default function SimulateurAutoEntrepreneur() {
                       const display = periodeCA === "mensuel" ? Math.round(v / 12) : v;
                       setCaInput(String(display));
                     }}
-                    className="mt-3 w-full accent-[#0d4f3c]"
+                    className="mt-3 w-full accent-[var(--ink-alt)]"
                     aria-label="Curseur chiffre d'affaires annuel"
                   />
                   {/* Presets pills */}
@@ -527,7 +527,7 @@ export default function SimulateurAutoEntrepreneur() {
                           if (estCouple && (parseFloat(partsIR) || 1) < 2) setPartsIR("2");
                           if (!estCouple && partsIR === "2") setPartsIR("1");
                         }}
-                        className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                        className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                         style={{ borderColor: "var(--border)", background: "var(--surface)" }}
                       >
                         <option value="seul">Personne seule</option>
@@ -547,7 +547,7 @@ export default function SimulateurAutoEntrepreneur() {
                         min="1"
                         value={partsIR}
                         onChange={(e) => setPartsIR(e.target.value)}
-                        className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                        className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                         style={{ borderColor: "var(--border)" }}
                       />
                     </div>
@@ -624,7 +624,7 @@ export default function SimulateurAutoEntrepreneur() {
 
             {/* Revenu net encadre */}
             <div
-              className="animate-fade-up stagger-4 rounded-2xl border p-6 text-center"
+              className="atelier-workbench-result animate-fade-up stagger-4 border p-4 sm:p-6 text-center"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <p
@@ -646,11 +646,11 @@ export default function SimulateurAutoEntrepreneur() {
 
             {/* DonutChart + cartes contextuelles */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-result border p-4 sm:p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
-                className="text-xs font-semibold uppercase tracking-[0.15em]"
+                className="text-xl leading-tight [font-family:var(--font-display)]"
                 style={{ color: "var(--accent)" }}
               >
                 Visualisation
@@ -738,17 +738,17 @@ export default function SimulateurAutoEntrepreneur() {
 
             {/* Detail des charges */}
             <div
-              className="animate-fade-up stagger-5 rounded-2xl border p-6"
+              className="atelier-workbench-result animate-fade-up stagger-5 border p-4 sm:p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
-                className="text-xs font-semibold uppercase tracking-[0.15em]"
+                className="text-xl leading-tight [font-family:var(--font-display)]"
                 style={{ color: "var(--accent)" }}
               >
                 Détail des charges
               </h2>
               <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-sm tabular-nums">
                   <thead>
                     <tr style={{ color: "var(--muted)" }}>
                       <th className="pb-3 text-left font-medium">Poste</th>

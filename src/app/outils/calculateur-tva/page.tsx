@@ -54,12 +54,13 @@ export default function CalculateurTVA() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex gap-1 rounded-xl p-1" style={{ background: "var(--surface-alt)" }}>
                 <button
+                  aria-pressed={mode === "ht-to-ttc"}
                   onClick={() => setMode("ht-to-ttc")}
                   className="flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all"
                   style={{ background: mode === "ht-to-ttc" ? "var(--primary)" : "transparent", color: mode === "ht-to-ttc" ? "white" : "var(--muted)" }}
@@ -67,6 +68,7 @@ export default function CalculateurTVA() {
                   HT &rarr; TTC
                 </button>
                 <button
+                  aria-pressed={mode === "ttc-to-ht"}
                   onClick={() => setMode("ttc-to-ht")}
                   className="flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all"
                   style={{ background: mode === "ttc-to-ht" ? "var(--primary)" : "transparent", color: mode === "ttc-to-ht" ? "white" : "var(--muted)" }}
@@ -79,15 +81,15 @@ export default function CalculateurTVA() {
                 <label htmlFor="tva-amount" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                   Montant {mode === "ht-to-ttc" ? "HT" : "TTC"}
                 </label>
-                <div className="relative mt-2">
+                <div className="mt-2 flex items-center gap-2">
                   <input
-                    type="number" id="tva-amount" step="any"
+                    type="number" id="tva-amount" step="any" aria-describedby="tva-amount-unit"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
+                    className="min-w-0 flex-1 rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
                     style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-lg" style={{ color: "var(--muted)" }}>&euro;</span>
+                  <span id="tva-amount-unit" className="shrink-0 text-lg" style={{ color: "var(--muted)" }}>&euro;</span>
                 </div>
                 {/* Slider */}
                 <input
@@ -97,7 +99,7 @@ export default function CalculateurTVA() {
                   step={50}
                   value={Math.min(parseFloat(amount) || 0, 50000)}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="mt-3 w-full accent-[#0d4f3c]"
+                  className="mt-3 w-full accent-[var(--primary)]"
                   aria-label="Curseur montant"
                 />
                 {/* Presets */}
@@ -126,11 +128,12 @@ export default function CalculateurTVA() {
               </div>
 
               <div className="mt-4">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux de TVA</label>
-                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <span id="tva-rate-label" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux de TVA</span>
+                <div role="group" aria-labelledby="tva-rate-label" className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {TVA_RATES.map((t) => (
                     <button
                       key={t.value}
+                      aria-pressed={rate === t.value}
                       onClick={() => setRate(t.value)}
                       className="rounded-xl border px-3 py-2.5 text-sm font-medium transition-all"
                       style={{
@@ -146,14 +149,14 @@ export default function CalculateurTVA() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
               <ResultCard label="Montant HT" value={`${fmt(ht)} €`} />
               <ResultCard label={`TVA (${rate.replace(".", ",")} %)`} value={`${fmt(tva)} €`} accent />
               <ResultCard label="Montant TTC" value={`${fmt(ttc)} €`} primary />
             </div>
 
             {/* Visualisation donut */}
-            <div className="animate-scale-in stagger-2 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result animate-scale-in stagger-2 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                 Répartition du montant TTC
               </h2>
@@ -196,7 +199,7 @@ export default function CalculateurTVA() {
             </div>
 
             {/* Cross-link CTAs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                 Vous pourriez aussi vouloir
               </h3>
@@ -245,7 +248,7 @@ export default function CalculateurTVA() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
@@ -414,10 +417,10 @@ export default function CalculateurTVA() {
 
 function ResultCard({ label, value, primary, accent }: { label: string; value: string; primary?: boolean; accent?: boolean }) {
   return (
-    <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result flex items-center justify-between gap-3 rounded-2xl border p-4 sm:block sm:p-5 sm:text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</p>
       <p
-        className="mt-2 text-xl font-bold"
+        className="min-w-0 break-words text-right text-xl font-bold sm:mt-2 sm:text-center"
         style={{ fontFamily: "var(--font-display)", color: primary ? "var(--primary)" : accent ? "var(--accent)" : "var(--foreground)" }}
       >
         {value}
@@ -556,7 +559,7 @@ function CrossLinkCard({
       </span>
       <div className="flex-1 min-w-0">
         <p
-          className="text-sm font-semibold transition-colors group-hover:text-[#0d4f3c]"
+          className="text-sm font-semibold transition-colors group-hover:text-[var(--primary)]"
           style={{ color: "var(--foreground)" }}
         >
           {title} <span className="ml-1 inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>

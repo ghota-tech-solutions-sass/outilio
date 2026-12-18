@@ -652,7 +652,7 @@ export default function FreelanceVsCDI() {
       </section>
 
       {/* ── Body ── */}
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_300px]">
           <div className="space-y-6">
             {/* ═══ Shared inputs ═══ */}
@@ -741,7 +741,7 @@ export default function FreelanceVsCDI() {
 
             {/* ═══ TJM slider + presets ═══ */}
             <div
-              className="rounded-2xl border p-5"
+              className="atelier-workbench-panel rounded-2xl border p-5"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -814,7 +814,7 @@ export default function FreelanceVsCDI() {
 
             {/* ═══ CDI input ═══ */}
             <div
-              className="rounded-2xl border p-5"
+              className="atelier-workbench-panel rounded-2xl border p-5"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -899,7 +899,7 @@ export default function FreelanceVsCDI() {
             {/* ═══ SASU remuneration slider ═══ */}
             {statut === "sasu" && (
               <div
-                className="rounded-2xl border p-5"
+                className="atelier-workbench-panel rounded-2xl border p-5"
                 style={{
                   background: "var(--surface)",
                   borderColor: "var(--border)",
@@ -973,7 +973,7 @@ export default function FreelanceVsCDI() {
             {/* ═══ EURL remuneration slider ═══ */}
             {statut === "eurl" && (
               <div
-                className="rounded-2xl border p-5"
+                className="atelier-workbench-panel rounded-2xl border p-5"
                 style={{
                   background: "var(--surface)",
                   borderColor: "var(--border)",
@@ -1056,7 +1056,7 @@ export default function FreelanceVsCDI() {
 
             {showAdvanced && (
               <div
-                className="rounded-2xl border p-5 space-y-5"
+                className="atelier-workbench-panel rounded-2xl border p-5 space-y-5"
                 style={{
                   background: "var(--surface)",
                   borderColor: "var(--border)",
@@ -1166,7 +1166,7 @@ export default function FreelanceVsCDI() {
                 return (
                   <div
                     key={c.key}
-                    className="relative rounded-2xl border p-5 text-center transition-all"
+                    className="atelier-workbench-panel relative rounded-2xl border p-5 text-center transition-all"
                     style={{
                       background: "var(--surface)",
                       borderColor: isBest ? "#fbbf24" : "var(--border)",
@@ -1233,7 +1233,7 @@ export default function FreelanceVsCDI() {
 
             {/* ═══ Visualisation barres horizontales empilees ═══ */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-result rounded-2xl border p-6"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -1344,7 +1344,7 @@ export default function FreelanceVsCDI() {
 
             {/* ═══ Verdict ═══ */}
             <div
-              className="rounded-2xl border p-6 text-center"
+              className="atelier-workbench-panel rounded-2xl border p-6 text-center"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -1433,7 +1433,7 @@ export default function FreelanceVsCDI() {
 
             {/* ═══ CrossLinkCard CTAs ═══ */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-panel rounded-2xl border p-6"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -1470,7 +1470,7 @@ export default function FreelanceVsCDI() {
             {/* ═══ Advantages ═══ */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div
-                className="rounded-2xl border p-5"
+                className="atelier-workbench-panel rounded-2xl border p-5"
                 style={{
                   background: "var(--surface)",
                   borderColor: "var(--border)",
@@ -1496,7 +1496,7 @@ export default function FreelanceVsCDI() {
                 </ul>
               </div>
               <div
-                className="rounded-2xl border p-5"
+                className="atelier-workbench-panel rounded-2xl border p-5"
                 style={{
                   background: "var(--surface)",
                   borderColor: "var(--border)",
@@ -1524,7 +1524,7 @@ export default function FreelanceVsCDI() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Freelance ou CDI : comment choisir ?
               </h2>
@@ -1697,7 +1697,7 @@ function DetailTable({
 }) {
   return (
     <div
-      className="rounded-2xl border p-5"
+      className="atelier-workbench-panel rounded-2xl border p-5"
       style={{ background: "var(--surface)", borderColor: "var(--border)" }}
     >
       <h3
@@ -1763,7 +1763,7 @@ function CrossLinkCard({
       </span>
       <div className="flex-1 min-w-0">
         <p
-          className="text-sm font-semibold transition-colors group-hover:text-[#0d4f3c]"
+          className="text-sm font-semibold transition-colors group-hover:text-[var(--primary)]"
           style={{ color: "var(--foreground)" }}
         >
           {title}{" "}

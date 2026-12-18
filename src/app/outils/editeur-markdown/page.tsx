@@ -409,7 +409,7 @@ export default function EditeurMarkdown() {
 
       {/* ─── Stats bar ─── */}
       <div
-        className="animate-fade-up stagger-3"
+        className="atelier-workbench animate-fade-up stagger-3"
         style={{ borderBottom: "1px solid var(--border)", background: "var(--surface-alt)" }}
       >
         <div className="mx-auto max-w-7xl px-5 py-3 flex flex-wrap items-center gap-6 text-xs" style={{ color: "var(--muted)" }}>
@@ -425,7 +425,7 @@ export default function EditeurMarkdown() {
           <span>
             <strong style={{ color: "var(--foreground)" }}>{stats.lines}</strong> ligne{stats.lines !== 1 ? "s" : ""}
           </span>
-          <div className="ml-auto flex gap-2">
+          <div className="flex flex-wrap gap-2 sm:ml-auto">
             <button
               onClick={copyHtml}
               className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all hover:bg-[var(--surface)]"
@@ -453,7 +453,7 @@ export default function EditeurMarkdown() {
 
       {/* ─── Toolbar ─── */}
       <div
-        className="animate-fade-up stagger-4 sticky top-0 z-20"
+        className="atelier-workbench animate-fade-up stagger-4 sticky top-0 z-20"
         style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)" }}
       >
         <div className="mx-auto max-w-7xl px-5 py-2 flex flex-wrap gap-1">
@@ -477,8 +477,8 @@ export default function EditeurMarkdown() {
       </div>
 
       {/* ─── Split view ─── */}
-      <div className="animate-fade-up stagger-5 mx-auto max-w-7xl px-5 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-2xl border overflow-hidden" style={{ borderColor: "var(--border)", minHeight: "70vh" }}>
+      <div className="atelier-workbench animate-fade-up stagger-5 mx-auto max-w-7xl px-5 py-6">
+        <div className="atelier-workbench-panel grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-2xl border overflow-hidden" style={{ borderColor: "var(--border)", minHeight: "70vh" }}>
           {/* ─── Editor pane ─── */}
           <div className="flex flex-col" style={{ borderRight: "1px solid var(--border)" }}>
             <div
@@ -536,8 +536,8 @@ export default function EditeurMarkdown() {
       </div>
 
       {/* ─── About section ─── */}
-      <div className="mx-auto max-w-7xl px-5 pb-12">
-        <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+      <div className="atelier-workbench mx-auto max-w-7xl px-5 pb-12">
+        <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
             À propos de l&apos;éditeur
           </h2>
@@ -609,7 +609,7 @@ export default function EditeurMarkdown() {
         </div>
 
         {/* SEO Content */}
-        <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+        <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
             Comment utiliser l&apos;éditeur Markdown en ligne
           </h2>
@@ -628,7 +628,7 @@ export default function EditeurMarkdown() {
         </div>
 
         {/* FAQ */}
-        <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+        <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
           <div className="mt-6 space-y-5">
             <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
