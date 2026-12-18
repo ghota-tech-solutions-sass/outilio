@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Secondes en jours, heures, minutes - Convertisseur de temps",
+  title: "Convertir des secondes en jours, heures, minutes et secondes",
   description:
-    "Une journée = 86 400 secondes. 1 million de secondes = 11,57 jours, 1 milliard = 11 574 jours (31,7 ans). Convertissez secondes, minutes, heures, jours, semaines et années.",
+    "Un jour de 24 h compte 86 400 secondes. Convertissez votre durée ou essayez un million de secondes : le calculateur indique les jours entiers et le reste en heures, minutes et secondes.",
   keywords: [
     "convertisseur temps",
     "combien de secondes dans une journée",
