@@ -61,28 +61,28 @@ export default function GenerateurLoremIpsum() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Texte</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur <span style={{ color: "var(--primary)" }}>Lorem Ipsum</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Texte</div>
+          <h1>
+            Générateur Lorem Ipsum
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Générez du texte factice pour vos maquettes, designs et projets web.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex gap-1 rounded-xl p-1" style={{ background: "var(--surface-alt)" }}>
                 {(["paragraphs", "sentences", "words"] as const).map((u) => (
                   <button
-                    key={u}
+                    key={u} aria-pressed={unit === u}
                     onClick={() => changeUnit(u)}
-                    className="flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all"
+                    className="flex-1 rounded-lg px-2 sm:px-4 py-2.5 text-sm font-semibold transition-all"
                     style={{ background: unit === u ? "var(--primary)" : "transparent", color: unit === u ? "white" : "var(--muted)" }}
                   >
                     {u === "paragraphs" ? "Paragraphes" : u === "sentences" ? "Phrases" : "Mots"}
@@ -91,10 +91,10 @@ export default function GenerateurLoremIpsum() {
               </div>
 
               <div className="mt-5">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Quantité</label>
+                <label htmlFor="lorem-count" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Quantité</label>
                 <div className="mt-2 flex items-center gap-4">
                   <input
-                    type="range"
+                    id="lorem-count" type="range"
                     min="1"
                     max={MAX_COUNT[unit]}
                     value={count}
@@ -108,7 +108,7 @@ export default function GenerateurLoremIpsum() {
 
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Résultat</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Résultat</h2>
                 <button
                   onClick={copy}
                   className="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-all hover:opacity-90"

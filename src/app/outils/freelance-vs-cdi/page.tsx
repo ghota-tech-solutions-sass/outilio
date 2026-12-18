@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useId, useState, useMemo, useCallback } from "react";
 import Link from "next/link";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
@@ -628,22 +628,11 @@ export default function FreelanceVsCDI() {
   return (
     <>
       {/* ── Header ── */}
-      <section
-        className="relative py-14"
-        style={{ borderBottom: "1px solid var(--border)" }}
-      >
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Carrière
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            <span style={{ color: "var(--primary)" }}>Freelance</span> vs CDI
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Carrière</div>
+          <h1>
+            Freelance vs CDI
           </h1>
           {diff > 0 && !joursInvalides && (statut !== "micro" || micro.eligible) && (
             <p
@@ -654,10 +643,7 @@ export default function FreelanceVsCDI() {
               <strong>+{fmt(diff)} &euro;/mois</strong> en {statutLabels[statut]}.
             </p>
           )}
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
+          <p className="tool-intro">
             Comparez vos revenus nets réels entre CDI, Micro-entreprise, SASU et
             EURL. Optimisation dividendes, charges configurables, barème IR
             2026.
@@ -666,7 +652,7 @@ export default function FreelanceVsCDI() {
       </section>
 
       {/* ── Body ── */}
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_300px]">
           <div className="space-y-6">
             {/* ═══ Shared inputs ═══ */}
@@ -687,7 +673,7 @@ export default function FreelanceVsCDI() {
                 <label
                   htmlFor="fvc-situation"
                   className="text-[10px] font-semibold uppercase tracking-wider"
-                  style={{ color: "var(--muted)" }}
+                  style={{ color: "var(--paper-muted)" }}
                 >
                   Situation du foyer
                 </label>
@@ -850,14 +836,15 @@ export default function FreelanceVsCDI() {
                 <div className="flex-1">
                   <label
                     className="text-[10px] font-semibold uppercase tracking-wider"
-                    style={{ color: "var(--muted)" }}
+                    style={{ color: "var(--paper-muted)" }}
+                    htmlFor="freelance-salaire"
                   >
                     Salaire brut annuel
                   </label>
                   <div className="relative mt-1">
                     <input
                       type="number"
-                      value={salaireBrut}
+                      id="freelance-salaire" value={salaireBrut}
                       onChange={(e) => setSalaireBrut(e.target.value)}
                       className="w-full rounded-xl border px-4 py-2.5 text-lg font-bold"
                       style={{
@@ -940,7 +927,7 @@ export default function FreelanceVsCDI() {
                   min="0"
                   max="100"
                   step="5"
-                  value={sasuPctRemuneration}
+                  aria-label="Répartition rémunération / dividendes" value={sasuPctRemuneration}
                   onChange={(e) =>
                     setSasuPctRemuneration(parseInt(e.target.value))
                   }
@@ -1014,7 +1001,7 @@ export default function FreelanceVsCDI() {
                   min="0"
                   max="100"
                   step="5"
-                  value={eurlPctRemuneration}
+                  aria-label="Répartition rémunération / dividendes" value={eurlPctRemuneration}
                   onChange={(e) =>
                     setEurlPctRemuneration(parseInt(e.target.value))
                   }
@@ -1254,7 +1241,7 @@ export default function FreelanceVsCDI() {
             >
               <h3
                 className="text-xs font-semibold uppercase tracking-[0.15em]"
-                style={{ color: "var(--accent)" }}
+                style={{ color: "var(--copper)" }}
               >
                 Répartition charges / impôt / net
               </h3>
@@ -1454,7 +1441,7 @@ export default function FreelanceVsCDI() {
             >
               <h3
                 className="text-xs font-semibold uppercase tracking-[0.2em]"
-                style={{ color: "var(--accent)" }}
+                style={{ color: "var(--copper)" }}
               >
                 Vous pourriez aussi vouloir
               </h3>
@@ -1517,7 +1504,7 @@ export default function FreelanceVsCDI() {
               >
                 <h3
                   className="text-xs font-semibold uppercase tracking-[0.15em]"
-                  style={{ color: "var(--accent)" }}
+                  style={{ color: "var(--copper)" }}
                 >
                   Avantages {statutLabels[statut]}
                 </h3>
@@ -1633,19 +1620,20 @@ function InputCard({
   step?: string;
   min?: string;
 }) {
+  const id = useId();
   return (
     <div
       className="rounded-2xl border p-4"
       style={{ background: "var(--surface)", borderColor: "var(--border)" }}
     >
-      <label
+      <label htmlFor={id}
         className="text-[10px] font-semibold uppercase tracking-wider"
-        style={{ color: "var(--muted)" }}
+        style={{ color: "var(--paper-muted)" }}
       >
         {label}
       </label>
       <div className="relative mt-2">
-        <input
+        <input id={id}
           type="number"
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -1677,15 +1665,16 @@ function AdvancedInput({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const id = useId();
   return (
     <div>
-      <label
+      <label htmlFor={id}
         className="text-[10px] font-semibold uppercase tracking-wider"
-        style={{ color: "var(--muted)" }}
+        style={{ color: "var(--paper-muted)" }}
       >
         {label}
       </label>
-      <input
+      <input id={id}
         type="number"
         step="0.1"
         value={value}

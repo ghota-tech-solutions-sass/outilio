@@ -142,24 +142,19 @@ export default function FusionneurPdf() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            PDF
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Fusionneur de <span style={{ color: "var(--primary)" }}>PDF</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / PDF</div>
+          <h1>
+            Fusionneur de PDF
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Glissez-déposez vos fichiers PDF, réordonnez-les par glisser-déposer, puis fusionnez-les en un seul document.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Drop zone */}
@@ -209,7 +204,7 @@ export default function FusionneurPdf() {
             </div>
 
             {error && (
-              <div className="rounded-xl border p-4 text-sm" style={{ background: "rgba(220,38,38,0.06)", borderColor: "rgba(220,38,38,0.2)", color: "#dc2626" }}>
+              <div role="alert" className="rounded-xl border p-4 text-sm" style={{ background: "rgba(220,38,38,0.06)", borderColor: "rgba(220,38,38,0.2)", color: "#dc2626" }}>
                 {error}
               </div>
             )}
@@ -218,7 +213,7 @@ export default function FusionneurPdf() {
             {files.length > 0 && (
               <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>
                     {files.length} fichier{files.length > 1 ? "s" : ""} &middot; {totalPages} page{totalPages > 1 ? "s" : ""} &middot; {formatSize(totalSize)}
                   </h2>
                   <button

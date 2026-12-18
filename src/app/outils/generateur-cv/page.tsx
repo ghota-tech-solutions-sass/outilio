@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useId, useState, useRef, useEffect } from "react";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -116,18 +116,13 @@ export default function GenerateurCV() {
       `}</style>
 
       {/* ---- Hero ---- */}
-      <section
-        className="py-12 no-print"
-        style={{ background: "linear-gradient(to bottom, var(--surface-alt), var(--background))" }}
-      >
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] animate-fade-up">
-          <h1
-            className="text-3xl font-extrabold md:text-4xl"
-            style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}
-          >
+      <section className="atelier-time no-print">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Carrière</div>
+          <h1>
             Générateur de CV gratuit
           </h1>
-          <p className="mt-2" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Remplissez vos informations, choisissez un style et téléchargez votre CV en PDF. 100 % gratuit, sans inscription.
           </p>
         </div>
@@ -150,7 +145,7 @@ export default function GenerateurCV() {
                 {(["classique", "moderne"] as Template[]).map((t) => (
                   <button
                     key={t}
-                    onClick={() => setTemplate(t)}
+                    aria-pressed={template === t} onClick={() => setTemplate(t)}
                     className="rounded-lg px-5 py-2.5 text-sm font-medium transition-all"
                     style={
                       template === t
@@ -191,7 +186,7 @@ export default function GenerateurCV() {
                 Profil / Résumé
               </h2>
               <textarea
-                value={profil}
+                aria-label="Profil / Résumé" value={profil}
                 onChange={(e) => setProfil(e.target.value)}
                 rows={3}
                 placeholder="Décrivez votre profil en 2-3 phrases..."
@@ -239,7 +234,7 @@ export default function GenerateurCV() {
                       Description
                     </label>
                     <textarea
-                      value={exp.description}
+                      aria-label={`Description de l’expérience ${i + 1}`} value={exp.description}
                       onChange={(e) => updateExperience(i, "description", e.target.value)}
                       rows={2}
                       className="mt-1 w-full rounded-lg px-3 py-2 text-sm"
@@ -311,7 +306,7 @@ export default function GenerateurCV() {
               </h2>
               <div className="mt-3 flex gap-2">
                 <input
-                  value={compInput}
+                  aria-label="Nouvelle compétence" value={compInput}
                   onChange={(e) => setCompInput(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
@@ -320,7 +315,7 @@ export default function GenerateurCV() {
                     }
                   }}
                   placeholder="Tapez une compétence puis Entrée..."
-                  className="flex-1 rounded-lg px-3 py-2 text-sm"
+                  className="min-w-0 flex-1 rounded-lg px-3 py-2 text-sm"
                   style={{ border: "1px solid var(--border)", background: "var(--background)" }}
                 />
                 <button
@@ -781,12 +776,13 @@ function Field({
   className?: string;
   placeholder?: string;
 }) {
+  const id = useId();
   return (
     <div className={className}>
-      <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+      <label htmlFor={id} className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
         {label}
       </label>
-      <input
+      <input id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}

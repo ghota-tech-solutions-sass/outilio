@@ -11,6 +11,8 @@ const COLORS = [
   "#059669", "#dc2626",
 ];
 
+const COLOR_NAMES = ["Vert forêt", "Vert sapin", "Ocre", "Bleu", "Violet", "Corail", "Rose", "Turquoise", "Ambre", "Indigo", "Émeraude", "Rouge"];
+
 const STYLES = [
   { id: "circle", label: "Cercle" },
   { id: "rounded", label: "Carré arrondi" },
@@ -101,41 +103,41 @@ export default function GenerateurAvatar() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Design</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur d&apos;<span style={{ color: "var(--primary)" }}>avatar</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Design</div>
+          <h1>
+            Générateur d&apos;avatar
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Créez un avatar avec vos initiales. Choisissez la couleur, le style et téléchargez-le en PNG.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nom complet</label>
-              <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
+              <label htmlFor="avatar-name" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Nom complet</label>
+              <input id="avatar-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
                 className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
 
               <div className="mt-6">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Couleur</label>
+                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Couleur</label>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {COLORS.map((c) => (
-                    <button key={c} onClick={() => setColor(c)}
-                      className="h-10 w-10 rounded-full transition-all" style={{ background: c, outline: color === c ? `3px solid ${c}` : "none", outlineOffset: "2px" }} />
+                  {COLORS.map((c, i) => (
+                    <button key={c} aria-label={COLOR_NAMES[i]} aria-pressed={color === c} title={COLOR_NAMES[i]} onClick={() => setColor(c)}
+                      className="h-10 w-10 rounded-full transition-all" style={{ background: c, boxShadow: color === c ? `0 0 0 2px var(--surface), 0 0 0 4px ${c}` : undefined }} />
                   ))}
                 </div>
               </div>
 
               <div className="mt-6">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Style</label>
-                <div className="mt-2 flex gap-2">
+                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Style</label>
+                <div className="mt-2 flex flex-wrap gap-2">
                   {STYLES.map((s) => (
-                    <button key={s.id} onClick={() => setStyle(s.id)}
+                    <button key={s.id} aria-pressed={style === s.id} onClick={() => setStyle(s.id)}
                       className="rounded-lg border px-4 py-2 text-sm font-medium transition-all"
                       style={{ borderColor: style === s.id ? "var(--primary)" : "var(--border)", background: style === s.id ? "rgba(13,79,60,0.05)" : "transparent", color: style === s.id ? "var(--primary)" : "var(--muted)" }}>
                       {s.label}
@@ -146,15 +148,15 @@ export default function GenerateurAvatar() {
 
               <div className="mt-6 grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taille (px)</label>
-                  <select value={size} onChange={(e) => setSize(Number(e.target.value))}
+                  <label htmlFor="avatar-size" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Taille (px)</label>
+                  <select id="avatar-size" value={size} onChange={(e) => setSize(Number(e.target.value))}
                     className="mt-2 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }}>
                     {SIZES.map((s) => <option key={s} value={s}>{s} x {s}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taille de police (%)</label>
-                  <input type="range" min="20" max="60" value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))}
+                  <label htmlFor="avatar-font" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Taille de police (%)</label>
+                  <input id="avatar-font" type="range" min="20" max="60" value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))}
                     className="mt-4 w-full" />
                   <span className="text-xs" style={{ color: "var(--muted)" }}>{fontSize}%</span>
                 </div>

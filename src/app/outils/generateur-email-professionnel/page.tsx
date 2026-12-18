@@ -181,27 +181,27 @@ export default function GenerateurEmailProfessionnel() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Business</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur d{"'"}<span style={{ color: "var(--primary)" }}>email professionnel</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Business</div>
+          <h1>
+            Générateur d{"'"}email professionnel
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Choisissez un type d&apos;email, remplissez les détails et obtenez un email professionnel prêt à envoyer.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Type selector */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Type d&apos;email</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Type d&apos;email</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {TEMPLATES.map((t) => (
-                  <button key={t.key} onClick={() => handleTypeChange(t.key)}
+                  <button key={t.key} aria-pressed={selectedType === t.key} onClick={() => handleTypeChange(t.key)}
                     className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all"
                     style={{
                       background: selectedType === t.key ? "var(--primary)" : "var(--surface-alt)",
@@ -216,14 +216,14 @@ export default function GenerateurEmailProfessionnel() {
 
             {/* Form */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détails</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Détails</h2>
               <div className="mt-4 space-y-4">
                 {template.fields.map((field) => (
                   <div key={field.key}>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{field.label}</label>
+                    <label htmlFor={`mail-${field.key}`} className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>{field.label}</label>
                     {field.multiline ? (
                       <textarea
-                        value={formData[field.key] || ""}
+                        id={`mail-${field.key}`} value={formData[field.key] || ""}
                         onChange={(e) => updateField(field.key, e.target.value)}
                         placeholder={field.placeholder}
                         rows={3}
@@ -233,7 +233,7 @@ export default function GenerateurEmailProfessionnel() {
                     ) : (
                       <input
                         type="text"
-                        value={formData[field.key] || ""}
+                        id={`mail-${field.key}`} value={formData[field.key] || ""}
                         onChange={(e) => updateField(field.key, e.target.value)}
                         placeholder={field.placeholder}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
@@ -248,7 +248,7 @@ export default function GenerateurEmailProfessionnel() {
             {/* Preview */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Aperçu</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Aperçu</h2>
                 <button onClick={copyToClipboard}
                   className="rounded-xl px-4 py-2 text-xs font-semibold text-white transition-all hover:opacity-90"
                   style={{ background: copied ? "var(--accent)" : "var(--primary)" }}>

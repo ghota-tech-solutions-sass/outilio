@@ -86,32 +86,34 @@ export default function ConvertisseurUnites() {
     setValue("1");
   };
 
+  const numeric = value.trim() !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
+
   const result = useMemo(() => {
-    const v = parseFloat(value) || 0;
     const from = units[fromUnit];
     const to = units[toUnit];
-    if (!from || !to) return 0;
-    const baseValue = from.toBase(v);
-    return to.fromBase(baseValue);
-  }, [value, fromUnit, toUnit, units]);
+    if (!from || !to || numeric === null) return null;
+    const baseValue = from.toBase(numeric);
+    const converted = to.fromBase(baseValue);
+    return Number.isFinite(converted) ? converted : null;
+  }, [numeric, fromUnit, toUnit, units]);
 
   const allConversions = useMemo(() => {
-    const v = parseFloat(value) || 0;
     const from = units[fromUnit];
-    if (!from) return [];
-    const baseValue = from.toBase(v);
+    if (!from || numeric === null) return [];
+    const baseValue = from.toBase(numeric);
     return units.map((u, i) => ({
       ...u,
       value: u.fromBase(baseValue),
       isSource: i === fromUnit,
     }));
-  }, [value, fromUnit, units]);
+  }, [numeric, fromUnit, units]);
 
   const swap = () => {
+    if (result === null) return;
     setFromUnit(toUnit);
     setToUnit(fromUnit);
     // Valeur brute (point décimal) : un nombre formaté « 1 000,5 » serait refusé par le champ numérique
-    setValue(Number.isFinite(result) ? String(parseFloat(result.toPrecision(12))) : "0");
+    setValue(String(parseFloat(result.toPrecision(12))));
   };
 
   const kelvinBelowZero =
@@ -119,28 +121,28 @@ export default function ConvertisseurUnites() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Conversion</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur d{"'"}<span style={{ color: "var(--primary)" }}>unités</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Conversion</div>
+          <h1>
+            Convertisseur d{"'"}unités
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Longueur, poids, température, surface et volume : conversion instantanée entre les unités courantes, métriques, impériales et américaines.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Category selector */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Type de mesure</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Type de mesure</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {CATEGORIES.map((cat) => (
                   <button
-                    key={cat.key}
+                    key={cat.key} aria-pressed={category === cat.key}
                     onClick={() => handleCategoryChange(cat.key)}
                     className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all"
                     style={{
@@ -157,26 +159,26 @@ export default function ConvertisseurUnites() {
 
             {/* Converter */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Conversion</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Conversion</h2>
               <div className="mt-4 space-y-4">
-                <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-3">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>De</label>
-                    <select value={fromUnit} onChange={(e) => setFromUnit(parseInt(e.target.value))}
+                    <label htmlFor="unit-from" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>De</label>
+                    <select id="unit-from" value={fromUnit} onChange={(e) => setFromUnit(parseInt(e.target.value))}
                       className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }}>
                       {units.map((u, i) => (
                         <option key={i} value={i}>{u.label} ({u.symbol})</option>
                       ))}
                     </select>
                   </div>
-                  <button onClick={swap} className="mb-0.5 rounded-xl p-2.5 transition-all hover:bg-[var(--surface-alt)]" title="Inverser">
+                  <button onClick={swap} disabled={result === null} className="justify-self-center disabled:opacity-50 mb-0.5 rounded-xl p-2.5 transition-all hover:bg-[var(--surface-alt)]" title="Inverser">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 16l-4-4 4-4" /><path d="M17 8l4 4-4 4" /><path d="M3 12h18" />
                     </svg>
                   </button>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Vers</label>
-                    <select value={toUnit} onChange={(e) => setToUnit(parseInt(e.target.value))}
+                    <label htmlFor="unit-to" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Vers</label>
+                    <select id="unit-to" value={toUnit} onChange={(e) => setToUnit(parseInt(e.target.value))}
                       className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }}>
                       {units.map((u, i) => (
                         <option key={i} value={i}>{u.label} ({u.symbol})</option>
@@ -185,13 +187,13 @@ export default function ConvertisseurUnites() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-                  <input type="number" value={value} onChange={(e) => setValue(e.target.value)}
-                    className="rounded-xl border px-4 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
-                  <span className="text-lg font-bold" style={{ color: "var(--muted)" }}>=</span>
-                  <div className="rounded-xl px-4 py-3 text-center text-lg font-bold" style={{ background: "var(--surface-alt)", fontFamily: "var(--font-display)", color: "var(--primary)" }}>
-                    {formatNumber(result)} {units[toUnit]?.symbol}
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+                  <input aria-label="Valeur à convertir" step="any" type="number" value={value} onChange={(e) => setValue(e.target.value)}
+                    className="min-w-0 w-full rounded-xl border px-4 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                  <span aria-hidden="true" className="text-center text-lg font-bold" style={{ color: "var(--muted)" }}>=</span>
+                  <output aria-label="Résultat" className="min-w-0 break-words rounded-xl px-4 py-3 text-center text-lg font-bold" style={{ background: "var(--surface-alt)", fontFamily: "var(--font-display)", color: "var(--primary)" }}>
+                    {result === null ? "—" : `${formatNumber(result)} ${units[toUnit]?.symbol}`}
+                  </output>
                 </div>
                 {kelvinBelowZero && (
                   <p className="text-sm font-semibold" style={{ color: "#dc2626" }}>
@@ -203,8 +205,9 @@ export default function ConvertisseurUnites() {
 
             {/* All conversions */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Toutes les conversions</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Toutes les conversions</h2>
               <div className="mt-4 space-y-2">
+                {numeric === null && <p className="text-sm" style={{ color: "var(--muted)" }}>Entrez une valeur pour afficher les conversions.</p>}
                 {allConversions.map((conv) => (
                   <div key={conv.label}
                     className="flex items-center justify-between rounded-xl px-4 py-3"

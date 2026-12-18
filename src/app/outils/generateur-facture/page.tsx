@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
@@ -149,13 +149,13 @@ export default function GenerateurFacture() {
 
   return (
     <>
-      <section className="relative py-14 no-print" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Facturation</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur de <span style={{ color: "var(--primary)" }}>factures</span> gratuit
+      <section className="atelier-time no-print">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Facturation</div>
+          <h1>
+            Générateur de factures gratuit
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Créez des factures professionnelles et imprimez-les en PDF. Les principales mentions obligatoires sont prévues dans le formulaire.
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function GenerateurFacture() {
           {/* Form */}
           <div className="lg:col-span-2 space-y-6 no-print">
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Informations émetteur</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Informations émetteur</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Nom / Dénomination sociale" value={emetteur.nom} onChange={(v) => setEmetteur({ ...emetteur, nom: v })} />
                 <Input label="Forme juridique (EI, SASU, SARL...)" value={emetteur.formeJuridique} onChange={(v) => setEmetteur({ ...emetteur, formeJuridique: v })} />
@@ -191,7 +191,7 @@ export default function GenerateurFacture() {
             </div>
 
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Informations client</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Informations client</h2>
               <div className="mt-4 flex gap-1 rounded-xl p-1" style={{ background: "var(--surface-alt)" }}>
                 {([
                   { id: "pro", label: "Client professionnel" },
@@ -231,7 +231,7 @@ export default function GenerateurFacture() {
             </div>
 
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détails de la facture</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Détails de la facture</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <Input label="Numéro de facture" value={numero} onChange={setNumero} placeholder="Ex. FAC-2026-042" />
                 <Input label="Date d'émission" value={date} onChange={setDate} type="date" />
@@ -239,11 +239,11 @@ export default function GenerateurFacture() {
                 <Input label="N° de bon de commande (si existant)" value={bonCommande} onChange={setBonCommande} />
                 <Input label="Date d'échéance" value={echeance} onChange={setEcheance} type="date" />
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nature de l&apos;opération</label>
+                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Nature de l&apos;opération</label>
                   <select
-                    value={nature}
+                    aria-label="Nature de l’opération" value={nature}
                     onChange={(e) => setNature(e.target.value as NatureOperation)}
-                    className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
+                    className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
                     style={{ borderColor: "var(--border)", background: "var(--surface)" }}
                   >
                     <option value="services">Prestations de services</option>
@@ -260,12 +260,12 @@ export default function GenerateurFacture() {
 
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux de TVA</label>
+                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Taux de TVA</label>
                   <select
-                    value={franchise ? "0" : tva}
+                    aria-label="Taux de TVA" value={franchise ? "0" : tva}
                     onChange={(e) => setTva(e.target.value)}
                     disabled={franchise}
-                    className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus:outline-none disabled:opacity-60"
+                    className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"
                     style={{ borderColor: "var(--border)", background: "var(--surface)" }}
                   >
                     {TAUX_TVA.map((t) => (
@@ -309,52 +309,52 @@ export default function GenerateurFacture() {
                 </div>
               )}
               <div className="mt-3">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Mentions complémentaires (optionnel)</label>
+                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Mentions complémentaires (optionnel)</label>
                 <textarea
-                  value={mentionsLibres}
+                  aria-label="Mentions complémentaires (optionnel)" value={mentionsLibres}
                   onChange={(e) => setMentionsLibres(e.target.value)}
                   rows={2}
                   placeholder="Ex. : Autoliquidation – Membre d'une association agréée – Assurance professionnelle..."
-                  className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
+                  className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
                   style={{ borderColor: "var(--border)" }}
                 />
               </div>
             </div>
 
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Lignes de facturation</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Lignes de facturation</h2>
               {lignes.map((l, i) => (
                 <div key={i} className="mt-3 grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-12 sm:col-span-5">
-                    {i === 0 && <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Désignation</label>}
+                    {i === 0 && <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Désignation</label>}
                     <input
                       type="text"
-                      value={l.description}
+                      aria-label={`Désignation, ligne ${i + 1}`} value={l.description}
                       onChange={(e) => updateLigne(i, "description", e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
                       style={{ borderColor: "var(--border)" }}
                     />
                   </div>
                   <div className="col-span-3 sm:col-span-2">
-                    {i === 0 && <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Quantité</label>}
+                    {i === 0 && <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Quantité</label>}
                     <input
                       type="number"
                       min="0"
                       step="any"
-                      value={l.quantite}
+                      aria-label={`Quantité, ligne ${i + 1}`} value={l.quantite}
                       onChange={(e) => updateLigne(i, "quantite", parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
                       style={{ borderColor: "var(--border)" }}
                     />
                   </div>
                   <div className="col-span-5 sm:col-span-3">
-                    {i === 0 && <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix unit. HT</label>}
+                    {i === 0 && <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>Prix unit. HT</label>}
                     <input
                       type="number"
                       step="0.01"
-                      value={l.prixUnitaire}
+                      aria-label={`Prix unitaire HT, ligne ${i + 1}`} value={l.prixUnitaire}
                       onChange={(e) => updateLigne(i, "prixUnitaire", parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
                       style={{ borderColor: "var(--border)" }}
                     />
                   </div>
@@ -417,7 +417,7 @@ export default function GenerateurFacture() {
 
             {/* Cross-link CTAs */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--copper)" }}>
                 Vous pourriez aussi vouloir
               </h3>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -609,7 +609,7 @@ export default function GenerateurFacture() {
           <aside className="space-y-6 no-print">
             <AdPlaceholder className="h-[250px]" />
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>À propos</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>À propos</h3>
               <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 Ce générateur reprend les mentions obligatoires de l&apos;article L441-9 du Code de commerce.
                 Les données saisies restent dans votre navigateur et ne sont jamais transmises à un serveur.
@@ -742,15 +742,16 @@ function Input({
   placeholder?: string;
   className?: string;
 }) {
+  const id = useId();
   return (
     <div className={className}>
-      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
-      <input
+      <label htmlFor={id} className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--paper-muted)" }}>{label}</label>
+      <input id={id}
         type={type}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
+        className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
         style={{ borderColor: "var(--border)" }}
       />
     </div>
