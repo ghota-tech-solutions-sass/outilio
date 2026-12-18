@@ -12,7 +12,7 @@ import {
   MICRO_TAUX,
   PASS_2026,
   SEUIL_TRIMESTRE_2026,
-  SEUIL_TVA,
+  repereTVA,
   STATUTS,
   STATUT_LABELS,
   TAUX_PATRONAL_SASU,
@@ -79,7 +79,7 @@ const ETAPES: Record<StatutKey, string[]> = {
     "Déclarez votre activité en ligne sur le guichet unique des formalités d'entreprises (gratuit).",
     "Ouvrez un compte bancaire dédié à l'activité (obligatoire si le CA dépasse 10 000 € deux années de suite, recommandé dès le départ).",
     "Choisissez entre impôt au barème et versement libératoire, puis demandez l'ACRE dans les 60 jours si vous y avez droit.",
-    "Émettez vos premières factures avec la mention de franchise de TVA si vous restez sous le seuil.",
+    "Si vous bénéficiez de la franchise de TVA, indiquez la mention correspondante sur vos factures.",
   ],
   ei: [
     "Déclarez votre entreprise individuelle sur le guichet unique en optant pour le régime réel (formalité gratuite).",
@@ -153,6 +153,7 @@ export default function ChoisirStatutJuridique() {
   const optimumEurl = useMemo(() => meilleureRepartition(inputs, "eurl"), [inputs]);
 
   const COUTS_CREATION = useMemo(() => coutsCreation(activite), [activite]);
+  const tva = repereTVA(activite, inputs.ca);
   const recoKey = reco.statut;
   const recoRes = resultats[recoKey];
   const estSociete = recoKey === "eurl" || recoKey === "sasu";
@@ -498,6 +499,19 @@ export default function ChoisirStatutJuridique() {
                 </div>
               )}
 
+              <section aria-label="Franchise en base de TVA" className="mt-4 rounded-xl border p-4" style={cardStyle}>
+                <p className="text-xs font-semibold uppercase tracking-wider" style={kickerStyle}>Franchise en base de TVA</p>
+                <h3 className="mt-2 text-base font-semibold">{tva.titre}</h3>
+                <p className="mt-1 text-sm leading-relaxed">{tva.detail}</p>
+                <p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+                  Repère pour une activité unique en France sur une année civile entière, hors option TVA et régimes particuliers.
+                  Le comparateur ne connaît ni votre CA de l’année précédente, ni votre date de création.
+                </p>
+                <Link href="/outils/franchise-tva" className="mt-2 inline-block text-sm font-semibold underline" style={{ color: "var(--primary)" }}>
+                  Simuler ma franchise de TVA
+                </Link>
+              </section>
+
               {/* Prochaines étapes */}
               <div className="mt-5 rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
                 <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
@@ -680,8 +694,9 @@ export default function ChoisirStatutJuridique() {
                   rémunérations de dirigeant, CSG non déductible et CRDS ajoutées au revenu imposable (estimation), aucun autre revenu dans le foyer. EI au réel et EURL / SASU à l&apos;IR (options) non modélisées.
                 </li>
                 <li>
-                  Franchise de TVA jusqu&apos;à {eur(SEUIL_TVA[activite])} de CA pour votre activité ; la TVA ne change pas le revenu
-                  net mais vos prix TTC. CFE (due par tous les statuts dès la 2ᵉ année) non incluse.
+                  Les revenus sont comparés hors TVA. Le CA prévisionnel ne suffit pas à déterminer si vous devez la facturer :
+                  consultez les <a className="underline" href="https://entreprendre.service-public.gouv.fr/vosdroits/F21746">règles de la franchise de TVA</a>.
+                  La CFE n’est pas incluse.
                 </li>
                 <li>
                   Frais annuels : moyennes indicatives (EI {eur(FRAIS_ANNUELS.ei.total)}, EURL {eur(FRAIS_ANNUELS.eurl.total)}, SASU{" "}
@@ -789,7 +804,7 @@ export default function ChoisirStatutJuridique() {
                 {
                   question: "Quand faut-il quitter la micro-entreprise ?",
                   answer:
-                    "Obligatoirement si votre CA dépasse le plafond (83 600 € en services et BNC, 203 100 € en vente pour 2026 à 2028) deux années civiles consécutives. En pratique, il est souvent intéressant de passer au réel ou en société avant : quand vos charges réelles dépassent l'abattement forfaitaire, quand vous devenez redevable de la TVA (au-delà de 37 500 € en services ou 85 000 € en vente) ou quand vous voulez optimiser salaire et dividendes.",
+                    "Obligatoirement si votre CA dépasse le plafond (83 600 € en services et BNC, 203 100 € en vente pour 2026 à 2028) deux années civiles consécutives. En pratique, il est souvent intéressant de passer au réel ou en société avant : quand vos charges réelles dépassent l'abattement forfaitaire ou quand vous voulez optimiser salaire et dividendes. La franchise de TVA est indépendante du régime micro : vous pouvez facturer la TVA sans quitter la micro-entreprise.",
                 },
                 {
                   question: "Peut-on garder le chômage (ARE) en créant son entreprise ?",
