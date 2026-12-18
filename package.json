@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-readme.mjs",
     "build": "next build",
+    "postbuild": "node --test scripts/test-sitemap.mjs",
     "start": "next start",
     "lint": "eslint"
   },

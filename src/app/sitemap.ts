@@ -63,9 +63,8 @@ function getUniqueCategories(): string[] {
   return Array.from(seen);
 }
 
-// Date of last major update (used as lastmod for all pages)
-const LAST_UPDATE = new Date("2026-09-23").toISOString();
-
+// Only articles track the date of their last substantive edit. Leave the optional
+// lastmod absent for other pages rather than guessing from the most recent build.
 const BLOG_ARTICLES: { slug: string; date: string }[] = ARTICLES.map((a) => ({
   slug: a.slug,
   date: a.dateModified,
@@ -75,25 +74,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
-      lastModified: LAST_UPDATE,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${BASE_URL}/contribuer`,
-      lastModified: LAST_UPDATE,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${BASE_URL}/comment-ca-marche`,
-      lastModified: LAST_UPDATE,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/mentions-legales`,
-      lastModified: LAST_UPDATE,
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -102,7 +97,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const categoryPages: MetadataRoute.Sitemap = getUniqueCategories().map(
     (slug) => ({
       url: `${BASE_URL}/categories/${slug}`,
-      lastModified: LAST_UPDATE,
       changeFrequency: "weekly",
       priority: 0.8,
     })
@@ -110,7 +104,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages: MetadataRoute.Sitemap = tools.map((tool) => ({
     url: `${BASE_URL}${tool.href}`,
-    lastModified: LAST_UPDATE,
     changeFrequency: "monthly",
     priority: getToolPriority(tool.href),
   }));
@@ -118,7 +111,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogIndex: MetadataRoute.Sitemap = [
     {
       url: `${BASE_URL}/blog`,
-      lastModified: LAST_UPDATE,
       changeFrequency: "weekly",
       priority: 0.8,
     },
