@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.8.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.7.0...v0.8.0) (2026-12-18)
+
+
+### Features
+
+* **catalogue:** harmoniser les outils ([#55](https://github.com/ghota-tech-solutions-sass/outilio/issues/55)) ([8d0c926](https://github.com/ghota-tech-solutions-sass/outilio/commit/8d0c9268aed42b45602d079490e22da49f7cc0e7))
+* **outils:** assembler des JPG et PNG en PDF localement ([08a6bf5](https://github.com/ghota-tech-solutions-sass/outilio/commit/08a6bf5e457ab36b6ad222456490a22e9e7bda63))
+* **outils:** fiabiliser seize calculateurs sur mobile ([423f5bd](https://github.com/ghota-tech-solutions-sass/outilio/commit/423f5bdce182df36c1b86982e76a0a70d6745da0))
+* **outils:** harmoniser éditions, conversions et documents ([89551d9](https://github.com/ghota-tech-solutions-sass/outilio/commit/89551d9e422ad90bd930cd53ff332181b26fae21))
+* **outils:** harmoniser le suivi et les calculateurs pratiques ([e8b96d8](https://github.com/ghota-tech-solutions-sass/outilio/commit/e8b96d8b3cb3fe57e9d7e9eac74c18955fc4dc51))
+* **outils:** harmoniser les générateurs et traiter les PDF localement ([210e1dc](https://github.com/ghota-tech-solutions-sass/outilio/commit/210e1dc0402a61ea085154dc7dc595d2e417de79))
+* **outils:** harmoniser les simulateurs et le scanner QR ([546f3b7](https://github.com/ghota-tech-solutions-sass/outilio/commit/546f3b72c041d94ed3a5ee7e62482ef1b64a5b86))
+* **pdf:** assembler des JPG et PNG en PDF localement ([#56](https://github.com/ghota-tech-solutions-sass/outilio/issues/56)) ([cea1aca](https://github.com/ghota-tech-solutions-sass/outilio/commit/cea1aca3e89c19f44ace2cba12d096837a59056d))
+
+
+### Bug Fixes
+
+* **metadata:** calculer le nombre d’outils depuis le catalogue ([bf5757e](https://github.com/ghota-tech-solutions-sass/outilio/commit/bf5757e3ff694fe1a064686d6bbc737b7f308878))
+* **outils:** préserver les données de conversion et leurs saisies ([d614012](https://github.com/ghota-tech-solutions-sass/outilio/commit/d614012d9525c060c7e26511f860984459e06c57))
+
 ## [0.7.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.6.0...v0.7.0) (2026-12-18)
 
 
