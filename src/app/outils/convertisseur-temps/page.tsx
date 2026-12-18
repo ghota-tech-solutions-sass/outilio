@@ -51,24 +51,18 @@ export default function ConvertisseurTemps() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Conversion</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur de <span style={{ color: "var(--primary)" }}>temps</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Un jour de 24 heures compte 86 400 secondes. Entrez votre durée pour la lire en jours entiers, puis en heures, minutes et secondes restantes.
-          </p>
-        </div>
-      </section>
+      <section className="atelier-time"><div className="atelier-wrap">
+        <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Conversion</div>
+        <h1>Convertisseur de temps</h1>
+        <p className="tool-intro">Un jour de 24 heures compte 86 400 secondes. Entrez votre durée pour la lire en jours entiers, puis en heures, minutes et secondes restantes.</p>
+      </div></section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xl font-semibold tracking-tight">Convertir une durée</h2>
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="tool-panel">
+              <h2>Convertir une durée</h2>
+              <div className="mt-4 grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-3 sm:gap-4">
                 <div>
                   <label htmlFor="duree-valeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Valeur</label>
                   <input id="duree-valeur" type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)}
@@ -97,13 +91,13 @@ export default function ConvertisseurTemps() {
               </div>
 
               <output htmlFor="duree-valeur duree-unite" aria-live="polite" aria-atomic="true"
-                className="mt-5 block rounded-xl p-4" style={{ background: "var(--surface-alt)" }}>
-                <span className="block text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                className="time-output">
+                <span className="result-label">
                   En jours, heures, minutes et secondes
                 </span>
                 {parts ? (
                   <>
-                    <span className="mt-2 block text-xl font-bold" style={{ color: "var(--primary)" }}>
+                    <span className="duration-result">
                       {parts.filter(([n]) => n > 0).map(([n, word]) =>
                         `${n.toLocaleString("fr-FR")} ${word}${n > 1 ? "s" : ""}`
                       ).join(", ") || "0 seconde"}

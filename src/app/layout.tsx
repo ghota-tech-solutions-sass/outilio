@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ClientProviders from "@/components/ClientProviders";
 import "./globals.css";
+import "./atelier.css";
 
 const GA_ID = "G-GPSSC5CMYK";
 

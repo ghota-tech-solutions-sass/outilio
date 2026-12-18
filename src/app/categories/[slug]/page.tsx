@@ -1,3 +1,4 @@
+import ToolCard from "@/components/ToolCard";
 import { tools } from "@/data/tools";
 import { categoryContent } from "@/data/category-content";
 import { CATEGORY_REDIRECTS, categoryLabel } from "@/data/categories";
@@ -118,37 +119,18 @@ export default async function CategoryPage({
         </ol>
       </nav>
 
-      {/* Hero */}
-      <section className="py-12" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Catégorie
-          </p>
-          <h1
-            className="mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {content?.icon && <span className="mr-3">{content.icon}</span>}
-            Outils{" "}
-            <span style={{ color: "var(--primary)" }}>
-              {category?.name ?? slug}
-            </span>
-          </h1>
-          <p
-            className="mt-4 max-w-2xl text-[15px] leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            {content
-              ? content.intro
-              : `${categoryTools.length} outil${categoryTools.length > 1 ? "s" : ""} gratuit${categoryTools.length > 1 ? "s" : ""} dans cette catégorie. 100% en ligne, aucune inscription requise.`}
-          </p>
-          <p className="mt-2 text-sm font-medium" style={{ color: "var(--primary)" }}>
-            {categoryTools.length} outil{categoryTools.length > 1 ? "s" : ""} disponible{categoryTools.length > 1 ? "s" : ""} &middot; Mis à jour en septembre 2026
-          </p>
-        </div>
+      <section className="atelier-category">
+        <div className="atelier-wrap category-heading"><div>
+          <div className="atelier-eyebrow"><span className="signal" aria-hidden="true"/> Répertoire / Catégorie</div>
+          <h1>Outils {category?.name ?? slug}</h1>
+          <p className="category-intro">{content?.intro ?? `Des outils gratuits dans votre navigateur, sans inscription.`}</p>
+          <p className="category-count">{categoryTools.length} outil{categoryTools.length !== 1 ? "s" : ""} dans cette catégorie</p>
+        </div><span className="category-tab" aria-hidden="true">N° {String(categories.findIndex(c=>c.slug===slug)+1).padStart(2,"0")}</span></div>
+      </section>
+
+      <section className="atelier-wrap category-index">
+        <h2>Tous les outils {(category?.name ?? slug).toLowerCase()}</h2>
+        <div className="workshop-list">{categoryTools.map(tool=><ToolCard key={tool.href} {...tool}/>)}</div>
       </section>
 
       {/* Use cases */}
@@ -176,68 +158,6 @@ export default async function CategoryPage({
           </div>
         </section>
       )}
-
-      {/* Tools grid */}
-      <section className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
-        <h2 className="mb-6 text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-          Tous les outils {(category?.name ?? slug).toLowerCase()}
-        </h2>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categoryTools.map((tool) => (
-            <Link
-              key={tool.href}
-              href={tool.href}
-              className="group relative flex flex-col rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0d4f3c]/5"
-              style={{
-                background: "var(--surface)",
-                borderColor: "var(--border)",
-              }}
-            >
-              {tool.badge && (
-                <span
-                  className="absolute -top-2.5 right-5 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
-                  style={{ background: "var(--accent)" }}
-                >
-                  {tool.badge}
-                </span>
-              )}
-              <div className="flex items-start justify-between">
-                <span className="text-3xl">{tool.icon}</span>
-              </div>
-              <h3
-                className="mt-4 text-lg font-semibold tracking-tight transition-colors group-hover:text-[#0d4f3c]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {tool.title}
-              </h3>
-              <p
-                className="mt-2 text-[13px] leading-relaxed"
-                style={{ color: "var(--muted)" }}
-              >
-                {tool.description}
-              </p>
-              <div
-                className="mt-auto flex items-center gap-1 pt-4 text-xs font-semibold uppercase tracking-wider opacity-0 transition-all duration-300 group-hover:opacity-100"
-                style={{ color: "var(--primary)" }}
-              >
-                Utiliser
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* Editorial guide */}
       {content?.guide && (
