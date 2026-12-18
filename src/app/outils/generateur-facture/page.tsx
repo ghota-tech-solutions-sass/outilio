@@ -75,7 +75,8 @@ export default function GenerateurFacture() {
     email: "",
   });
   const [typeClient, setTypeClient] = useState<TypeClient>("pro");
-  const [numero, setNumero] = useState("FAC-2026-001");
+  const [numero, setNumero] = useState("");
+  const numeroFacture = numero.trim();
   const [date, setDate] = useState(() => isoDate(new Date()));
   const [dateOperation, setDateOperation] = useState(() => isoDate(new Date()));
   const [bonCommande, setBonCommande] = useState("");
@@ -128,9 +129,10 @@ export default function GenerateurFacture() {
   const penalitesNum = parseFloat(penalitesRetard.replace(",", "."));
 
   const handlePrint = () => {
+    if (!numeroFacture) return;
     // Le titre du document sert de nom de fichier par défaut pour « Enregistrer au format PDF ».
     const previousTitle = document.title;
-    const safeNumero = numero.trim().replace(/[\\/:*?"<>|]+/g, "-") || "facture";
+    const safeNumero = numeroFacture.replace(/[\\/:*?"<>|]+/g, "-") || "facture";
     document.title = `Facture ${safeNumero}`;
     const restore = () => {
       document.title = previousTitle;
@@ -231,7 +233,7 @@ export default function GenerateurFacture() {
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détails de la facture</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <Input label="Numéro de facture" value={numero} onChange={setNumero} />
+                <Input label="Numéro de facture" value={numero} onChange={setNumero} placeholder="Ex. FAC-2026-042" />
                 <Input label="Date d'émission" value={date} onChange={setDate} type="date" />
                 <Input label="Date de la vente / prestation" value={dateOperation} onChange={setDateOperation} type="date" />
                 <Input label="N° de bon de commande (si existant)" value={bonCommande} onChange={setBonCommande} />
@@ -443,11 +445,16 @@ export default function GenerateurFacture() {
             <button
               type="button"
               onClick={handlePrint}
-              className="w-full rounded-2xl py-3 font-semibold text-white transition-opacity hover:opacity-90"
+              disabled={!numeroFacture}
+              aria-describedby="invoice-number-help"
+              className="w-full rounded-2xl py-3 font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               style={{ background: "var(--primary)", color: "#fff" }}
             >
               Imprimer / Sauvegarder en PDF
             </button>
+            <p id="invoice-number-help" className="no-print text-sm" style={{ color: "var(--muted)" }}>
+              Saisissez le prochain numéro de votre série pour exporter le PDF. Outilis ne mémorise pas vos factures.
+            </p>
 
             <div className="no-print">
               <ToolHowToSection
@@ -529,6 +536,20 @@ export default function GenerateurFacture() {
                 </p>
               </div>
             </section>
+
+            <aside className="no-print rounded-2xl border p-5 text-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <p className="font-semibold" style={{ color: "var(--foreground)" }}>Une facture client est déjà échue ?</p>
+              <p className="mt-2" style={{ color: "var(--muted)" }}>
+                Préparez une relance sur Lettrio. L&apos;aperçu est gratuit ; le courrier complet coûte 2,99 €.
+              </p>
+              <a
+                href="https://lettrio.app/fr/complaint-letter?utm_source=outilis&utm_medium=referral&utm_campaign=relance_facture"
+                className="mt-3 inline-block font-semibold underline"
+                style={{ color: "var(--primary)" }}
+              >
+                Préparer une relance de paiement
+              </a>
+            </aside>
 
             <div className="no-print">
               <ToolFaqSection
@@ -618,7 +639,7 @@ export default function GenerateurFacture() {
             </div>
             <div className="text-right">
               <h1 className="text-2xl font-bold" style={{ color: "var(--primary)" }}>FACTURE</h1>
-              <p className="text-sm">N° {numero}</p>
+              <p className="text-sm">N° {numeroFacture}</p>
               <p className="text-sm">Date d&apos;émission : {fmtDate(date)}</p>
               {dateOperation && <p className="text-sm">Date de la vente / prestation : {fmtDate(dateOperation)}</p>}
               {bonCommande && <p className="text-sm">Bon de commande : {bonCommande}</p>}
@@ -711,12 +732,14 @@ function Input({
   value,
   onChange,
   type = "text",
+  placeholder,
   className = "",
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   type?: string;
+  placeholder?: string;
   className?: string;
 }) {
   return (
@@ -724,6 +747,7 @@ function Input({
       <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
       <input
         type={type}
+        placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="mt-1 w-full rounded-xl border px-3 py-2 text-sm focus:outline-none"
