@@ -19,19 +19,10 @@ export default function CalculateurBeton() {
   const [diametre, setDiametre] = useState("0.3");
   const [hauteur, setHauteur] = useState("2.5");
 
-  let volume = 0;
-  if (forme === "dalle" || forme === "fondation") {
-    const l = parseFloat(longueur) || 0;
-    const w = parseFloat(largeur) || 0;
-    const e = parseFloat(epaisseur) || 0;
-    volume = l * w * e;
-  } else {
-    const d = parseFloat(diametre) || 0;
-    const h = parseFloat(hauteur) || 0;
-    volume = Math.PI * Math.pow(d / 2, 2) * h;
-  }
-
-  volume = Math.max(0, volume); // dimensions negatives ignorees
+  const dimensions = (forme === "poteau" ? [diametre, hauteur] : [longueur, largeur, epaisseur]).map(Number);
+  const dimensionsValides = dimensions.every((n) => Number.isFinite(n) && n > 0);
+  const [a, b, c] = dimensions;
+  const volume = !dimensionsValides ? 0 : forme === "poteau" ? Math.PI * (a / 2) ** 2 * b : a * b * c;
   const volumeAvecPerte = volume * 1.1; // +10% perte
   const sacs25 = Math.ceil(volumeAvecPerte / 0.012); // ~12L par sac de 25kg
   const sacs35 = Math.ceil(volumeAvecPerte / 0.017); // ~17L par sac de 35kg
@@ -42,23 +33,23 @@ export default function CalculateurBeton() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Construction</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>Béton</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Construction</p>
+          <h1>
+            Calculateur <span>Béton</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Calculez le volume de béton nécessaire et le nombre de sacs pour vos travaux. Dalle, fondation ou poteau.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Shape selection */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Type d&apos;ouvrage</h2>
               <div className="mt-4 grid grid-cols-3 gap-3">
                 {FORMES.map((f) => (
@@ -78,37 +69,39 @@ export default function CalculateurBeton() {
               {(forme === "dalle" || forme === "fondation") ? (
                 <div className="mt-4 grid grid-cols-3 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur (m)</label>
-                    <input type="number" step="0.01" min="0" value={longueur} onChange={(e) => setLongueur(e.target.value)}
+                    <label htmlFor="calculateur-beton-longueur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur (m)</label>
+                    <input id="calculateur-beton-longueur" type="number" step="0.01" min="0" value={longueur} onChange={(e) => setLongueur(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Largeur (m)</label>
-                    <input type="number" step="0.01" min="0" value={largeur} onChange={(e) => setLargeur(e.target.value)}
+                    <label htmlFor="calculateur-beton-largeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Largeur (m)</label>
+                    <input id="calculateur-beton-largeur" type="number" step="0.01" min="0" value={largeur} onChange={(e) => setLargeur(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Épaisseur (m)</label>
-                    <input type="number" step="0.01" min="0" value={epaisseur} onChange={(e) => setEpaisseur(e.target.value)}
+                    <label htmlFor="calculateur-beton-epaisseur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Épaisseur (m)</label>
+                    <input id="calculateur-beton-epaisseur" type="number" step="0.01" min="0" value={epaisseur} onChange={(e) => setEpaisseur(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                 </div>
               ) : (
                 <div className="mt-4 grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Diamètre (m)</label>
-                    <input type="number" step="0.01" min="0" value={diametre} onChange={(e) => setDiametre(e.target.value)}
+                    <label htmlFor="calculateur-beton-diametre" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Diamètre (m)</label>
+                    <input id="calculateur-beton-diametre" type="number" step="0.01" min="0" value={diametre} onChange={(e) => setDiametre(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Hauteur (m)</label>
-                    <input type="number" step="0.01" min="0" value={hauteur} onChange={(e) => setHauteur(e.target.value)}
+                    <label htmlFor="calculateur-beton-hauteur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Hauteur (m)</label>
+                    <input id="calculateur-beton-hauteur" type="number" step="0.01" min="0" value={hauteur} onChange={(e) => setHauteur(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                 </div>
               )}
             </div>
 
+            {!dimensionsValides && <p role="status" className="text-sm font-semibold" style={{ color: "var(--copper)" }}>Indiquez toutes les dimensions en mètres avec des valeurs supérieures à zéro.</p>}
+            {dimensionsValides && <>
             {/* Results */}
             <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Volume de béton nécessaire</p>
@@ -138,6 +131,8 @@ export default function CalculateurBeton() {
                 <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>tonnes</p>
               </div>
             </div>
+
+            </>}
 
             <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Conseils pour le béton</h2>

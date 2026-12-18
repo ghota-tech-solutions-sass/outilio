@@ -181,15 +181,14 @@ export default function CalculateurFraisKilometriques() {
   return (
     <>
       {/* Hero */}
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            Fiscalité
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Fiscalité
           </p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>frais kilométriques</span>
+          <h1>
+            Calculateur <span>frais kilométriques</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Calculez le montant déductible de vos frais kilométriques avec le barème fiscal
             {bareme.estime ? ` des revenus ${annee - 1} (barème des revenus ${annee} non publié)` : ` officiel des revenus ${annee} (déclaration ${annee + 1})`}.
             Voiture, moto, scooter et barème véhicule électrique (+20%).
@@ -198,18 +197,18 @@ export default function CalculateurFraisKilometriques() {
       </section>
 
       {/* Main */}
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
 
             {/* Annee + Type vehicule */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="calculateur-frais-kilometriques-annee" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Année des revenus
                   </label>
-                  <select
+                  <select id="calculateur-frais-kilometriques-annee"
                     value={annee}
                     onChange={(e) => setAnnee(Number(e.target.value))}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
@@ -259,10 +258,10 @@ export default function CalculateurFraisKilometriques() {
                 {/* Puissance fiscale */}
                 {vehiculeType !== "cyclomoteur" && (
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-frais-kilometriques-safePuissanceIndex" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Puissance fiscale (CV)
                     </label>
-                    <select
+                    <select id="calculateur-frais-kilometriques-safePuissanceIndex"
                       value={safePuissanceIndex}
                       onChange={(e) => setPuissanceIndex(Number(e.target.value))}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
@@ -277,11 +276,11 @@ export default function CalculateurFraisKilometriques() {
 
                 {/* Distance */}
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="calculateur-frais-kilometriques-distance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Distance annuelle parcourue
                   </label>
                   <div className="relative mt-2">
-                    <input
+                    <input id="calculateur-frais-kilometriques-distance"
                       type="number"
                       min="0"
                       value={distance}

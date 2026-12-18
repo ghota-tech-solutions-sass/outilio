@@ -74,13 +74,13 @@ export default function CalculateurGrossesse() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Santé</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>Grossesse</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Santé</p>
+          <h1>
+            Calculateur <span>Grossesse</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Calculez votre date prévue d&apos;accouchement, votre nombre de semaines d&apos;aménorrhée
             (SA), votre trimestre et suivez les étapes clés de votre grossesse à partir de la règle de
             Naegele. Outil indicatif, sans inscription. Le suivi médical reste indispensable.
@@ -88,12 +88,12 @@ export default function CalculateurGrossesse() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date des dernières règles</label>
-              <input type="date" value={lmp} onChange={(e) => setLmp(e.target.value)}
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <label htmlFor="calculateur-grossesse-lmp" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date des dernières règles</label>
+              <input id="calculateur-grossesse-lmp" type="date" value={lmp} onChange={(e) => setLmp(e.target.value)}
                 className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
               {ddrFuture && (
                 <p className="mt-3 text-sm font-medium" style={{ color: "#dc2626" }}>
@@ -113,7 +113,7 @@ export default function CalculateurGrossesse() {
               )}
             </div>
 
-            {ready && (
+            {ready && !ddrFuture && (
             <>
             {/* Results */}
             <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>

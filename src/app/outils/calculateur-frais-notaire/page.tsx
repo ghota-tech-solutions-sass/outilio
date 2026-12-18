@@ -522,31 +522,31 @@ export default function CalculateurFraisNotaire() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Immobilier</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>frais de notaire</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier</p>
+          <h1>
+            Calculateur <span>frais de notaire</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Estimez les frais de notaire pour votre achat immobilier. Barèmes officiels 2025-2026, taux départementaux mis à jour.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Formulaire de saisie */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <div className="space-y-4">
                 {/* Prix d'achat */}
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="calculateur-frais-notaire-prix" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Prix d&apos;achat du bien
                   </label>
                   <div className="relative mt-2">
-                    <input
+                    <input id="calculateur-frais-notaire-prix"
                       type="number"
                       value={prix}
                       onChange={(e) => setPrix(e.target.value)}
@@ -627,10 +627,10 @@ export default function CalculateurFraisNotaire() {
 
                   {/* Departement */}
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-frais-notaire-departement" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Département
                     </label>
-                    <select
+                    <select id="calculateur-frais-notaire-departement"
                       value={departement}
                       onChange={(e) => setDepartement(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"

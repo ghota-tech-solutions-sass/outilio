@@ -51,23 +51,23 @@ export default function CalculateurConsommationEssence() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Auto</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>consommation essence</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Auto</p>
+          <h1>
+            Calculateur <span>consommation essence</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Calculez votre consommation en L/100km, le coût par kilomètre et estimez le budget carburant de vos trajets.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode selector */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Mode de calcul</h2>
               <div className="mt-4 flex gap-2">
                 <button onClick={() => setMode("consumption")}
@@ -89,18 +89,18 @@ export default function CalculateurConsommationEssence() {
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Données du plein</h2>
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Distance parcourue (km)</label>
-                      <input type="number" value={distance} onChange={(e) => setDistance(e.target.value)}
+                      <label htmlFor="calculateur-consommation-essence-distance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Distance parcourue (km)</label>
+                      <input id="calculateur-consommation-essence-distance" type="number" value={distance} onChange={(e) => setDistance(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Litres consommés</label>
-                      <input type="number" step="0.1" value={litres} onChange={(e) => setLitres(e.target.value)}
+                      <label htmlFor="calculateur-consommation-essence-litres" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Litres consommés</label>
+                      <input id="calculateur-consommation-essence-litres" type="number" step="0.1" value={litres} onChange={(e) => setLitres(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix au litre (&euro;)</label>
-                      <input type="number" step="0.01" value={prixLitre} onChange={(e) => setPrixLitre(e.target.value)}
+                      <label htmlFor="calculateur-consommation-essence-prixLitre" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix au litre (&euro;)</label>
+                      <input id="calculateur-consommation-essence-prixLitre" type="number" step="0.01" value={prixLitre} onChange={(e) => setPrixLitre(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                   </div>
@@ -133,18 +133,18 @@ export default function CalculateurConsommationEssence() {
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Estimation du trajet</h2>
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Distance du trajet (km)</label>
-                      <input type="number" value={tripDistance} onChange={(e) => setTripDistance(e.target.value)}
+                      <label htmlFor="calculateur-consommation-essence-tripDistance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Distance du trajet (km)</label>
+                      <input id="calculateur-consommation-essence-tripDistance" type="number" value={tripDistance} onChange={(e) => setTripDistance(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Consommation (L/100km)</label>
-                      <input type="number" step="0.1" value={consoConnue} onChange={(e) => setConsoConnue(e.target.value)}
+                      <label htmlFor="calculateur-consommation-essence-consoConnue" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Consommation (L/100km)</label>
+                      <input id="calculateur-consommation-essence-consoConnue" type="number" step="0.1" value={consoConnue} onChange={(e) => setConsoConnue(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix au litre (&euro;)</label>
-                      <input type="number" step="0.01" value={tripPrix} onChange={(e) => setTripPrix(e.target.value)}
+                      <label htmlFor="calculateur-consommation-essence-tripPrix" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix au litre (&euro;)</label>
+                      <input id="calculateur-consommation-essence-tripPrix" type="number" step="0.01" value={tripPrix} onChange={(e) => setTripPrix(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                   </div>

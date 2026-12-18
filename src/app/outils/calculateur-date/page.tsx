@@ -51,42 +51,42 @@ export default function CalculateurDate() {
 
   const resultDate = useMemo(() => {
     const d = parseDate(baseDate);
-    const days = parseInt(daysToAdd) || 0;
-    if (!d) return null;
+    const days = Number(daysToAdd);
+    if (!d || daysToAdd.trim() === "" || !Number.isSafeInteger(days) || days < 0) return null;
     const result = new Date(d);
     result.setDate(result.getDate() + (operation === "add" ? days : -days));
-    return result;
+    return Number.isNaN(result.getTime()) ? null : result;
   }, [baseDate, daysToAdd, operation]);
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Outils</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur de <span style={{ color: "var(--primary)" }}>dates</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Outils</p>
+          <h1>
+            Calculateur de <span>dates</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Calculez le nombre de jours entre deux dates ou ajoutez/soustrayez des jours à une date.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode 1: Différence */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Jours entre deux dates</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de début</label>
-                  <input type="date" value={dateA} onChange={(e) => setDateA(e.target.value)}
+                  <label htmlFor="calculateur-date-dateA" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de début</label>
+                  <input id="calculateur-date-dateA" type="date" value={dateA} onChange={(e) => setDateA(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de fin</label>
-                  <input type="date" value={dateB} onChange={(e) => setDateB(e.target.value)}
+                  <label htmlFor="calculateur-date-dateB" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de fin</label>
+                  <input id="calculateur-date-dateB" type="date" value={dateB} onChange={(e) => setDateB(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
                 </div>
               </div>
@@ -114,8 +114,8 @@ export default function CalculateurDate() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Ajouter / Soustraire des jours</h2>
               <div className="mt-4 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de départ</label>
-                  <input type="date" value={baseDate} onChange={(e) => setBaseDate(e.target.value)}
+                  <label htmlFor="calculateur-date-baseDate" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date de départ</label>
+                  <input id="calculateur-date-baseDate" type="date" value={baseDate} onChange={(e) => setBaseDate(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div className="flex gap-1 rounded-xl p-1" style={{ background: "var(--surface-alt)" }}>
@@ -131,13 +131,14 @@ export default function CalculateurDate() {
                   </button>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de jours</label>
-                  <input type="number" value={daysToAdd} onChange={(e) => setDaysToAdd(e.target.value)} min="0"
+                  <label htmlFor="calculateur-date-daysToAdd" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de jours</label>
+                  <input id="calculateur-date-daysToAdd" type="number" value={daysToAdd} onChange={(e) => setDaysToAdd(e.target.value)} min="0"
                     className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
                 </div>
               </div>
             </div>
 
+            {!resultDate && <p role="status" className="text-sm" style={{ color: "var(--copper)" }}>Saisissez une date et un nombre entier de jours positif ou nul.</p>}
             {resultDate && (
               <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Date calculée</h2>
