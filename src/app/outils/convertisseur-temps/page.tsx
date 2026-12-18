@@ -15,30 +15,21 @@ const UNITS = [
   { key: "years", label: "Années (365j)", factor: 31536000 },
 ];
 
-const QUICK_ANSWERS = [
-  { question: "Combien de secondes dans une journée ?", answer: "86 400 secondes (24 h × 60 min × 60 s)", value: "1", unit: "days" },
-  { question: "Combien de minutes dans 24 heures ?", answer: "1 440 minutes", value: "24", unit: "hours" },
-  { question: "1 million de secondes en jours ?", answer: "11,57 jours (11 j 13 h 46 min 40 s)", value: "1000000", unit: "seconds" },
-  { question: "1 milliard de secondes en jours ?", answer: "11 574 jours, soit environ 31,7 ans", value: "1000000000", unit: "seconds" },
+const EXAMPLES = [
+  { label: "24 heures", value: "24", unit: "hours" },
+  { label: "1 million de secondes", value: "1000000", unit: "seconds" },
+  { label: "1 milliard de secondes", value: "1000000000", unit: "seconds" },
 ];
 
 export default function ConvertisseurTemps() {
-  const [value, setValue] = useState("1");
-  const [fromUnit, setFromUnit] = useState("hours");
+  const [value, setValue] = useState("1000000");
+  const [fromUnit, setFromUnit] = useState("seconds");
 
-  const conversions = useMemo(() => {
-    const num = parseFloat(value) || 0;
-    const from = UNITS.find((u) => u.key === fromUnit);
-    if (!from || num === 0) return null;
-
-    const inSeconds = num * from.factor;
-
-    return UNITS.map((u) => ({
-      key: u.key,
-      label: u.label,
-      value: inSeconds / u.factor,
-    }));
-  }, [value, fromUnit]);
+  const from = UNITS.find((u) => u.key === fromUnit)!;
+  const seconds = value.trim() === "" ? NaN : Number(value) * from.factor;
+  const conversions = useMemo(() => Number.isFinite(seconds)
+    ? UNITS.map((u) => ({ key: u.key, label: u.label, value: seconds / u.factor }))
+    : null, [seconds]);
 
   const fmtVal = (n: number) => {
     if (Number.isInteger(n) && Math.abs(n) < 1e12) return n.toLocaleString("fr-FR");
@@ -47,31 +38,16 @@ export default function ConvertisseurTemps() {
     return n.toExponential(4);
   };
 
-  // Human-readable breakdown
-  const breakdown = useMemo(() => {
-    const num = parseFloat(value) || 0;
-    const from = UNITS.find((u) => u.key === fromUnit);
-    if (!from || num <= 0) return null;
-
-    let totalSec = Math.floor(num * from.factor);
-    const years = Math.floor(totalSec / 31536000);
-    totalSec %= 31536000;
-    const days = Math.floor(totalSec / 86400);
-    totalSec %= 86400;
-    const hours = Math.floor(totalSec / 3600);
-    totalSec %= 3600;
-    const minutes = Math.floor(totalSec / 60);
-    const seconds = totalSec % 60;
-
-    const parts: string[] = [];
-    if (years > 0) parts.push(`${years} an${years > 1 ? "s" : ""}`);
-    if (days > 0) parts.push(`${days} jour${days > 1 ? "s" : ""}`);
-    if (hours > 0) parts.push(`${hours} heure${hours > 1 ? "s" : ""}`);
-    if (minutes > 0) parts.push(`${minutes} minute${minutes > 1 ? "s" : ""}`);
-    if (seconds > 0 || parts.length === 0) parts.push(`${seconds} seconde${seconds > 1 ? "s" : ""}`);
-
-    return parts.join(", ");
-  }, [value, fromUnit]);
+  // Keep full days, even above a year: a duration is not a calendar date.
+  const whole = Math.floor(seconds);
+  const parts = whole >= 0 && Number.isSafeInteger(whole)
+    ? [
+        [Math.floor(whole / 86400), "jour"],
+        [Math.floor((whole % 86400) / 3600), "heure"],
+        [Math.floor((whole % 3600) / 60), "minute"],
+        [whole % 60, "seconde"],
+      ] as const
+    : null;
 
   return (
     <>
@@ -82,7 +58,7 @@ export default function ConvertisseurTemps() {
             Convertisseur de <span style={{ color: "var(--primary)" }}>temps</span>
           </h1>
           <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Convertissez entre secondes, minutes, heures, jours, semaines, mois et années. Instantané, avec décomposition lisible.
+            Un jour de 24 heures compte 86 400 secondes. Entrez votre durée pour la lire en jours entiers, puis en heures, minutes et secondes restantes.
           </p>
         </div>
       </section>
@@ -91,31 +67,16 @@ export default function ConvertisseurTemps() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Réponses rapides</h2>
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {QUICK_ANSWERS.map((q) => (
-                  <button key={q.question} type="button"
-                    onClick={() => { setValue(q.value); setFromUnit(q.unit); }}
-                    className="rounded-xl px-4 py-3 text-left transition-opacity hover:opacity-80"
-                    style={{ background: "var(--surface-alt)" }}>
-                    <span className="block text-sm font-semibold">{q.question}</span>
-                    <span className="mt-1 block text-sm font-bold" style={{ color: "var(--primary)" }}>{q.answer}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Valeur à convertir</h2>
+              <h2 className="text-xl font-semibold tracking-tight">Convertir une durée</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Valeur</label>
-                  <input type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)}
+                  <label htmlFor="duree-valeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Valeur</label>
+                  <input id="duree-valeur" type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Unité</label>
-                  <select value={fromUnit} onChange={(e) => setFromUnit(e.target.value)}
+                  <label htmlFor="duree-unite" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Unité</label>
+                  <select id="duree-unite" value={fromUnit} onChange={(e) => setFromUnit(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}>
                     {UNITS.map((u) => (
                       <option key={u.key} value={u.key}>{u.label}</option>
@@ -123,14 +84,37 @@ export default function ConvertisseurTemps() {
                   </select>
                 </div>
               </div>
-            </div>
-
-            {breakdown && (
-              <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Décomposition</p>
-                <p className="mt-2 text-lg font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{breakdown}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Exemples à convertir">
+                <span className="text-xs" style={{ color: "var(--muted)" }}>Essayer :</span>
+                {EXAMPLES.map((example) => (
+                  <button type="button" key={example.label}
+                    onClick={() => { setValue(example.value); setFromUnit(example.unit); }}
+                    className="rounded-full border px-3 py-1.5 text-xs font-semibold"
+                    style={{ borderColor: "var(--border)", color: "var(--primary)" }}>
+                    {example.label}
+                  </button>
+                ))}
               </div>
-            )}
+
+              <output htmlFor="duree-valeur duree-unite" aria-live="polite" aria-atomic="true"
+                className="mt-5 block rounded-xl p-4" style={{ background: "var(--surface-alt)" }}>
+                <span className="block text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  En jours, heures, minutes et secondes
+                </span>
+                {parts ? (
+                  <>
+                    <span className="mt-2 block text-xl font-bold" style={{ color: "var(--primary)" }}>
+                      {parts.filter(([n]) => n > 0).map(([n, word]) =>
+                        `${n.toLocaleString("fr-FR")} ${word}${n > 1 ? "s" : ""}`
+                      ).join(", ") || "0 seconde"}
+                    </span>
+                    {seconds !== whole && <span className="mt-1 block text-xs">Partie entière de la durée, à la seconde inférieure.</span>}
+                  </>
+                ) : (
+                  <span className="mt-2 block text-sm">Saisissez une durée positive ou nulle dans la plage de précision du convertisseur.</span>
+                )}
+              </output>
+            </div>
 
             {conversions && (
               <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
@@ -154,8 +138,9 @@ export default function ConvertisseurTemps() {
             <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Repères temporels</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                <p><strong className="text-[var(--foreground)]">24 heures</strong> : 1 440 minutes, soit 86 400 secondes (24 × 60 × 60).</p>
                 <p><strong className="text-[var(--foreground)]">1 million de secondes</strong> : 11,57 jours (11 jours, 13 heures, 46 minutes et 40 secondes)</p>
-                <p><strong className="text-[var(--foreground)]">1 milliard de secondes</strong> : 11 574 jours, soit environ 31,7 ans</p>
+                <p><strong className="text-[var(--foreground)]">1 milliard de secondes</strong> : 11 574 jours, 1 heure, 46 minutes et 40 secondes, soit environ 31,7 ans.</p>
                 <p><strong className="text-[var(--foreground)]">Mois</strong> : La durée d&apos;un mois varie de 28 à 31 jours. Ce calculateur utilise 30 jours comme valeur moyenne.</p>
                 <p><strong className="text-[var(--foreground)]">Année</strong> : 365 jours (365,25 en moyenne en comptant les années bissextiles).</p>
               </div>
