@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.4.2...v0.5.0) (2026-12-18)
+
+
+### Features
+
+* proposer une relance Lettrio depuis le générateur de facture ([#47](https://github.com/ghota-tech-solutions-sass/outilio/issues/47)) ([25ce7ae](https://github.com/ghota-tech-solutions-sass/outilio/commit/25ce7aebd7044eb65a01f84e4d6faae3484f7306))
+
 ## [0.4.2](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.4.1...v0.4.2) (2026-12-08)
 
 
