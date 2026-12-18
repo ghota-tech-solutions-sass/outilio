@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.6.0...v0.7.0) (2026-12-18)
+
+
+### Features
+
+* **ui:** un atelier pour trouver et utiliser les outils ([#53](https://github.com/ghota-tech-solutions-sass/outilio/issues/53)) ([b00751c](https://github.com/ghota-tech-solutions-sass/outilio/commit/b00751cfdc2c3963b7546b42fa282ed4e31b0a9b))
+
 ## [0.6.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.5.0...v0.6.0) (2026-12-18)
 
 
