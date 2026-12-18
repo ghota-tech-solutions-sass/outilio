@@ -268,24 +268,15 @@ export default function CompresseurVideo() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            Vidéo
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Compresseur <span style={{ color: "var(--primary)" }}>Vidéo</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Réduisez la taille de vos vidéos en MP4 H.264 directement dans le navigateur : choisissez la qualité et la résolution. Traitement local avec FFmpeg, aucun envoi sur un serveur.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Vidéo</div>
+          <h1>Compresseur Vidéo</h1>
+          <p className="tool-intro">Réduisez la taille de vos vidéos en MP4 H.264 directement dans le navigateur : choisissez la qualité et la résolution. Traitement local avec FFmpeg, aucun envoi sur un serveur.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Drop zone */}
@@ -307,7 +298,7 @@ export default function CompresseurVideo() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir une vidéo à compresser"
-                className="rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all"
+                className="rounded-2xl border-2 border-dashed px-4 py-9 sm:p-10 text-center cursor-pointer transition-all"
                 style={{
                   borderColor: dragOver ? "var(--primary)" : "var(--border)",
                   background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)",

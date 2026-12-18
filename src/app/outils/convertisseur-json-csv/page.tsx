@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { csvRecords } from "./records";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
 import ToolHowToSection from "@/components/ToolHowToSection";
@@ -189,15 +190,7 @@ function csvToJson(csv: string): string {
   if (rows.length < 2) {
     throw new Error("Le CSV doit contenir une ligne d'en-têtes et au moins une ligne de données.");
   }
-  const headers = rows[0].map((h, i) => h || `colonne_${i + 1}`);
-  const result = rows.slice(1).map((values) => {
-    const obj: Record<string, string> = {};
-    headers.forEach((h, i) => {
-      obj[h] = values[i] ?? "";
-    });
-    return obj;
-  });
-  return JSON.stringify(result, null, 2);
+  return JSON.stringify(csvRecords(rows), null, 2);
 }
 
 export default function ConvertisseurJsonCsv() {
@@ -238,24 +231,15 @@ export default function ConvertisseurJsonCsv() {
 
   return (
     <>
-      <section className="py-12" style={{ background: "linear-gradient(to bottom, var(--surface-alt), var(--background))" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <h1
-            className="animate-fade-up stagger-1 text-3xl font-extrabold md:text-4xl"
-            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-          >
-            Convertisseur JSON / CSV
-          </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-2"
-            style={{ color: "var(--muted)" }}
-          >
-            Convertissez vos données entre JSON et CSV instantanément.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Données</div>
+          <h1>Convertisseur JSON / CSV</h1>
+          <p className="tool-intro">Convertissez vos données entre JSON et CSV instantanément.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-8">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div
@@ -288,12 +272,12 @@ export default function ConvertisseurJsonCsv() {
               </div>
 
               <div className="mt-4">
-                <label className="text-sm font-medium" style={{ color: "var(--muted)" }}>
+                <label htmlFor="csv-source" className="text-sm font-medium" style={{ color: "var(--muted)" }}>
                   {mode === "json-to-csv" ? "JSON" : "CSV"} (entrée)
                 </label>
                 <textarea
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
+                  id="csv-source" aria-invalid={Boolean(error)} aria-describedby={error ? "csv-erreur" : undefined} value={input}
+                  onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); }}
                   className="mt-1 h-40 w-full rounded-lg p-3 font-mono text-sm focus:outline-none focus:ring-2"
                   style={{ border: "1px solid var(--border)", background: "var(--surface)", color: "var(--foreground)" }}
                 />
@@ -308,13 +292,13 @@ export default function ConvertisseurJsonCsv() {
               </button>
 
               {error && (
-                <p className="mt-3 rounded-lg p-3 text-sm" style={{ background: "#fef2f2", color: "#dc2626" }}>{error}</p>
+                <p id="csv-erreur" role="alert" className="mt-3 rounded-lg p-3 text-sm" style={{ background: "#fef2f2", color: "#991b1b" }}>{error}</p>
               )}
 
               {output && (
                 <div className="mt-4">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="csv-result" className="text-sm font-medium" style={{ color: "var(--muted)" }}>
                       {mode === "json-to-csv" ? "CSV" : "JSON"} (résultat)
                     </label>
                     <button
@@ -327,7 +311,7 @@ export default function ConvertisseurJsonCsv() {
                   </div>
                   <textarea
                     readOnly
-                    value={output}
+                    id="csv-result" value={output}
                     className="mt-1 h-40 w-full rounded-lg p-3 font-mono text-sm"
                     style={{ border: "1px solid var(--border)", background: "var(--surface-alt)", color: "var(--foreground)" }}
                   />

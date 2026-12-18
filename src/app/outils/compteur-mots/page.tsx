@@ -39,29 +39,27 @@ export default function CompteurMots() {
 
   return (
     <>
-      <section className="py-12" style={{ background: "linear-gradient(to bottom, var(--surface-alt), var(--background))" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <h1 className="animate-fade-up stagger-1 text-3xl font-extrabold md:text-4xl" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-            Compteur de mots et caractères
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-2" style={{ color: "var(--muted)" }}>
-            Comptez instantanément les mots, caractères, phrases et paragraphes de vos textes.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Texte</div>
+          <h1>Compteur de mots et caractères</h1>
+          <p className="tool-intro">Comptez instantanément les mots, caractères, phrases et paragraphes de vos textes.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-8">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <Stat label="Mots" value={stats.words} primary />
-              <Stat label="Caracteres" value={stats.chars} />
+              <Stat label="Caractères" value={stats.chars} />
               <Stat label="Sans espaces" value={stats.charsNoSpaces} />
               <Stat label="Phrases" value={stats.sentences} />
             </div>
 
             <div className="rounded-xl border p-6 shadow-sm" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
-              <textarea
+              <label htmlFor="texte-a-compter" className="mb-2 block text-sm font-semibold">Texte à compter</label>
+              <textarea id="texte-a-compter"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Collez ou tapez votre texte ici..."

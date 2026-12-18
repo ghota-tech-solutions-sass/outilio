@@ -195,19 +195,15 @@ export default function ConvertisseurImage() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Image</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur <span style={{ color: "var(--primary)" }}>Format Image</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Convertissez vos images entre PNG, JPEG, WebP et BMP. Comparez les tailles et téléchargez le résultat.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Image</div>
+          <h1>Convertisseur Format Image</h1>
+          <p className="tool-intro">Convertissez vos images entre PNG, JPEG, WebP et BMP. Comparez les tailles et téléchargez le résultat.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
 
@@ -226,7 +222,7 @@ export default function ConvertisseurImage() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir une image à convertir"
-                className="cursor-pointer rounded-2xl border-2 border-dashed p-16 text-center transition-all"
+                className="cursor-pointer rounded-2xl border-2 border-dashed px-4 py-9 sm:p-16 text-center transition-all"
                 style={{
                   borderColor: dragging ? "var(--primary)" : "var(--border)",
                   background: dragging ? "rgba(13,79,60,0.04)" : "var(--surface)",

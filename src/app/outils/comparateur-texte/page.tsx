@@ -224,27 +224,23 @@ export default function ComparateurTexte() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Dev</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Comparateur de <span style={{ color: "var(--primary)" }}>texte</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Collez deux textes et visualisez les différences ligne par ligne. Ajouts en vert, suppressions en rouge. Algorithme LCS.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Dev</div>
+          <h1>Comparateur de texte</h1>
+          <p className="tool-intro">Collez deux textes et visualisez les différences ligne par ligne. Ajouts en vert, suppressions en rouge. Algorithme LCS.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Input */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Texte original</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }} id="diff-original">Texte original</h2>
                 <textarea
-                  value={textA}
+                  aria-labelledby="diff-original" value={textA}
                   onChange={(e) => setTextA(e.target.value)}
                   rows={10}
                   className="mt-3 w-full rounded-xl border px-4 py-3 text-sm"
@@ -254,9 +250,9 @@ export default function ComparateurTexte() {
                 <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>{textA ? textA.split("\n").length : 0} lignes &middot; {textA.length} car.</p>
               </div>
               <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Texte modifié</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }} id="diff-modifie">Texte modifié</h2>
                 <textarea
-                  value={textB}
+                  aria-labelledby="diff-modifie" value={textB}
                   onChange={(e) => setTextB(e.target.value)}
                   rows={10}
                   className="mt-3 w-full rounded-xl border px-4 py-3 text-sm"

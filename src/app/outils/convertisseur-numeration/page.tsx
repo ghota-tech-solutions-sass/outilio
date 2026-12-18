@@ -83,37 +83,33 @@ export default function ConvertisseurNumeration() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Développement</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur <span style={{ color: "var(--primary)" }}>Numération</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Convertissez instantanément entre décimal, binaire, octal et hexadécimal.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Développement</div>
+          <h1>Convertisseur Numération</h1>
+          <p className="tool-intro">Convertissez instantanément entre décimal, binaire, octal et hexadécimal.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex flex-wrap gap-2 mb-4">
                 {BASES.map((b) => (
-                  <button key={b.id} onClick={() => changeSource(b.id)}
+                  <button key={b.id} aria-pressed={source === b.id} onClick={() => changeSource(b.id)}
                     className="rounded-lg border px-4 py-2 text-sm font-medium transition-all"
                     style={{ borderColor: source === b.id ? "var(--primary)" : "var(--border)", background: source === b.id ? "rgba(13,79,60,0.05)" : "transparent", color: source === b.id ? "var(--primary)" : "var(--muted)" }}>
                     {b.label}
                   </button>
                 ))}
               </div>
-              <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+              <label htmlFor="valeur-en-base" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                 Valeur en {sourceBase.label} {sourceBase.prefix && <span className="font-mono">({sourceBase.prefix})</span>}
               </label>
-              <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={sourceBase.placeholder}
+              <input id="valeur-en-base" aria-invalid={!isValid} aria-describedby={isValid ? undefined : "base-erreur"} type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={sourceBase.placeholder}
                 className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold font-mono" style={{ borderColor: isValid ? "var(--border)" : "#dc2626", fontFamily: "var(--font-display)" }} />
-              {!isValid && <p className="mt-1 text-xs text-red-500">{error}</p>}
+              {!isValid && <p id="base-erreur" role="status" className="mt-1 text-xs text-red-700">{error}</p>}
             </div>
 
             {/* Results */}
@@ -141,11 +137,11 @@ export default function ConvertisseurNumeration() {
             {BIT_TABLE && (
               <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Représentation binaire (8 bits)</h2>
-                <div className="mt-4 flex gap-1 justify-center">
+                <div className="mx-auto mt-4 grid max-w-sm grid-cols-8 gap-1">
                   {bits.map((bit, i) => (
                     <div key={i} className="flex flex-col items-center gap-1">
                       <span className="text-[10px] font-medium" style={{ color: "var(--muted)" }}>2{"\u{2070}\u{00B9}\u{00B2}\u{00B3}\u{2074}\u{2075}\u{2076}\u{2077}"[7 - i]}</span>
-                      <div className="w-10 h-10 rounded-lg flex items-center justify-center text-lg font-bold"
+                      <div className="flex aspect-square w-full max-w-10 items-center justify-center rounded-lg text-base font-bold sm:text-lg"
                         style={{ background: bit === "1" ? "var(--primary)" : "var(--surface-alt)", color: bit === "1" ? "#fff" : "var(--muted)" }}>
                         {bit}
                       </div>
