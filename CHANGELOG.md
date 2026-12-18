@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.5.0...v0.6.0) (2026-12-18)
+
+
+### Features
+
+* convertir les secondes en jours entiers et reste horaire ([fd2133f](https://github.com/ghota-tech-solutions-sass/outilio/commit/fd2133ff9b549204353399947c8696ae4d715172))
+
+
+### Bug Fixes
+
+* **comparateur:** distinguer les deux seuils de franchise de TVA ([d1eaae2](https://github.com/ghota-tech-solutions-sass/outilio/commit/d1eaae2a02d2fd535725f483079b69a3347b85fa))
+* **seo:** ne déclarer que les dates réelles dans le sitemap ([a6e1d39](https://github.com/ghota-tech-solutions-sass/outilio/commit/a6e1d3906d22575b55249db415c4371b24c1be80))
+* **seo:** only publish documented sitemap modification dates ([949ca2d](https://github.com/ghota-tech-solutions-sass/outilio/commit/949ca2df81e5fd7bf37c4115e80488777fae3854))
+
 ## [0.5.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.4.2...v0.5.0) (2026-12-18)
 
 
