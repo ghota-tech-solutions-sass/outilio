@@ -1,110 +1,97 @@
 "use client";
-
 import Link from "next/link";
 import { useState } from "react";
 
-const NAV_ITEMS = [
-  { href: "/outils/calculateur-salaire", label: "Salaire" },
-  { href: "/outils/calculateur-pret-immobilier", label: "Prêt immo" },
-  { href: "/outils/generateur-facture", label: "Factures" },
-  { href: "/outils/simulateur-impot", label: "Impôts" },
-  { href: "/categories/business", label: "Entreprise" },
-  { href: "/blog", label: "Blog" },
+const nav = [
+  ["Le catalogue", "/#outils"],
+  ["Salaire", "/outils/calculateur-salaire"],
+  ["Prêt immo", "/outils/calculateur-pret-immobilier"],
+  ["Factures", "/outils/generateur-facture"],
+  ["Impôts", "/outils/simulateur-impot"],
+  ["Entreprise", "/categories/business"],
+  ["Blog", "/blog"],
 ];
-
 export default function Header() {
   const [open, setOpen] = useState(false);
-
   return (
-    <header className="sticky top-0 z-50 bg-[#faf9f6]/85 backdrop-blur-xl" style={{ borderBottom: "1px solid transparent", backgroundImage: "linear-gradient(var(--background), var(--background)), linear-gradient(90deg, transparent, var(--border), transparent)", backgroundOrigin: "padding-box, border-box", backgroundClip: "padding-box, border-box" }}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 2xl:max-w-[1400px]">
-        <Link href="/" className="group flex items-baseline gap-0.5 transition-all">
-          <span
-            className="text-[1.65rem] tracking-tight transition-colors group-hover:text-[#16785c]"
-            style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}
-          >
-            Outilis
-          </span>
-          <span
-            className="relative -top-px text-[10px] font-semibold tracking-[0.15em] uppercase transition-colors group-hover:text-[#e8963e]"
-            style={{ color: "var(--accent)" }}
-          >
-            .fr
+    <header className="atelier-header">
+      <div className="atelier-wrap header-inner">
+        <Link
+          href="/"
+          className="atelier-brand"
+          aria-label="Outilis.fr, accueil"
+          onClick={() => setOpen(false)}
+        >
+          <svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
+            <rect width="30" height="30" rx="7" fill="#204554" />
+            <circle cx="15" cy="15" r="9" stroke="#f8ce90" fill="none" strokeWidth="2" />
+            <path d="m18.5 9.5-2 7-5 4 2-7z" fill="#f8ce90" />
+          </svg>
+          <span>
+            Outilis<span className="brand-fr">.fr</span>
           </span>
         </Link>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-0.5 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="relative rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all hover:bg-[#0d4f3c]/[0.04] hover:text-[#0d4f3c]"
-              style={{ color: "var(--muted)" }}
-            >
-              {item.label}
+        <nav className="atelier-nav" aria-label="Navigation principale">
+          {nav.map(([title, href]) => (
+            <Link key={href} href={href}>
+              {title}
             </Link>
           ))}
+        </nav>
+        <div className="header-controls">
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
-            className="ml-3 flex items-center gap-2 rounded-xl border px-3.5 py-2 text-[12px] font-medium transition-all hover:border-[#0d4f3c]/20 hover:shadow-sm"
-            style={{ borderColor: "var(--border)", color: "var(--muted)", background: "var(--surface)" }}
-            aria-label="Rechercher (Ctrl+K)"
+            type="button"
+            className="nav-search"
+            aria-label="Rechercher un outil"
+            onClick={() => {
+              setOpen(false);
+              window.dispatchEvent(new CustomEvent("open-command-palette"));
+            }}
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m16 16 5 5" />
             </svg>
-            <span className="hidden lg:inline">Rechercher</span>
-            <kbd
-              className="rounded-md border px-1.5 py-0.5 text-[10px] font-semibold"
-              style={{ borderColor: "var(--border)", background: "var(--surface-alt)", color: "var(--muted)" }}
-            >
-              Ctrl+K
-            </kbd>
+            <span>Recherche</span>
+            <kbd>Ctrl K</kbd>
           </button>
-        </nav>
-
-        {/* Mobile menu button */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="flex flex-col gap-[5px] p-2 md:hidden"
-          aria-label="Menu"
-        >
-          <span
-            className={`h-[1.5px] w-5 rounded-full transition-all duration-300 ${open ? "translate-y-[6.5px] rotate-45" : ""}`}
-            style={{ background: "var(--foreground)" }}
-          />
-          <span
-            className={`h-[1.5px] w-5 rounded-full transition-all duration-300 ${open ? "opacity-0 scale-x-0" : ""}`}
-            style={{ background: "var(--foreground)" }}
-          />
-          <span
-            className={`h-[1.5px] w-5 rounded-full transition-all duration-300 ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`}
-            style={{ background: "var(--foreground)" }}
-          />
-        </button>
-      </div>
-
-      {/* Mobile nav */}
-      {open && (
-        <nav
-          className="border-t px-5 pb-5 pt-3 md:hidden"
-          style={{ borderColor: "var(--border)", background: "linear-gradient(180deg, var(--background) 0%, var(--surface-alt) 100%)" }}
-        >
-          {NAV_ITEMS.map((item, i) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className={`flex items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-[#0d4f3c]/5 animate-slide-in stagger-${i + 1}`}
+          <button
+            type="button"
+            className="nav-menu"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-controls="atelier-menu"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
             >
-              <span className="h-1 w-1 rounded-full" style={{ background: "var(--primary)" }} />
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      )}
+              <path d={open ? "m5 5 14 14m0-14L5 19" : "M3 6h18M3 12h18M3 18h18"} />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="atelier-menu" hidden={!open} className="atelier-mobile-nav" aria-label="Navigation mobile">
+        {nav.map(([title, href]) => (
+          <Link key={href} href={href} onClick={() => setOpen(false)}>
+            {title}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

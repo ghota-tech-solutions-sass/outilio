@@ -2,7 +2,7 @@ import RelatedTools from "@/components/RelatedTools";
 import ShareButtons from "@/components/ShareButtons";
 import FavoriteButton from "@/components/FavoriteButton";
 import ToolJsonLd from "@/components/ToolJsonLd";
-import LastUpdated from "@/components/LastUpdated";
+import Link from "next/link";
 import ToolUseTracker from "@/components/ToolUseTracker";
 import AffiliateSlot from "@/components/AffiliateSlot";
 
@@ -13,10 +13,10 @@ export default function OutilsLayout({
 }) {
   return (
     <>
-      <div className="no-print mx-auto max-w-7xl px-6 2xl:max-w-[1400px] pt-2 flex items-center justify-between">
-        <LastUpdated />
+      <div className="tool-shelf no-print"><div className="atelier-wrap">
+        <Link href="/#outils">← Tous les outils</Link>
         <FavoriteButton />
-      </div>
+      </div></div>
       {children}
       <AffiliateSlot />
       <ShareButtons />
