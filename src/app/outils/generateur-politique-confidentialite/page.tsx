@@ -89,12 +89,12 @@ export default function GenerateurPolitiqueConfidentialite() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Site Info */}
-            <div className="tool-panel">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Responsable du traitement</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Responsable du traitement</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Nom du site" value={form.siteName} onChange={(v) => update("siteName", v)} />
                 <Input label="URL du site" value={form.siteUrl} onChange={(v) => update("siteUrl", v)} placeholder="https://" />
@@ -105,8 +105,8 @@ export default function GenerateurPolitiqueConfidentialite() {
             </div>
 
             {/* Data Collected */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Données collectées</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Données collectées</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Toggle label="Adresse email" checked={form.collectsEmail} onChange={(v) => update("collectsEmail", v)} />
                 <Toggle label="Nom / Prénom" checked={form.collectsName} onChange={(v) => update("collectsName", v)} />
@@ -123,8 +123,8 @@ export default function GenerateurPolitiqueConfidentialite() {
             </div>
 
             {/* Features */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Services utilisés</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Services utilisés</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Toggle label="Mesure d'audience" checked={form.usesAnalytics} onChange={(v) => update("usesAnalytics", v)} />
                 <Toggle label="Publicité (AdSense...)" checked={form.usesAds} onChange={(v) => update("usesAds", v)} />
@@ -148,15 +148,15 @@ export default function GenerateurPolitiqueConfidentialite() {
             </div>
 
             {/* DPO & Retention */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>DPO et conservation</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>DPO et conservation</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Nom du DPO (optionnel)" value={form.dpoName} onChange={(v) => update("dpoName", v)} />
                 <Input label="Email du DPO (optionnel)" value={form.dpoEmail} onChange={(v) => update("dpoEmail", v)} />
                 <div>
                   <label htmlFor="conservation-des-donnees-de-contact-mois" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Conservation des données de contact (mois)</label>
                   <input id="conservation-des-donnees-de-contact-mois" type="number" value={form.retentionPeriod} onChange={(e) => update("retentionPeriod", e.target.value)} min="1"
-                    className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
                   <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
                     La CNIL retient 3 ans après le dernier contact pour les données de prospects.
                   </p>
@@ -165,9 +165,9 @@ export default function GenerateurPolitiqueConfidentialite() {
             </div>
 
             {/* Generated Text */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Politique générée</h2>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Politique générée</h2>
                 <button type="button" onClick={copy}
                   className="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-all hover:opacity-90"
                   style={{ background: copied ? "var(--primary-light)" : "var(--primary)" }}>

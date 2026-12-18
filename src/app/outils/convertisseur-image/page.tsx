@@ -203,7 +203,7 @@ export default function ConvertisseurImage() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
 
@@ -222,10 +222,10 @@ export default function ConvertisseurImage() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir une image à convertir"
-                className="cursor-pointer rounded-2xl border-2 border-dashed px-4 py-9 sm:p-16 text-center transition-all"
+                className="atelier-workbench-panel cursor-pointer rounded-2xl border-2 border-dashed px-4 py-9 sm:p-16 text-center transition-all"
                 style={{
                   borderColor: dragging ? "var(--primary)" : "var(--border)",
-                  background: dragging ? "rgba(13,79,60,0.04)" : "var(--surface)",
+                  background: dragging ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)",
                 }}
               >
                 <div className="text-5xl mb-4">🔄</div>
@@ -252,7 +252,7 @@ export default function ConvertisseurImage() {
             {originalFile && (
               <>
                 {/* Controls */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-display)" }}>Conversion</h2>
                     <button onClick={() => { releaseObjectUrl(); setOriginalFile(null); setOriginalURL(""); setConvertedURL(""); setConvertedSize(0); setOutputMime(""); setError(""); imgRef.current = null; }}
@@ -290,7 +290,7 @@ export default function ConvertisseurImage() {
                           className="rounded-lg border px-5 py-2.5 text-sm font-medium transition-all"
                           style={{
                             borderColor: targetFormat === f.value ? "var(--primary)" : "var(--border)",
-                            background: targetFormat === f.value ? "rgba(13,79,60,0.05)" : "transparent",
+                            background: targetFormat === f.value ? "color-mix(in srgb, var(--primary) 5%, transparent)" : "transparent",
                             color: targetFormat === f.value ? "var(--primary)" : "var(--muted)",
                           }}>
                           {f.label}
@@ -346,7 +346,7 @@ export default function ConvertisseurImage() {
                 </div>
 
                 {/* Preview */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-4" style={{ color: "var(--muted)" }}>Aperçu</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -371,7 +371,7 @@ export default function ConvertisseurImage() {
                   <div className="mt-6 text-center">
                     <button onClick={download}
                       className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.02]"
-                      style={{ background: "linear-gradient(135deg, var(--primary) 0%, #1a6b4f 100%)" }}>
+                      style={{ background: "linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%)" }}>
                       Télécharger en {FORMATS.find(f => f.value === targetFormat)?.label}
                     </button>
                   </div>
@@ -381,7 +381,7 @@ export default function ConvertisseurImage() {
 
             <canvas ref={canvasRef} className="hidden" />
 
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Quel format choisir ?</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong>PNG</strong> : compression sans perte, idéal pour les logos, illustrations et images avec transparence.</p>
@@ -392,7 +392,7 @@ export default function ConvertisseurImage() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment utiliser le convertisseur d&apos;images en ligne
               </h2>
@@ -413,7 +413,7 @@ export default function ConvertisseurImage() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>

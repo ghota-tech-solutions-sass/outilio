@@ -234,7 +234,7 @@ export default function PdfVersTexte() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Drop zone */}
@@ -255,7 +255,7 @@ export default function PdfVersTexte() {
               role="button"
               tabIndex={0}
               aria-label="Choisir un fichier PDF"
-              className="rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-all"
+              className="atelier-workbench-panel border-2 border-dashed px-4 py-8 sm:p-10 text-center cursor-pointer transition-all"
               style={{
                 borderColor: dragOver ? "var(--primary)" : "var(--border)",
                 background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)",
@@ -290,9 +290,9 @@ export default function PdfVersTexte() {
             {/* Metadata */}
             {info && (
               <>
-                <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+                    <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>
                       Métadonnées du PDF
                     </h2>
                     <button
@@ -327,9 +327,9 @@ export default function PdfVersTexte() {
                 </div>
 
                 {/* Text extraction */}
-                <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="px-5 py-3 border-b flex items-center justify-between gap-3 flex-wrap" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+                    <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>
                       Texte extrait
                     </h2>
                     <div className="flex items-center gap-3">
@@ -387,9 +387,9 @@ export default function PdfVersTexte() {
                 </div>
 
                 {/* Pages list */}
-                <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+                    <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>
                       Pages ({info.pageCount})
                     </h2>
                     {info.pageCount > 1 && !info.encrypted && (

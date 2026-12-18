@@ -45,12 +45,12 @@ export default function CalculateurBeton() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Shape selection */}
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Type d&apos;ouvrage</h2>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Type d&apos;ouvrage</h2>
               <div className="mt-4 grid grid-cols-3 gap-3">
                 {FORMES.map((f) => (
                   <button key={f.id} onClick={() => setForme(f.id)}
@@ -64,8 +64,8 @@ export default function CalculateurBeton() {
             </div>
 
             {/* Dimensions */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Dimensions (en mètres)</h2>
+            <div className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Dimensions (en mètres)</h2>
               {(forme === "dalle" || forme === "fondation") ? (
                 <div className="mt-4 grid grid-cols-3 gap-4">
                   <div>
@@ -103,7 +103,7 @@ export default function CalculateurBeton() {
             {!dimensionsValides && <p role="status" className="text-sm font-semibold" style={{ color: "var(--copper)" }}>Indiquez toutes les dimensions en mètres avec des valeurs supérieures à zéro.</p>}
             {dimensionsValides && <>
             {/* Results */}
-            <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Volume de béton nécessaire</p>
               <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                 {fmt(volume)}
@@ -115,17 +115,17 @@ export default function CalculateurBeton() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Sacs de 25 kg</p>
                 <p className="mt-2 text-4xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{sacs25}</p>
                 <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>sacs nécessaires</p>
               </div>
-              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Sacs de 35 kg</p>
                 <p className="mt-2 text-4xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{sacs35}</p>
                 <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>sacs nécessaires</p>
               </div>
-              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Poids total</p>
                 <p className="mt-2 text-4xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(poids / 1000, 1)}</p>
                 <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>tonnes</p>

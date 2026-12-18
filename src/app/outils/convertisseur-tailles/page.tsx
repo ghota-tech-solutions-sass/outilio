@@ -189,12 +189,12 @@ export default function ConvertisseurTailles() {
       </section>
 
       {/* Main content */}
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
 
             {/* Category selector */}
-            <div className="animate-fade-up stagger-2 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-2 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                 Catégorie
               </h2>
@@ -242,7 +242,7 @@ export default function ConvertisseurTailles() {
             </div>
 
             {/* Size input */}
-            <div className="animate-fade-up stagger-3 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-3 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                 Trouver votre taille
               </h2>
@@ -311,7 +311,7 @@ export default function ConvertisseurTailles() {
             </div>
 
             {/* Full conversion table */}
-            <div className="animate-fade-up stagger-4 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-4 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                 Tableau complet — {category === "clothing" ? (gender === "men" ? "Costumes et vestes" : "Vêtements") : "Chaussures"} {genderLabel}
               </h2>
@@ -372,7 +372,7 @@ export default function ConvertisseurTailles() {
             </div>
 
             {/* Tips section */}
-            <div className="animate-fade-up stagger-5 rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-5 rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Conseils pour bien choisir sa taille
               </h2>
@@ -396,7 +396,7 @@ export default function ConvertisseurTailles() {
             </div>
 
             {/* Quick reference */}
-            <div className="animate-fade-up stagger-5 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel animate-fade-up stagger-5 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                 Formules de conversion rapide
               </h2>
@@ -421,7 +421,7 @@ export default function ConvertisseurTailles() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment utiliser le convertisseur de tailles
               </h2>
@@ -442,7 +442,7 @@ export default function ConvertisseurTailles() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>

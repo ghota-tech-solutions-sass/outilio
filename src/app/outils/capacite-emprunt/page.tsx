@@ -83,12 +83,12 @@ export default function CapaciteEmprunt() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Saisie */}
             <div
-              className="animate-fade-up stagger-2 rounded-2xl border p-6 shadow-sm"
+              className="atelier-workbench-panel animate-fade-up stagger-2 rounded-2xl border p-6 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
@@ -175,7 +175,7 @@ export default function CapaciteEmprunt() {
 
             {/* Résultats */}
             {!result && (
-              <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p style={{ color: "var(--muted)" }}>
                   {tauxValide
                     ? "Saisissez au moins un revenu pour afficher votre capacité d’emprunt."
@@ -185,7 +185,7 @@ export default function CapaciteEmprunt() {
             )}
 
             {result && result.capaciteNulle && (
-              <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div
                   className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold"
                   style={{ background: "#dc262620", color: "#dc2626" }}
@@ -205,7 +205,7 @@ export default function CapaciteEmprunt() {
 
             {result && !result.capaciteNulle && (
               <>
-                <div className="rounded-2xl border p-8 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-8 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
                     Capital empruntable sur {duree} ans
                   </p>
@@ -228,7 +228,7 @@ export default function CapaciteEmprunt() {
                 </div>
 
                 {/* Détail */}
-                <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                     Détail du calcul
                   </h2>
@@ -261,7 +261,7 @@ export default function CapaciteEmprunt() {
                 {(() => {
                   const ok = result.resteAVivre >= result.resteAVivreRepere;
                   return (
-                    <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-panel rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                         Reste à vivre
                       </h2>
@@ -287,7 +287,7 @@ export default function CapaciteEmprunt() {
                 })()}
 
                 {/* Sensibilité */}
-                <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                     Sensibilité : capital selon la durée et le taux
                   </h2>
@@ -484,7 +484,7 @@ export default function CapaciteEmprunt() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>Repères 2026</h3>
               <ul className="mt-2 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <li>Endettement max HCSF : 35 % (assurance comprise)</li>
@@ -561,7 +561,7 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function StatCard({ label, value, sub, primary }: { label: string; value: string; sub?: string; primary?: boolean }) {
   return (
-    <div className="rounded-2xl border p-5 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result rounded-2xl border p-5 text-center shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-sm" style={{ color: "var(--muted)" }}>{label}</p>
       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: primary ? "var(--primary)" : "var(--foreground)" }}>
         {value}

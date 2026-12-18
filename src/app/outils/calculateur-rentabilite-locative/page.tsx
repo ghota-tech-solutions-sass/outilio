@@ -82,12 +82,12 @@ export default function CalculateurRentabilite() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Acquisition */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Acquisition</h2>
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Acquisition</h2>
 
               {/* Prix d'achat avec slider + presets */}
               <div className="mt-4">
@@ -146,8 +146,8 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Revenus & charges */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Revenus & charges</h2>
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Revenus & charges</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <Field label="Loyer mensuel (€)" value={loyerMensuel} onChange={setLoyerMensuel} />
                 <Field label="Vacance locative (%)" value={vacanceLocative} onChange={setVacanceLocative} />
@@ -158,8 +158,8 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Credit */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Financement</h2>
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Financement</h2>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <Field label="Apport (€)" value={apport} onChange={setApport} />
                 <Field label="Taux crédit (%)" value={tauxCredit} onChange={setTauxCredit} />
@@ -183,8 +183,8 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Visualisation Donut + cartes contextuelles */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Visualisation</h2>
+            <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Visualisation</h2>
               <div className="mt-4 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
                 <div className="flex justify-center">
                   <DonutChart
@@ -195,7 +195,7 @@ export default function CalculateurRentabilite() {
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-3">
-                  <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                  <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Rentabilité brute
                     </p>
@@ -214,7 +214,7 @@ export default function CalculateurRentabilite() {
                       {result.rentaBrute >= 6 && "Excellent : bien au-dessus de la moyenne française."}
                     </p>
                   </div>
-                  <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                  <div className="atelier-workbench-result rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Cash-flow mensuel
                     </p>
@@ -238,8 +238,8 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Summary */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Bilan annuel</h2>
+            <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Bilan annuel</h2>
               <div className="mt-4 space-y-2 text-sm">
                 <Row label="Coût total acquisition" value={`${fmt(result.coutTotal)} €`} />
                 <Row label="Loyers annuels bruts" value={`${fmt(result.loyerAn)} €`} />
@@ -497,7 +497,7 @@ function Field({ label, value, onChange }: { label: string; value: string; onCha
 
 function StatCard({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</p>
       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color }}>{value}</p>
     </div>

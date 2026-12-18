@@ -124,31 +124,31 @@ export default function SimulateurPlusValueImmobiliere() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="pv-prixAchat" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;achat (&euro;)</label>
                   <input id="pv-prixAchat" type="number" value={prixAchat} onChange={(e) => setPrixAchat(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label htmlFor="pv-prixVente" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix de vente (&euro;)</label>
                   <input id="pv-prixVente" type="number" value={prixVente} onChange={(e) => setPrixVente(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label htmlFor="pv-anneeAchat" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année d&apos;achat</label>
                   <input id="pv-anneeAchat" type="number" value={anneeAchat} onChange={(e) => setAnneeAchat(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label htmlFor="pv-travaux" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant des travaux (&euro;)</label>
                   <input id="pv-travaux" type="number" value={travaux} onChange={(e) => setTravaux(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
 
@@ -182,19 +182,19 @@ export default function SimulateurPlusValueImmobiliere() {
                   {fraisMode === "pourcentage" ? (
                     <div>
                       <input type="number" aria-label="Frais d’acquisition (pourcentage)" value={fraisPourcentage} onChange={(e) => setFraisPourcentage(e.target.value)}
-                        className="w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                        className="w-full rounded-md border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>Défaut : 7,5% (frais de notaire estimées)</p>
                     </div>
                   ) : (
                     <input type="number" aria-label="Frais d’acquisition (euros)" value={fraisMontant} onChange={(e) => setFraisMontant(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                      className="w-full rounded-md border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   )}
                 </div>
               </div>
             </div>
 
             {/* Resultats principaux */}
-            <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Plus-value nette après impôt</p>
               <p className="mt-3 text-6xl font-bold" style={{
                 fontFamily: "var(--font-display)",
@@ -208,8 +208,8 @@ export default function SimulateurPlusValueImmobiliere() {
             </div>
 
             {/* Detail calcul */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
               <div className="mt-4 space-y-3">
                 {[
                   { label: "Plus-value brute", value: `${fmt(resultats.pvBrute)} \u20AC` },
@@ -228,8 +228,8 @@ export default function SimulateurPlusValueImmobiliere() {
             </div>
 
             {/* Impots */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Imposition</h2>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Imposition</h2>
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[
                   { label: "IR (19%)", value: fmt(resultats.ir), color: "#ea580c" },

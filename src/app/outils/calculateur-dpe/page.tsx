@@ -146,7 +146,7 @@ export default function CalculateurDPE() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
 
@@ -158,8 +158,8 @@ export default function CalculateurDPE() {
 
             {/* Inputs */}
             {mode === "manuel" ? (
-              <div className="animate-fade-up stagger-1 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+              <div className="atelier-workbench-panel animate-fade-up stagger-1 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                   Données du logement
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -172,8 +172,8 @@ export default function CalculateurDPE() {
                 </div>
               </div>
             ) : (
-              <div className="animate-fade-up stagger-1 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+              <div className="atelier-workbench-panel animate-fade-up stagger-1 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                   Caractéristiques du logement
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -202,8 +202,8 @@ export default function CalculateurDPE() {
             {!result && <p role="status" className="text-sm font-semibold" style={{ color: "var(--copper)" }}>Indiquez une surface supérieure à zéro{mode === "manuel" && " et une consommation annuelle positive ou nulle"} pour afficher l’estimation.</p>}
             {result && <>
             {/* DPE Gauge */}
-            <div className="animate-fade-up stagger-2 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result animate-fade-up stagger-2 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Étiquette énergie (DPE)
               </h2>
               <div className="mt-5 space-y-1.5">
@@ -250,8 +250,8 @@ export default function CalculateurDPE() {
             </div>
 
             {/* Detail summary */}
-            <div className="animate-fade-up stagger-4 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result animate-fade-up stagger-4 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Détail de l&apos;estimation
               </h2>
               <div className="mt-4 space-y-2 text-sm">
@@ -292,8 +292,8 @@ export default function CalculateurDPE() {
 
             </>}
             {/* Comparison table */}
-            <div className="animate-fade-up stagger-5 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+            <div className="atelier-workbench-result animate-fade-up stagger-5 rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>
                 Seuils réglementaires DPE
               </h2>
               <div className="mt-4 overflow-x-auto">
@@ -486,7 +486,7 @@ function SelectField({ label, value, onChange, options }: { label: string; value
 
 function StatCard({ label, value, color, large }: { label: string; value: string; color: string; large?: boolean }) {
   return (
-    <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</p>
       <p className={`mt-1 font-bold ${large ? "text-3xl" : "text-xl"}`} style={{ fontFamily: "var(--font-display)", color }}>
         {value}

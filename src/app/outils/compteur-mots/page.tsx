@@ -47,7 +47,7 @@ export default function CompteurMots() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -57,7 +57,7 @@ export default function CompteurMots() {
               <Stat label="Phrases" value={stats.sentences} />
             </div>
 
-            <div className="rounded-xl border p-6 shadow-sm" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+            <div className="atelier-workbench-panel rounded-xl border p-6 shadow-sm" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
               <label htmlFor="texte-a-compter" className="mb-2 block text-sm font-semibold">Texte à compter</label>
               <textarea id="texte-a-compter"
                 value={text}
@@ -97,7 +97,7 @@ export default function CompteurMots() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
@@ -236,7 +236,7 @@ export default function CompteurMots() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-xl border p-6 shadow-sm" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+            <div className="atelier-workbench-panel rounded-xl border p-6 shadow-sm" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
               <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>Limites courantes</h3>
               <ul className="mt-2 space-y-2 text-sm" style={{ color: "var(--muted)" }}>
                 <li>Twitter/X : 280 caractères</li>
@@ -256,7 +256,7 @@ export default function CompteurMots() {
 
 function Stat({ label, value, primary }: { label: string; value: number; primary?: boolean }) {
   return (
-    <div className="rounded-xl border p-4 text-center shadow-sm" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+    <div className="atelier-workbench-result rounded-xl border p-4 text-center shadow-sm" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
       <p className="text-2xl font-bold" style={{ color: primary ? "var(--primary)" : "var(--foreground)" }}>{value}</p>
       <p className="text-xs" style={{ color: "var(--muted)" }}>{label}</p>
     </div>

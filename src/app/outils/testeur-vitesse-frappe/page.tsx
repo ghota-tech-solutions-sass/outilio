@@ -279,15 +279,15 @@ export default function TesteurVitesseFrappe() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Duration selector */}
             <div
-              className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6"
+              className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
             >
               <h2
-                className="text-xs font-semibold uppercase tracking-[0.15em]"
+                className="text-xl leading-tight [font-family:var(--font-display)]"
                 style={{ color: "var(--accent)" }}
               >
                 Durée du test
@@ -318,7 +318,7 @@ export default function TesteurVitesseFrappe() {
               className="animate-fade-up stagger-2 grid grid-cols-3 gap-4"
             >
               <div
-                className="rounded-2xl border p-4 text-center"
+                className="atelier-workbench-result border p-4 text-center"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <p
@@ -335,7 +335,7 @@ export default function TesteurVitesseFrappe() {
                 </p>
               </div>
               <div
-                className="rounded-2xl border p-4 text-center"
+                className="atelier-workbench-result border p-4 text-center"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <p
@@ -352,7 +352,7 @@ export default function TesteurVitesseFrappe() {
                 </p>
               </div>
               <div
-                className="rounded-2xl border p-4 text-center"
+                className="atelier-workbench-result border p-4 text-center"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <p
@@ -372,11 +372,11 @@ export default function TesteurVitesseFrappe() {
 
             {/* Text to type */}
             <div
-              className="animate-fade-up stagger-3 rounded-2xl border p-6"
+              className="atelier-workbench-panel animate-fade-up stagger-3 border p-4 sm:p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
-                className="text-xs font-semibold uppercase tracking-[0.15em]"
+                className="text-xl leading-tight [font-family:var(--font-display)]"
                 style={{ color: "var(--accent)" }}
               >
                 Texte à recopier
@@ -398,11 +398,11 @@ export default function TesteurVitesseFrappe() {
             {/* Input area */}
             {gameState !== "finished" ? (
               <div
-                className="animate-fade-up stagger-4 rounded-2xl border p-6"
+                className="atelier-workbench-panel animate-fade-up stagger-4 border p-4 sm:p-6"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <h2
-                  className="text-xs font-semibold uppercase tracking-[0.15em]"
+                  className="text-xl leading-tight [font-family:var(--font-display)]"
                   style={{ color: "var(--accent)" }}
                 >
                   {gameState === "idle" ? "Commencez à taper pour lancer le chrono" : "Continuez à taper…"}
@@ -423,7 +423,7 @@ export default function TesteurVitesseFrappe() {
                   autoComplete="off"
                   autoCorrect="off"
                   autoCapitalize="off"
-                  className="mt-4 w-full resize-none rounded-xl border px-5 py-4 text-base leading-relaxed outline-none transition-all focus:ring-2"
+                  className="mt-4 w-full resize-none rounded-md border px-5 py-4 text-base leading-relaxed outline-none transition-all focus:ring-2"
                   style={{
                     borderColor: "var(--border)",
                     fontFamily: "'Courier New', Courier, monospace",
@@ -441,7 +441,7 @@ export default function TesteurVitesseFrappe() {
             ) : (
               /* Results */
               <div
-                className="animate-fade-up rounded-2xl border p-8"
+                className="atelier-workbench-result animate-fade-up border p-4 sm:p-8"
                 style={{ background: "var(--primary)", borderColor: "var(--primary)" }}
               >
                 <h2

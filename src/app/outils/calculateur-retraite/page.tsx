@@ -95,10 +95,10 @@ export default function CalculateurRetraite() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
                 <div>
                   <label htmlFor="calculateur-retraite-annee-naissance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de naissance</label>
@@ -134,7 +134,7 @@ export default function CalculateurRetraite() {
             {result && (
               <>
                 {/* Big result */}
-                <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Votre âge légal de départ</p>
                   <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                     {result.ageLegal} ans{result.ageMois > 0 && <span className="text-3xl"> et {result.ageMois} mois</span>}
@@ -154,8 +154,8 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Progress bar */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Progression trimestres</h2>
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Progression trimestres</h2>
                   <div className="mt-4">
                     <div className="flex justify-between text-sm" style={{ color: "var(--muted)" }}>
                       <span>{result.trimProjetes} projetés à l&apos;âge légal ({result.trimEstimes} à ce jour)</span>
@@ -182,8 +182,8 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Taux plein vs decote */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Taux plein vs décote</h2>
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Taux plein vs décote</h2>
                   <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     <p>
                       <strong style={{ color: "var(--foreground)" }}>Taux plein (50%)</strong> : vous percevez votre pension de base sans pénalité.
@@ -203,8 +203,8 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Agirc-Arrco */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Retraite complémentaire Agirc-Arrco</h2>
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Retraite complémentaire Agirc-Arrco</h2>
                   <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     <p>
                       En plus de la retraite de base (régime général), les salariés du secteur privé cotisent obligatoirement
@@ -224,8 +224,8 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Table reforme */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Réforme retraite 2023 (suspendue en 2026)</h2>
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Réforme retraite 2023 (suspendue en 2026)</h2>
                   <div className="mt-4 overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
@@ -306,7 +306,7 @@ export default function CalculateurRetraite() {
 
 function SmallStat({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+    <div className="atelier-workbench-result rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
       <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</p>
       <p className="mt-1 text-xl font-bold" style={{ fontFamily: "var(--font-display)", color: color || "var(--foreground)" }}>{value}</p>
     </div>

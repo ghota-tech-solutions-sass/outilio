@@ -167,16 +167,16 @@ export default function GenerateurMotDePasseWifi() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Configuration</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Configuration</h2>
               <div className="mt-4 space-y-4">
                 <div>
                   <label htmlFor="nom-du-reseau-ssid" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nom du réseau (SSID)</label>
                   <input id="nom-du-reseau-ssid" type="text" value={ssid} onChange={(e) => setSsid(e.target.value)} maxLength={32}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   <label className="mt-2 flex items-center gap-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
                     <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />
                     Réseau masqué (SSID non diffusé)
@@ -255,8 +255,8 @@ export default function GenerateurMotDePasseWifi() {
             </div>
 
             {needsPassword && password && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Mot de passe généré</h2>
+              <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Mot de passe généré</h2>
                 <div className="mt-4 flex items-center gap-3 rounded-xl p-4" style={{ background: "var(--surface-alt)" }}>
                   <code className="flex-1 text-lg font-bold break-all" style={{ fontFamily: "monospace", color: "var(--primary)" }}>{password}</code>
                   <button onClick={copyToClipboard}
@@ -272,8 +272,8 @@ export default function GenerateurMotDePasseWifi() {
               </div>
             )}
 
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>QR code Wi-Fi</h2>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>QR code Wi-Fi</h2>
               <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>Scannez ce QR code avec l&apos;appareil photo du téléphone pour vous connecter au réseau.</p>
               <div className="mt-4 flex justify-center rounded-xl p-6" style={{ background: "#fff" }}>
                 {!qrReady ? (

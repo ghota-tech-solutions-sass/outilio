@@ -44,11 +44,11 @@ export default function CalculateurPourboire() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="calculateur-pourboire-montant" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant de l&apos;addition (&euro;)</label>
@@ -86,7 +86,7 @@ export default function CalculateurPourboire() {
             </div>
 
             {/* Results */}
-            <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="grid grid-cols-1 gap-6 min-[380px]:grid-cols-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Pourboire total</p>
@@ -109,7 +109,7 @@ export default function CalculateurPourboire() {
             </div>
 
             {(p > 1 || arrondi) && (
-              <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Par personne ({p} {p > 1 ? "personnes" : "personne"})</p>
                 <div className="mt-4 grid grid-cols-1 gap-6 min-[380px]:grid-cols-2">
                   <div>
@@ -134,8 +134,8 @@ export default function CalculateurPourboire() {
             )}
 
             {/* Comparison table */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Comparaison des taux</h2>
+            <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Comparaison des taux</h2>
               <div className="mt-4 space-y-2">
                 {[5, 10, 15, 20, 25].map((pct) => {
                   const tip = m * (pct / 100);

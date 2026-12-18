@@ -276,7 +276,7 @@ export default function CompresseurVideo() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Drop zone */}
@@ -298,10 +298,10 @@ export default function CompresseurVideo() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir une vidéo à compresser"
-                className="rounded-2xl border-2 border-dashed px-4 py-9 sm:p-10 text-center cursor-pointer transition-all"
+                className="atelier-workbench-panel rounded-2xl border-2 border-dashed px-4 py-9 sm:p-10 text-center cursor-pointer transition-all"
                 style={{
                   borderColor: dragOver ? "var(--primary)" : "var(--border)",
-                  background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)",
+                  background: dragOver ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)",
                 }}
               >
                 <input
@@ -334,7 +334,7 @@ export default function CompresseurVideo() {
             {/* Video info */}
             {videoInfo && (
               <>
-                <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                     <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                       Vidéo source
@@ -395,7 +395,7 @@ export default function CompresseurVideo() {
 
                 {/* Settings */}
                 {!compressing && !result && (
-                  <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                       Qualité
                     </h3>
@@ -408,7 +408,7 @@ export default function CompresseurVideo() {
                           className="rounded-xl border p-3 text-left transition-all"
                           style={{
                             borderColor: quality === opt.key ? "var(--primary)" : "var(--border)",
-                            background: quality === opt.key ? "rgba(13,79,60,0.04)" : "transparent",
+                            background: quality === opt.key ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "transparent",
                           }}
                         >
                           <p className="text-sm font-semibold">{opt.label}</p>
@@ -430,7 +430,7 @@ export default function CompresseurVideo() {
                           className="rounded-xl border p-2.5 text-center text-sm font-semibold transition-all"
                           style={{
                             borderColor: effectiveResolution === opt.key ? "var(--primary)" : "var(--border)",
-                            background: effectiveResolution === opt.key ? "rgba(13,79,60,0.04)" : "transparent",
+                            background: effectiveResolution === opt.key ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "transparent",
                           }}
                         >
                           {opt.label}
@@ -453,7 +453,7 @@ export default function CompresseurVideo() {
 
                 {/* Progress */}
                 {compressing && (
-                  <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                         {status || "Compression en cours..."}
@@ -483,7 +483,7 @@ export default function CompresseurVideo() {
 
                 {/* Result */}
                 {result && (
-                  <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                       Résultat : MP4 H.264
                     </h3>
@@ -536,7 +536,7 @@ export default function CompresseurVideo() {
             )}
 
             {!videoInfo && !error && (
-              <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-4xl">🎥</p>
                 <p className="mt-3 text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>
                   Déposez une vidéo pour commencer
@@ -548,7 +548,7 @@ export default function CompresseurVideo() {
             )}
 
             {/* About */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>À propos du compresseur</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">FFmpeg WebAssembly</strong> : la vidéo est réencodée par FFmpeg (encodeur x264) directement dans votre navigateur. Le moteur (environ 30 Mo) est téléchargé une seule fois au premier usage.</p>
@@ -560,7 +560,7 @@ export default function CompresseurVideo() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment utiliser le compresseur vidéo en ligne
               </h2>
@@ -578,7 +578,7 @@ export default function CompresseurVideo() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
@@ -611,7 +611,7 @@ export default function CompresseurVideo() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Conseils</h3>
               <ul className="mt-3 space-y-2 text-xs" style={{ color: "var(--muted)" }}>
                 {[

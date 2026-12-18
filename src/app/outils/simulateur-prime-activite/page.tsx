@@ -175,11 +175,11 @@ export default function SimulateurPrimeActivite() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div>
                 <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Situation</label>
                 <div className="mt-2 flex flex-wrap gap-3">
@@ -207,7 +207,7 @@ export default function SimulateurPrimeActivite() {
                     {situation === "couple" ? "Vos revenus d'activité nets mensuels (€)" : "Revenus d'activité nets mensuels (€)"}
                   </label>
                   <input id="pa-revenus" type="number" min="0" value={revenus} onChange={(e) => setRevenus(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
                     Indiquez le « montant net social » de votre bulletin de paie.
                   </p>
@@ -216,13 +216,13 @@ export default function SimulateurPrimeActivite() {
                   <div>
                     <label htmlFor="pa-revenus-conjoint" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Revenus d&apos;activité nets du conjoint (€)</label>
                     <input id="pa-revenus-conjoint" type="number" min="0" value={revenusConjoint} onChange={(e) => setRevenusConjoint(e.target.value)}
-                      className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                      className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                 )}
                 <div>
                   <label htmlFor="pa-enfants" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre d&apos;enfants à charge</label>
                   <input id="pa-enfants" type="number" min="0" max="10" value={enfants} onChange={(e) => setEnfants(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                    className="mt-2 w-full rounded-md border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
 
@@ -282,7 +282,7 @@ export default function SimulateurPrimeActivite() {
                     <div>
                       <label htmlFor="pa-montant-al" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant mensuel de l&apos;aide (€, facultatif)</label>
                       <input id="pa-montant-al" type="number" min="0" value={montantAL} placeholder="Laisser vide si inconnu" onChange={(e) => setMontantAL(e.target.value)}
-                        className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                        className="mt-2 w-full rounded-md border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>L&apos;aide est retenue dans la limite du forfait logement ({fmt(resultats.forfaitBareme)} € pour votre foyer).</p>
                     </div>
                   )}
@@ -291,7 +291,7 @@ export default function SimulateurPrimeActivite() {
             </div>
 
             {/* Résultat principal */}
-            <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Prime d&apos;activité estimée</p>
               <p className="mt-3 text-6xl font-bold" style={{
                 fontFamily: "var(--font-display)",
@@ -320,8 +320,8 @@ export default function SimulateurPrimeActivite() {
             </div>
 
             {/* Détail du calcul */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Détail du calcul</h2>
               <div className="mt-4 space-y-3">
                 {[
                   { label: "Montant forfaitaire de base", value: `+ ${fmt(FORFAITAIRE_BASE)} €`, positive: true },

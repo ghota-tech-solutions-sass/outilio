@@ -221,13 +221,13 @@ export default function GenerateurRegex() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Pattern input */}
-            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Expression régulière</h2>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Expression régulière</h2>
                 <button onClick={loadExample} className="text-xs font-semibold px-3 py-1 rounded-lg transition-all hover:bg-[var(--surface-alt)]" style={{ color: "var(--primary)" }}>
                   Charger un exemple
                 </button>
@@ -238,7 +238,7 @@ export default function GenerateurRegex() {
                   type="text"
                   aria-label="Expression régulière" value={pattern}
                   onChange={(e) => setPattern(e.target.value)}
-                  className="min-w-0 flex-1 rounded-xl border px-4 py-3 text-sm"
+                  className="min-w-0 flex-1 rounded-md border px-4 py-3 text-sm"
                   style={{ borderColor: error ? "#dc2626" : "var(--border)", fontFamily: "monospace" }}
                   placeholder="Entrez votre regex..."
                 />
@@ -274,13 +274,13 @@ export default function GenerateurRegex() {
             </div>
 
             {/* Test string */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Texte de test</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Texte de test</h2>
               <textarea
                 aria-label="Texte de test" value={testString}
                 onChange={(e) => setTestString(e.target.value)}
                 rows={6}
-                className="mt-4 w-full rounded-xl border px-4 py-3 text-sm"
+                className="mt-4 w-full rounded-md border px-4 py-3 text-sm"
                 style={{ borderColor: "var(--border)", fontFamily: "monospace", resize: "vertical" }}
                 placeholder="Collez votre texte de test ici..."
               />
@@ -297,9 +297,9 @@ export default function GenerateurRegex() {
 
             {/* Highlighted result */}
             {highlightedText && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+                  <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>
                     Résultat : {matches.length}{truncated ? "+" : ""} correspondance{matches.length > 1 ? "s" : ""}
                   </h2>
                 </div>
@@ -316,14 +316,14 @@ export default function GenerateurRegex() {
 
             {/* Match détails */}
             {matches.length > 0 && (
-              <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-result border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="px-5 py-3 border-b" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
+                  <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>
                     Détails des correspondances
                   </h2>
                 </div>
                 <div className="overflow-x-auto max-h-[400px] overflow-y-auto">
-                  <table className="w-full">
+                  <table className="w-full tabular-nums">
                     <thead>
                       <tr style={{ background: "var(--surface-alt)" }}>
                         <th className="px-4 py-2 text-left text-xs font-semibold" style={{ color: "var(--muted)" }}>#</th>
@@ -360,8 +360,8 @@ export default function GenerateurRegex() {
 
             {/* Copy buttons */}
             {pattern && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Exporter</h2>
+              <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Exporter</h2>
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
                   <button
                     onClick={() => copyRegex("js")}
@@ -389,8 +389,8 @@ export default function GenerateurRegex() {
             )}
 
             {/* Common patterns library */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Bibliothèque de patterns</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Bibliothèque de patterns</h2>
               <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
                 {COMMON_PATTERNS.map((p) => (
                   <button

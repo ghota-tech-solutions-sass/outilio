@@ -163,12 +163,12 @@ export default function GenerateurRobotsTxt() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Presets */}
-            <div className="tool-panel">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Préréglages rapides</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Préréglages rapides</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {presets.map((p) => (
                   <button key={p.name} onClick={p.apply}
@@ -196,9 +196,9 @@ export default function GenerateurRobotsTxt() {
 
             {/* Rules */}
             {rules.map((rule) => (
-              <div key={rule.id} className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div key={rule.id} className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Règle</h2>
+                  <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Règle</h2>
                   {rules.length > 1 && (
                     <button onClick={() => removeRule(rule.id)} className="text-xs font-semibold transition-all hover:opacity-70" style={{ color: "var(--muted)" }}>
                       Supprimer
@@ -209,7 +209,7 @@ export default function GenerateurRobotsTxt() {
                   <div>
                     <label htmlFor={`agent-${rule.id}`} className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>User-agent</label>
                     <input id={`agent-${rule.id}`} type="text" list="user-agents" value={rule.userAgent} onChange={(e) => updateUserAgent(rule.id, e.target.value)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-bold" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm font-bold" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
                       placeholder="* (tous les robots)" />
                   </div>
 
@@ -265,28 +265,28 @@ export default function GenerateurRobotsTxt() {
             </button>
 
             {/* Global settings */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres globaux</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Paramètres globaux</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="url-du-sitemap" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>URL du Sitemap</label>
                   <input id="url-du-sitemap" type="url" value={sitemapUrl} onChange={(e) => setSitemapUrl(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-sm" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
                     placeholder="https://example.com/sitemap.xml" />
                 </div>
                 <div>
                   <label htmlFor="crawl-delay-secondes-optionnel" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Crawl-delay (secondes, optionnel)</label>
                   <input id="crawl-delay-secondes-optionnel" type="number" min="0" value={crawlDelay} onChange={(e) => setCrawlDelay(e.target.value)}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }}
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }}
                     placeholder="10" />
                 </div>
               </div>
             </div>
 
             {/* Output */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Fichier robots.txt</h2>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Fichier robots.txt</h2>
                 <button onClick={copyToClipboard}
                   className="rounded-lg px-4 py-1.5 text-xs font-semibold text-white transition-all hover:opacity-90"
                   style={{ background: copied ? "var(--accent)" : "var(--primary)" }}>

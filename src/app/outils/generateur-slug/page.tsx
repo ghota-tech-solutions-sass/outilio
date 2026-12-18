@@ -70,16 +70,16 @@ export default function GenerateurSlug() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="tool-panel">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Texte source</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Texte source</h2>
               <textarea
                 aria-label="Texte source" value={input}
                 onChange={(e) => setInput(e.target.value)}
                 rows={4}
-                className="mt-4 w-full rounded-xl border px-4 py-3 text-sm leading-relaxed"
+                className="mt-4 w-full rounded-md border px-4 py-3 text-sm leading-relaxed"
                 style={{ borderColor: "var(--border)", resize: "vertical" }}
                 placeholder="Collez votre titre ou texte ici..."
               />
@@ -101,10 +101,10 @@ export default function GenerateurSlug() {
             </div>
 
             {/* Result */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Slug généré</h2>
-              <div className="mt-4 flex items-center gap-3 rounded-xl p-4" style={{ background: "var(--surface-alt)" }}>
-                <code className="flex-1 text-lg font-bold break-all" style={{ fontFamily: "monospace", color: "var(--primary)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Slug généré</h2>
+              <div className="mt-4 flex flex-wrap items-center gap-3 rounded-md border-l-4 border-[var(--copper)] p-4" style={{ background: "var(--surface-alt)" }}>
+                <code className="min-w-0 flex-1 text-lg font-bold break-all" style={{ fontFamily: "monospace", color: "var(--primary)" }}>
                   {slug || "(vide)"}
                 </code>
                 <button disabled={!slug} onClick={copyToClipboard}
@@ -120,8 +120,8 @@ export default function GenerateurSlug() {
             </div>
 
             {/* URL Preview */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Aperçu URL</h2>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Aperçu URL</h2>
               <div className="mt-4 rounded-xl p-4" style={{ background: "var(--surface-alt)" }}>
                 <p className="text-sm break-all" style={{ fontFamily: "monospace" }}>
                   <span style={{ color: "var(--muted)" }}>https://monsite.fr/blog/</span>
@@ -131,8 +131,8 @@ export default function GenerateurSlug() {
             </div>
 
             {/* Examples */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Exemples</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Exemples</h2>
               <div className="mt-4 space-y-3">
                 {examples.map((ex, i) => (
                   <div key={i} className="rounded-xl p-3" style={{ background: "var(--surface-alt)" }}>

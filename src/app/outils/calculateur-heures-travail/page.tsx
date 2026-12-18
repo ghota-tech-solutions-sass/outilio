@@ -76,12 +76,12 @@ export default function CalculateurHeuresTravail() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Contract hours */}
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Contrat</h2>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Contrat</h2>
               <div className="mt-4">
                 <label htmlFor="calculateur-heures-travail-weeklyContract" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Heures hebdomadaires contractuelles</label>
                 <input id="calculateur-heures-travail-weeklyContract" type="number" value={weeklyContract} onChange={(e) => setWeeklyContract(e.target.value)} min="0" step="0.5"
@@ -90,8 +90,8 @@ export default function CalculateurHeuresTravail() {
             </div>
 
             {/* Weekly entries */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Horaires de la semaine</h2>
+            <div className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Horaires de la semaine</h2>
               <div className="mt-4 space-y-3">
                 <div aria-hidden="true" className="hidden gap-2 text-[11px] font-semibold uppercase tracking-wider sm:grid sm:grid-cols-[90px_1fr_1fr_72px_64px]" style={{ color: "var(--paper-muted)" }}>
                   <span>Jour</span><span>Début</span><span>Fin</span><span>Pause (min)</span><span className="text-right">Total</span>
@@ -121,8 +121,8 @@ export default function CalculateurHeuresTravail() {
             </div>
 
             {/* Results */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Récapitulatif</h2>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Récapitulatif</h2>
               <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <ResultBox label="Total travaillé" value={formatHours(results.totalMinutes)} primary />
                 <ResultBox label="Au-delà du contrat" value={results.contractMinutes === null ? "—" : formatHours(results.overtime)} accent={results.overtime > 0} />
@@ -132,7 +132,7 @@ export default function CalculateurHeuresTravail() {
               <div className="mt-4 rounded-xl p-4" style={{ background: "var(--surface-alt)" }}>
                 <div className="flex items-center justify-between text-sm">
                   <span style={{ color: "var(--muted)" }}>{results.contractMinutes === null ? "Indiquez les heures du contrat." : `Contrat : ${weeklyContract} h / semaine`}</span>
-                  <span className="font-bold" style={{ color: results.overtime > 0 ? "var(--accent)" : "var(--primary)" }}>
+                  <span className="font-bold" style={{ color: results.overtime > 0 ? "var(--accent)" : "#0d4f3c" }}>
                     {results.contractMinutes === null ? "—" : results.overtime > 0
                       ? `+${formatHours(results.overtime)} au-delà du contrat`
                       : results.totalMinutes < results.contractMinutes

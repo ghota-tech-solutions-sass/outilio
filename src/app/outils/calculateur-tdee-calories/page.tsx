@@ -79,11 +79,11 @@ export default function CalculateurTDEE() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+            <div className="atelier-workbench-panel rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="calculateur-tdee-calories-age" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Âge (ans)</label>
@@ -156,7 +156,7 @@ export default function CalculateurTDEE() {
             {/* Results */}
             {results && !results.horsAge && !results.horsBornes && (
               <>
-                <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Votre TDEE</p>
                   <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                     {fmt(results.tdee)}
@@ -165,22 +165,22 @@ export default function CalculateurTDEE() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Métabolisme de base</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(results.bmr)}</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>kcal</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Maintien</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#16a34a" }}>{fmt(results.tdee)}</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>kcal</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Perte de poids</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#f59e0b" }}>{results.perteAffichee ? fmt(results.perte) : "\u2014"}</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>{results.perteAffichee ? <>kcal (-{fmt(results.deficit)})</> : "non proposé"}</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prise de masse</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "#3b82f6" }}>{fmt(results.prise)}</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>kcal (+500)</p>
@@ -213,8 +213,8 @@ export default function CalculateurTDEE() {
                 )}
 
                 {/* Macros */}
-                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Exemple de répartition dans les repères ANSES (maintien)</h2>
+                <div className="atelier-workbench-result rounded-[7px] border border-[var(--paper-line)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Exemple de répartition dans les repères ANSES (maintien)</h2>
                   <div className="mt-4 grid grid-cols-3 gap-4">
                     <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-alt)" }}>
                       <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Protéines ({pct(results.proteines * 4, results.tdee)} %)</p>

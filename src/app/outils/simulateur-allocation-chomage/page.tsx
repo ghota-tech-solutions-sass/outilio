@@ -111,12 +111,12 @@ export default function SimulateurAllocationChomage() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
             <div
-              className="tool-panel"
+              className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
             >
               <div className="space-y-4">
                 <div>
@@ -131,7 +131,7 @@ export default function SimulateurAllocationChomage() {
                       type="number"
                       value={salaire}
                       onChange={(e) => setSalaire(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
+                      className="w-full rounded-md border px-4 py-4 text-2xl font-bold tracking-tight"
                       style={{
                         borderColor: "var(--border)",
                         fontFamily: "var(--font-display)",
@@ -160,7 +160,7 @@ export default function SimulateurAllocationChomage() {
                       max="36"
                       value={moisTravailles}
                       onChange={(e) => setMoisTravailles(e.target.value)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     />
                   </div>
@@ -177,7 +177,7 @@ export default function SimulateurAllocationChomage() {
                       max="67"
                       value={age}
                       onChange={(e) => setAge(e.target.value)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     />
                   </div>
@@ -193,7 +193,7 @@ export default function SimulateurAllocationChomage() {
                   <select id="allocation-chomage-motif"
                     value={motif}
                     onChange={(e) => setMotif(e.target.value as MotifFin)}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-sm font-semibold"
                     style={{ borderColor: "var(--border)" }}
                   >
                     {MOTIFS.map((m) => (
@@ -209,7 +209,7 @@ export default function SimulateurAllocationChomage() {
             {/* Eligibility warning */}
             {!eligible && (
               <div
-                className="rounded-2xl border p-6 text-center"
+                className="atelier-workbench-result border p-4 sm:p-6 text-center"
                 style={{
                   background: "var(--surface)",
                   borderColor: "var(--border)",
@@ -250,7 +250,7 @@ export default function SimulateurAllocationChomage() {
 
                 {/* Total */}
                 <div
-                  className="rounded-2xl border p-6 text-center"
+                  className="atelier-workbench-result border p-4 sm:p-6 text-center"
                   style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                 >
                   <p
@@ -275,17 +275,17 @@ export default function SimulateurAllocationChomage() {
 
                 {/* Detail du calcul */}
                 <div
-                  className="rounded-2xl border p-6"
+                  className="atelier-workbench-result border p-4 sm:p-6"
                   style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                 >
                   <h2
-                    className="text-xs font-semibold uppercase tracking-[0.15em]"
+                    className="text-xl leading-tight [font-family:var(--font-display)]"
                     style={{ color: "var(--accent)" }}
                   >
                     Détail du calcul
                   </h2>
                   <div className="mt-4 overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <table className="w-full text-sm tabular-nums">
                       <tbody>
                         <tr className="border-t" style={{ borderColor: "var(--surface-alt)" }}>
                           <td className="py-3" style={{ color: "var(--muted)" }}>

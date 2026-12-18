@@ -88,10 +88,10 @@ export default function CalculateurGrossesse() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <label htmlFor="calculateur-grossesse-lmp" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Date des dernières règles</label>
               <input id="calculateur-grossesse-lmp" type="date" value={lmp} onChange={(e) => setLmp(e.target.value)}
                 className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
@@ -116,7 +116,7 @@ export default function CalculateurGrossesse() {
             {ready && !ddrFuture && (
             <>
             {/* Results */}
-            <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Date prévue d&apos;accouchement</p>
               <p className="mt-3 text-4xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                 {formatDate(dueDate)}
@@ -130,7 +130,7 @@ export default function CalculateurGrossesse() {
             </div>
 
             {/* Progress */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
                   <p className="text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
@@ -145,7 +145,7 @@ export default function CalculateurGrossesse() {
                   <p className="mt-1 text-xs font-medium" style={{ color: "var(--muted)" }}>Trimestre</p>
                 </div>
                 <div>
-                  <p className="text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: daysRemaining < 0 ? "#dc2626" : "var(--primary)" }}>
+                  <p className="text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: daysRemaining < 0 ? "#dc2626" : "#0d4f3c" }}>
                     {Math.max(0, daysRemaining)}
                   </p>
                   <p className="mt-1 text-xs font-medium" style={{ color: "var(--muted)" }}>Jours avant la date prévue (40 SA)</p>
@@ -165,8 +165,8 @@ export default function CalculateurGrossesse() {
             </div>
 
             {/* Milestones */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Étapes clés</h2>
+            <div className="atelier-workbench-result rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Étapes clés</h2>
               <div className="mt-4 space-y-3">
                 {MILESTONES.map((m) => {
                   const mDate = addDays(lmpDate, m.week * 7);
@@ -174,7 +174,7 @@ export default function CalculateurGrossesse() {
                   return (
                     <div key={m.week} className="flex items-center gap-3">
                       <div className="h-3 w-3 rounded-full" style={{ background: passed ? "var(--primary)" : "var(--border)" }} />
-                      <span className="w-16 text-sm font-bold" style={{ color: passed ? "var(--primary)" : "var(--muted)" }}>SA {m.week}</span>
+                      <span className="w-16 text-sm font-bold" style={{ color: passed ? "#0d4f3c" : "var(--muted)" }}>SA {m.week}</span>
                       <span className="text-sm" style={{ color: passed ? "var(--foreground)" : "var(--muted)" }}>{m.label}</span>
                       <span className="ml-auto text-xs" style={{ color: "var(--muted)" }}>{mDate.toLocaleDateString("fr-FR")}</span>
                     </div>

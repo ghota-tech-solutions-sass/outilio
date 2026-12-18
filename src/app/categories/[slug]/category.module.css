@@ -1,0 +1,54 @@
+/* The public category index extends the Atelier directory into its field guide. */
+.breadcrumb ol,
+.breadcrumb li,
+.jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.breadcrumb ol { gap: 0 .45rem; padding-block: .4rem; }
+.breadcrumb li { gap: .45rem; min-width: 0; }
+.breadcrumb { font-size: .8125rem; color: var(--paper-muted); }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.breadcrumb [aria-current] { color: var(--ink); font-weight: 600; }
+.breadcrumb a:hover, .jump a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.jump {
+  gap: 0 clamp(.8rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--paper-line);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .2rem; }
+.breadcrumb a:focus-visible, .jump a:focus-visible, .related a:focus-visible, .target:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+.target { scroll-margin-block-start: 6rem; }
+.band { background: var(--paper); color: var(--ink); border-top: 1px solid var(--paper-line); }
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+}
+.kicker { margin-bottom: .65rem; color: var(--copper); font: 600 .75rem/1.5 ui-monospace, monospace; letter-spacing: .075em; text-transform: uppercase; }
+.spread h2 { font: 400 clamp(1.7rem, 3vw, 2.65rem)/1.14 var(--font-display), Georgia, serif; letter-spacing: -.025em; overflow-wrap: break-word; }
+.uses li { display: grid; grid-template-columns: 2ch 1fr; gap: 1rem; padding-block: .8rem; border-top: 1px solid var(--paper-line); font-size: 1rem; line-height: 1.5; }
+.uses li:first-child, .questions > div:first-child { border-top-color: var(--ink-alt); }
+.uses li > span, .count { color: var(--copper); font: 600 .8rem/1.5 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.uses li > span { padding-top: .2em; }
+.prose, .questions { max-width: 68ch; }
+.prose p, .questions p { font-size: 1rem; line-height: 1.75; overflow-wrap: break-word; }
+.prose p + p { margin-top: 1rem; }
+.questions > div { border-top: 1px solid var(--paper-line); padding-block: 1rem; }
+.questions h3 { font-weight: 650; font-size: 1.075rem; line-height: 1.4; }
+.questions p { margin-top: .5rem; color: var(--paper-muted); }
+.related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.7rem; }
+.related a { min-height: 3rem; padding-block: .65rem; display: grid; align-items: center; grid-template-columns: 1fr auto auto; gap: .6rem; border-top: 1px solid var(--paper-line); font-size: .93rem; line-height: 1.35; }
+.related a:hover > :first-child { text-decoration: underline; text-underline-offset: .2em; }
+.related [aria-hidden] { color: var(--copper); }
+@media (max-width: 700px) {
+  .spread { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .related { grid-template-columns: minmax(0, 1fr); }
+}

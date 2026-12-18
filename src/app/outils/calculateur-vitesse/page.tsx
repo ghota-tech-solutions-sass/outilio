@@ -130,11 +130,11 @@ export default function CalculateurVitesse() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Mode selector */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Je cherche</h2>
               <div className="mt-4 grid grid-cols-3 gap-3">
                 {modes.map((m) => (
@@ -153,7 +153,7 @@ export default function CalculateurVitesse() {
             </div>
 
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Valeurs connues</h2>
               <div className="mt-4 space-y-4">
                 {mode !== "distance" && (
@@ -214,7 +214,7 @@ export default function CalculateurVitesse() {
             </div>
 
             {!result && (
-              <div className="rounded-2xl border p-5 text-sm" style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--muted)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-5 text-sm" style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--muted)" }}>
                 Saisissez deux valeurs strictement positives pour obtenir le résultat (une durée ou une vitesse nulle ne permet pas de calcul).
               </div>
             )}
@@ -222,21 +222,21 @@ export default function CalculateurVitesse() {
             {result && (
               <>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: mode === "speed" ? "var(--primary)" : "var(--surface)", borderColor: "var(--border)", color: mode === "speed" ? "#fff" : "inherit" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5 text-center" style={{ background: mode === "speed" ? "var(--primary)" : "var(--surface)", borderColor: "var(--border)", color: mode === "speed" ? "#fff" : "inherit" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ opacity: mode === "speed" ? 0.8 : 1, color: mode === "speed" ? undefined : "var(--muted)" }}>Vitesse</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(result.speed.kmh)} km/h</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: mode === "distance" ? "var(--primary)" : "var(--surface)", borderColor: "var(--border)", color: mode === "distance" ? "#fff" : "inherit" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5 text-center" style={{ background: mode === "distance" ? "var(--primary)" : "var(--surface)", borderColor: "var(--border)", color: mode === "distance" ? "#fff" : "inherit" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ opacity: mode === "distance" ? 0.8 : 1, color: mode === "distance" ? undefined : "var(--muted)" }}>Distance</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(result.distance.km)} km</p>
                   </div>
-                  <div className="rounded-2xl border p-5 text-center" style={{ background: mode === "time" ? "var(--primary)" : "var(--surface)", borderColor: "var(--border)", color: mode === "time" ? "#fff" : "inherit" }}>
+                  <div className="atelier-workbench-panel rounded-2xl border p-5 text-center" style={{ background: mode === "time" ? "var(--primary)" : "var(--surface)", borderColor: "var(--border)", color: mode === "time" ? "#fff" : "inherit" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ opacity: mode === "time" ? 0.8 : 1, color: mode === "time" ? undefined : "var(--muted)" }}>Temps</p>
                     <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{result.time.formatted}</p>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Conversions détaillées</h2>
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
@@ -283,7 +283,7 @@ export default function CalculateurVitesse() {
               </>
             )}
 
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Formule vitesse / distance / temps</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">Vitesse</strong> = Distance / Temps</p>
@@ -294,7 +294,7 @@ export default function CalculateurVitesse() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment utiliser le calculateur de vitesse
               </h2>
@@ -310,7 +310,7 @@ export default function CalculateurVitesse() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
@@ -331,7 +331,7 @@ export default function CalculateurVitesse() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Vitesses de référence</h3>
               <div className="mt-3 space-y-2">
                 {[

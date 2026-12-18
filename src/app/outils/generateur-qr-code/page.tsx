@@ -179,11 +179,11 @@ export default function GenerateurQRCode() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             <div
-              className="rounded-xl border p-6 shadow-sm"
+              className="atelier-workbench-panel border p-4 sm:p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <div className="flex flex-wrap items-center gap-2">
@@ -399,7 +399,7 @@ export default function GenerateurQRCode() {
             </div>
 
             <div
-              className="flex flex-col items-center rounded-xl border p-8 shadow-sm"
+              className="atelier-workbench-result flex flex-col items-center border p-4 sm:p-8"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <canvas

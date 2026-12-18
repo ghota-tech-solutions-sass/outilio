@@ -188,17 +188,17 @@ export default function GenerateurTexteStylise() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Input */}
-            <div className="tool-panel">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Votre texte</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Votre texte</h2>
               <textarea
                 aria-label="Texte à styliser" value={text}
                 onChange={(e) => setText(e.target.value)}
                 rows={3}
-                className="mt-4 w-full resize-none rounded-xl border px-4 py-3 text-lg font-bold"
+                className="mt-4 w-full resize-none rounded-md border px-4 py-3 text-lg font-bold"
                 style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}
                 placeholder="Tapez votre texte ici..."
               />
@@ -207,7 +207,7 @@ export default function GenerateurTexteStylise() {
             {/* Results */}
             <div className="space-y-3">
               {results.map((style, i) => (
-                <div key={i} className="group flex items-center gap-4 rounded-2xl border p-4 transition-all hover:shadow-md"
+                <div key={i} className="atelier-workbench-result group flex items-center gap-4 border p-4 transition-all hover:shadow-md"
                   style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{style.label}</p>

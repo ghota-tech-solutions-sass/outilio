@@ -215,59 +215,59 @@ export default function GenerateurSignatureEmail() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Form */}
-            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Informations</h2>
+            <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Informations</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="nom-complet" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nom complet</label>
                   <input id="nom-complet" type="text" value={nom} onChange={(e) => setNom(e.target.value)}
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
                   <label htmlFor="titre-poste" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Titre / Poste</label>
                   <input id="titre-poste" type="text" value={titre} onChange={(e) => setTitre(e.target.value)}
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
                   <label htmlFor="entreprise" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Entreprise</label>
                   <input id="entreprise" type="text" value={entreprise} onChange={(e) => setEntreprise(e.target.value)}
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
                   <label htmlFor="telephone" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Téléphone</label>
                   <input id="telephone" type="text" value={telephone} onChange={(e) => setTelephone(e.target.value)}
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
                   <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Email</label>
                   <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
                   <label htmlFor="site-web" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Site web</label>
                   <input id="site-web" type="url" value={site} onChange={(e) => setSite(e.target.value)}
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
                   <label htmlFor="linkedin-url" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>LinkedIn (URL)</label>
                   <input id="linkedin-url" type="url" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} placeholder="https://linkedin.com/in/..."
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
                   <label htmlFor="twitter-x-url" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Twitter / X (URL)</label>
                   <input id="twitter-x-url" type="url" value={twitter} onChange={(e) => setTwitter(e.target.value)} placeholder="https://x.com/..."
-                    className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
+                    className="mt-1 w-full rounded-md border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
               </div>
             </div>
 
             {/* Style */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Style</h2>
+            <div className="atelier-workbench-panel border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Style</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {TEMPLATES.map((t) => (
                   <button key={t.id} aria-pressed={template === t.id} onClick={() => setTemplate(t.id)}
@@ -289,9 +289,9 @@ export default function GenerateurSignatureEmail() {
             </div>
 
             {/* Preview */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Aperçu</h2>
+                <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Aperçu</h2>
                 <div className="flex flex-wrap gap-2">
                   <button onClick={handleCopyRich}
                     className="rounded-full px-4 py-1.5 text-xs font-semibold text-white transition-all"
@@ -317,8 +317,8 @@ export default function GenerateurSignatureEmail() {
             </div>
 
             {/* HTML Code */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Code HTML</h2>
+            <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <h2 className="text-xl leading-tight [font-family:var(--font-display)]" style={{ color: "var(--accent)" }}>Code HTML</h2>
               <pre className="mt-4 overflow-x-auto rounded-xl p-4 text-xs" style={{ background: "var(--surface-alt)" }}>
                 <code>{signatureHTML}</code>
               </pre>

@@ -1,0 +1,45 @@
+/*
+ * Opt-in for the interactive work surface only. Do not opt printed documents,
+ * generated artwork or image/video canvases in. Cards keep their own foreground
+ * and background, including semantic result colours and dark surfaces.
+ */
+@media screen {
+  .atelier-workbench {
+    --primary: var(--ink-alt);
+    --primary-light: #366370;
+    --accent: var(--copper);
+    --accent-light: var(--apricot);
+    --surface: #fffef9;
+    --surface-alt: var(--paper);
+    --muted: var(--paper-muted);
+    --border: var(--paper-line);
+    --foreground: var(--ink);
+  }
+
+  .atelier-workbench .atelier-workbench-panel,
+  .atelier-workbench .atelier-workbench-result {
+    min-inline-size: 0;
+    border-radius: .55rem;
+  }
+
+  .atelier-workbench .atelier-workbench-panel {
+    box-shadow: inset 0 3px 0 var(--ink-alt);
+  }
+
+  .atelier-workbench .atelier-workbench-result {
+    box-shadow: inset 0 3px 0 var(--copper);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Input boundaries need more contrast than the dividers between panels.
+     Explicit error colours, color pickers and media controls keep their own ink. */
+  .atelier-workbench :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"], [type="button"], [type="submit"]), select, textarea) {
+    --border: #798780;
+  }
+
+  .atelier-workbench :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fffef9;
+  }
+}

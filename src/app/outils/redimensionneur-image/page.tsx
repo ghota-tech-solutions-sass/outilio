@@ -164,7 +164,7 @@ export default function RedimensionneurImage() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
 
@@ -183,7 +183,7 @@ export default function RedimensionneurImage() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir une image à redimensionner"
-                className="cursor-pointer rounded-2xl border-2 border-dashed p-16 text-center transition-all"
+                className="atelier-workbench-panel cursor-pointer border-2 border-dashed px-4 py-8 sm:p-16 text-center transition-all"
                 style={{
                   borderColor: dragging ? "var(--primary)" : "var(--border)",
                   background: dragging ? "rgba(13,79,60,0.04)" : "var(--surface)",
@@ -213,7 +213,7 @@ export default function RedimensionneurImage() {
             {originalFile && (
               <>
                 {/* Controls */}
-                <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
+                <div className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-display)" }}>Dimensions</h2>
                     <button onClick={() => { setOriginalFile(null); setPreviewURL(""); setError(""); imgRef.current = null; }}
@@ -249,7 +249,7 @@ export default function RedimensionneurImage() {
                           <label htmlFor="resize-width" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Largeur (px)</label>
                           <input id="resize-width" type="number" min="1" max="10000" value={targetW}
                             onChange={(e) => updateWidth(Number(e.target.value))}
-                            className="mt-1 w-full rounded-xl border px-4 py-3 text-lg font-bold"
+                            className="mt-1 w-full rounded-md border px-4 py-3 text-lg font-bold"
                             style={{ borderColor: "var(--border)" }} />
                         </div>
                         <button onClick={() => setLockRatio(!lockRatio)}
@@ -268,7 +268,7 @@ export default function RedimensionneurImage() {
                           <label htmlFor="resize-height" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Hauteur (px)</label>
                           <input id="resize-height" type="number" min="1" max="10000" value={targetH}
                             onChange={(e) => updateHeight(Number(e.target.value))}
-                            className="mt-1 w-full rounded-xl border px-4 py-3 text-lg font-bold"
+                            className="mt-1 w-full rounded-md border px-4 py-3 text-lg font-bold"
                             style={{ borderColor: "var(--border)" }} />
                         </div>
                       </div>
@@ -308,12 +308,12 @@ export default function RedimensionneurImage() {
 
                 {/* Stats */}
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Original</p>
                     <p className="mt-1 text-lg font-bold" style={{ fontFamily: "var(--font-display)" }}>{origW} x {origH}</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>{formatSize(originalFile.size)}</p>
                   </div>
-                  <div className="rounded-2xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="atelier-workbench-result border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                     <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Redimensionné</p>
                     <p className="mt-1 text-lg font-bold" style={{ color: "var(--primary)", fontFamily: "var(--font-display)" }}>{targetW} x {targetH}</p>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>{formatSize(resultSize)}</p>
@@ -321,7 +321,7 @@ export default function RedimensionneurImage() {
                 </div>
 
                 {/* Preview */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-result border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-4" style={{ color: "var(--muted)" }}>Aperçu</p>
                   <div className="flex justify-center rounded-xl overflow-hidden border p-4" style={{ borderColor: "var(--border)", background: "repeating-conic-gradient(#e8e8e8 0% 25%, transparent 0% 50%) 0 0 / 20px 20px" }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}

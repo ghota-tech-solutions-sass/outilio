@@ -71,11 +71,11 @@ export default function ConvertisseurTemperature() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Input */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex flex-wrap gap-2 mb-4">
                 {UNITS.map((u) => (
                   <button key={u.id} aria-pressed={source === u.id} onClick={() => setSource(u.id)}
@@ -98,7 +98,7 @@ export default function ConvertisseurTemperature() {
             {/* Results */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Températures converties">
               {results.map((r) => (
-                <div key={r.id} className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: r.id === source ? "var(--primary)" : "var(--border)" }}>
+                <div key={r.id} className="atelier-workbench-result rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: r.id === source ? "var(--primary)" : "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: r.id === source ? "var(--primary)" : "var(--accent)" }}>{r.label}</p>
                   <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: r.id === source ? "var(--primary)" : "var(--foreground)" }}>
                     {hasInput && !belowAbsoluteZero ? fmt(r.value) : "—"}
@@ -109,7 +109,7 @@ export default function ConvertisseurTemperature() {
             </div>
 
             {/* Visual thermometer */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Thermomètre</h2>
               <div className="mt-6 flex items-end gap-4">
                 <div className="flex flex-col items-center">
@@ -131,7 +131,7 @@ export default function ConvertisseurTemperature() {
             </div>
 
             {/* Reference temperatures */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Températures de référence</h2>
               <div className="mt-4 space-y-2">
                 {REFERENCES.map((ref) => (
@@ -147,7 +147,7 @@ export default function ConvertisseurTemperature() {
               </div>
             </div>
 
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Formules de conversion</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">°C &rarr; °F</strong> : °F = °C &times; 9/5 + 32</p>
@@ -180,7 +180,7 @@ export default function ConvertisseurTemperature() {
             />
 
             <section
-              className="rounded-xl border p-6 md:p-8 shadow-sm"
+              className="atelier-workbench-panel rounded-xl border p-6 md:p-8 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2

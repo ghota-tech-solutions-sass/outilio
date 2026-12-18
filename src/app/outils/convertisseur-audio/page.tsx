@@ -359,7 +359,7 @@ export default function ConvertisseurAudio() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Drop zone */}
@@ -381,10 +381,10 @@ export default function ConvertisseurAudio() {
                 role="button"
                 tabIndex={0}
                 aria-label="Choisir un fichier audio à convertir"
-                className="animate-fade-up stagger-3 rounded-2xl border-2 border-dashed px-4 py-9 sm:p-10 text-center cursor-pointer transition-all"
+                className="atelier-workbench-panel animate-fade-up stagger-3 rounded-2xl border-2 border-dashed px-4 py-9 sm:p-10 text-center cursor-pointer transition-all"
                 style={{
                   borderColor: dragOver ? "var(--primary)" : "var(--border)",
-                  background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)",
+                  background: dragOver ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "var(--surface)",
                 }}
               >
                 <input
@@ -428,7 +428,7 @@ export default function ConvertisseurAudio() {
             {audioFile && (
               <>
                 <div
-                  className="rounded-2xl border overflow-hidden"
+                  className="atelier-workbench-panel rounded-2xl border overflow-hidden"
                   style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                 >
                   <div
@@ -492,7 +492,7 @@ export default function ConvertisseurAudio() {
                 {/* Conversion options */}
                 {!converting && !result && (
                   <div
-                    className="rounded-2xl border p-5"
+                    className="atelier-workbench-panel rounded-2xl border p-5"
                     style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                   >
                     {/* Output format selector */}
@@ -513,7 +513,7 @@ export default function ConvertisseurAudio() {
                             borderColor:
                               outputFormat === fmt.key ? "var(--primary)" : "var(--border)",
                             background:
-                              outputFormat === fmt.key ? "rgba(13,79,60,0.04)" : "transparent",
+                              outputFormat === fmt.key ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "transparent",
                           }}
                         >
                           <p className="text-sm font-semibold">{fmt.label}</p>
@@ -544,7 +544,7 @@ export default function ConvertisseurAudio() {
                                 borderColor:
                                   bitrate === br.key ? "var(--primary)" : "var(--border)",
                                 background:
-                                  bitrate === br.key ? "rgba(13,79,60,0.04)" : "transparent",
+                                  bitrate === br.key ? "color-mix(in srgb, var(--primary) 4%, transparent)" : "transparent",
                               }}
                             >
                               <p className="text-sm font-semibold">{br.label}</p>
@@ -583,7 +583,7 @@ export default function ConvertisseurAudio() {
                 {/* Progress */}
                 {converting && (
                   <div
-                    className="rounded-2xl border p-5"
+                    className="atelier-workbench-panel rounded-2xl border p-5"
                     style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                   >
                     <div className="flex items-center justify-between mb-3">
@@ -619,7 +619,7 @@ export default function ConvertisseurAudio() {
                 {/* Result */}
                 {result && (
                   <div
-                    className="rounded-2xl border p-5"
+                    className="atelier-workbench-result rounded-2xl border p-5"
                     style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                   >
                     <h3
@@ -695,7 +695,7 @@ export default function ConvertisseurAudio() {
 
             {!audioFile && !error && (
               <div
-                className="animate-fade-up stagger-4 rounded-2xl border p-8 text-center"
+                className="atelier-workbench-panel animate-fade-up stagger-4 rounded-2xl border p-8 text-center"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <p className="text-4xl">&#127911;</p>
@@ -714,7 +714,7 @@ export default function ConvertisseurAudio() {
 
             {/* About */}
             <div
-              className="rounded-2xl border p-8"
+              className="atelier-workbench-panel rounded-2xl border p-8"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h2
@@ -749,7 +749,7 @@ export default function ConvertisseurAudio() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment utiliser le convertisseur audio en ligne
               </h2>
@@ -770,7 +770,7 @@ export default function ConvertisseurAudio() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
@@ -798,7 +798,7 @@ export default function ConvertisseurAudio() {
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-panel rounded-2xl border p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h3
@@ -839,7 +839,7 @@ export default function ConvertisseurAudio() {
               </div>
             </div>
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-panel rounded-2xl border p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <h3

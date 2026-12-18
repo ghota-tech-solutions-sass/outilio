@@ -354,12 +354,12 @@ export default function SimulateurAPL() {
       </section>
 
       {/* Main content */}
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Formulaire */}
             <div
-              className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6"
+              className="atelier-workbench-panel border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
             >
               <div className="space-y-4">
                 {/* Loyer */}
@@ -376,7 +376,7 @@ export default function SimulateurAPL() {
                       min="0"
                       value={loyer}
                       onChange={(e) => setLoyer(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
+                      className="w-full rounded-md border px-4 py-4 text-2xl font-bold tracking-tight"
                       style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}
                     />
                     <span
@@ -393,7 +393,7 @@ export default function SimulateurAPL() {
                     step={25}
                     value={Math.min(Math.max(parseFloat(loyer) || 0, 200), 1500)}
                     onChange={(e) => setLoyer(e.target.value)}
-                    className="mt-3 w-full accent-[#0d4f3c]"
+                    className="mt-3 w-full accent-[var(--ink-alt)]"
                     aria-label="Curseur loyer mensuel"
                   />
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -432,7 +432,7 @@ export default function SimulateurAPL() {
                     <select id="apl-zone"
                       value={zone}
                       onChange={(e) => setZone(e.target.value as Zone)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     >
                       <option value="1">Zone 1 - Île-de-France</option>
@@ -450,7 +450,7 @@ export default function SimulateurAPL() {
                     <select id="apl-type-logement"
                       value={typeLogement}
                       onChange={(e) => setTypeLogement(e.target.value as TypeLogement)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     >
                       <option value="location">Location classique</option>
@@ -472,7 +472,7 @@ export default function SimulateurAPL() {
                     <select id="apl-situation"
                       value={situation}
                       onChange={(e) => setSituation(e.target.value as Situation)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     >
                       <option value="celibataire">Célibataire</option>
@@ -492,7 +492,7 @@ export default function SimulateurAPL() {
                       max="10"
                       value={nbEnfants}
                       onChange={(e) => setNbEnfants(e.target.value)}
-                      className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     />
                   </div>
@@ -512,7 +512,7 @@ export default function SimulateurAPL() {
                       min="0"
                       value={ressources}
                       onChange={(e) => setRessources(e.target.value)}
-                      className="w-full rounded-xl border px-4 py-3 text-sm"
+                      className="w-full rounded-md border px-4 py-3 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     />
                     <span
@@ -538,7 +538,7 @@ export default function SimulateurAPL() {
                   <select id="apl-statut-etudiant"
                     value={statutEtudiant}
                     onChange={(e) => setStatutEtudiant(e.target.value as StatutEtudiant)}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-md border px-4 py-3 text-sm"
                     style={{ borderColor: "var(--border)" }}
                   >
                     <option value="non">Non</option>
@@ -576,7 +576,7 @@ export default function SimulateurAPL() {
 
             {/* Grand encart resultat */}
             <div
-              className="rounded-2xl border p-6 text-center"
+              className="atelier-workbench-result border p-4 sm:p-6 text-center"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <p
@@ -625,11 +625,11 @@ export default function SimulateurAPL() {
             {/* Visualisation Donut + cartes contextuelles */}
             {result.montantAPL > 0 && loyerNum > 0 && (
               <div
-                className="rounded-2xl border p-6"
+                className="atelier-workbench-result border p-4 sm:p-6"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <h2
-                  className="text-xs font-semibold uppercase tracking-[0.15em]"
+                  className="text-xl leading-tight [font-family:var(--font-display)]"
                   style={{ color: "var(--accent)" }}
                 >
                   Répartition du loyer
@@ -709,7 +709,7 @@ export default function SimulateurAPL() {
 
             {/* Detail du calcul */}
             <div
-              className="rounded-2xl border p-6"
+              className="atelier-workbench-result border p-4 sm:p-6"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <button
@@ -718,7 +718,7 @@ export default function SimulateurAPL() {
                 className="flex w-full items-center justify-between text-left"
               >
                 <h2
-                  className="text-xs font-semibold uppercase tracking-[0.15em]"
+                  className="text-xl leading-tight [font-family:var(--font-display)]"
                   style={{ color: "var(--accent)" }}
                 >
                   Détail du calcul
@@ -737,7 +737,7 @@ export default function SimulateurAPL() {
                 <div className="mt-4 space-y-4">
                   {/* Tableau parametres */}
                   <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <table className="w-full text-sm tabular-nums">
                       <thead>
                         <tr style={{ color: "var(--muted)" }}>
                           <th className="pb-3 text-left font-medium">Paramètre</th>

@@ -232,12 +232,12 @@ export default function ComparateurTexte() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-workbench atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Input */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }} id="diff-original">Texte original</h2>
                 <textarea
                   aria-labelledby="diff-original" value={textA}
@@ -249,7 +249,7 @@ export default function ComparateurTexte() {
                 />
                 <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>{textA ? textA.split("\n").length : 0} lignes &middot; {textA.length} car.</p>
               </div>
-              <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }} id="diff-modifie">Texte modifié</h2>
                 <textarea
                   aria-labelledby="diff-modifie" value={textB}
@@ -295,7 +295,7 @@ export default function ComparateurTexte() {
             )}
 
             {/* Options */}
-            <div className="rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-5" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <label className="flex items-center gap-3 text-sm cursor-pointer">
                 <input
                   type="checkbox"
@@ -319,7 +319,7 @@ export default function ComparateurTexte() {
                   <p className="text-2xl font-bold" style={{ color: "#dc2626", fontFamily: "var(--font-display)" }}>-{stats.removed}</p>
                   <p className="text-xs mt-1" style={{ color: "#dc2626" }}>Ligne{stats.removed > 1 ? "s" : ""} supprimée{stats.removed > 1 ? "s" : ""}</p>
                 </div>
-                <div className="rounded-xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="atelier-workbench-panel rounded-xl border p-4 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <p className="text-2xl font-bold" style={{ color: "var(--muted)", fontFamily: "var(--font-display)" }}>{stats.unchanged}</p>
                   <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>Ligne{stats.unchanged > 1 ? "s" : ""} identique{stats.unchanged > 1 ? "s" : ""}</p>
                 </div>
@@ -328,7 +328,7 @@ export default function ComparateurTexte() {
 
             {/* Diff output */}
             {diff.length > 0 && (
-              <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Résultat du diff</h2>
                   <span className="text-xs" style={{ color: "var(--muted)" }}>{diff.length} lignes</span>
@@ -340,7 +340,7 @@ export default function ComparateurTexte() {
             )}
 
             {diff.length === 0 && textA === "" && textB === "" && (
-              <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="atelier-workbench-panel rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-4xl">&#128269;</p>
                 <p className="mt-3 text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Collez deux textes pour commencer</p>
                 <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>Les différences seront affichées ici avec la coloration rouge/vert.</p>
@@ -348,7 +348,7 @@ export default function ComparateurTexte() {
             )}
 
             {/* About */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>À propos du comparateur</h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 <p><strong className="text-[var(--foreground)]">Algorithme LCS</strong> : Utilise la plus longue sous-séquence commune (Longest Common Subsequence) pour un diff précis. Les lignes identiques en début et en fin de texte sont écartées avant le calcul, ce qui permet de comparer rapidement de longs documents peu modifiés. Les fins de ligne Windows (CRLF) et Unix (LF) sont considérées comme équivalentes.</p>
@@ -358,7 +358,7 @@ export default function ComparateurTexte() {
             </div>
 
             {/* SEO Content */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                 Comment utiliser le comparateur de texte en ligne
               </h2>
@@ -377,7 +377,7 @@ export default function ComparateurTexte() {
             </div>
 
             {/* FAQ */}
-            <div className="rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-8" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Questions fréquentes</h2>
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
@@ -398,7 +398,7 @@ export default function ComparateurTexte() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="atelier-workbench-panel rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Légende</h3>
               <ul className="mt-3 space-y-3 text-xs">
                 <li className="flex items-center gap-2">

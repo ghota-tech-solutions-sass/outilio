@@ -63,12 +63,12 @@ export default function CalculateurConsommationEssence() {
         </div>
       </section>
 
-      <div className="atelier-wrap py-5 md:py-8">
+      <div className="atelier-wrap atelier-workbench py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode selector */}
-            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Mode de calcul</h2>
+            <div className="atelier-workbench-panel rounded-lg border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
+              <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Mode de calcul</h2>
               <div className="mt-4 flex gap-2">
                 <button onClick={() => setMode("consumption")}
                   className="flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
@@ -85,8 +85,8 @@ export default function CalculateurConsommationEssence() {
 
             {mode === "consumption" && (
               <>
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Données du plein</h2>
+                <div className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Données du plein</h2>
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
                       <label htmlFor="calculateur-consommation-essence-distance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Distance parcourue (km)</label>
@@ -108,17 +108,17 @@ export default function CalculateurConsommationEssence() {
 
                 {consumptionResult && (
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Consommation</p>
                       <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(consumptionResult.conso100, 1)}</p>
                       <p className="mt-1 text-xs font-semibold" style={{ color: "var(--muted)" }}>L / 100 km</p>
                     </div>
-                    <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Coût par km</p>
                       <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(consumptionResult.coutKm, 3)}</p>
                       <p className="mt-1 text-xs font-semibold" style={{ color: "var(--muted)" }}>&euro; / km</p>
                     </div>
-                    <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Coût total</p>
                       <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(consumptionResult.coutTotal)} &euro;</p>
                     </div>
@@ -129,8 +129,8 @@ export default function CalculateurConsommationEssence() {
 
             {mode === "trip" && (
               <>
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Estimation du trajet</h2>
+                <div className="atelier-workbench-panel rounded-2xl border p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight font-normal sm:text-2xl" style={{ color: "var(--accent)" }}>Estimation du trajet</h2>
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
                       <label htmlFor="calculateur-consommation-essence-tripDistance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Distance du trajet (km)</label>
@@ -152,15 +152,15 @@ export default function CalculateurConsommationEssence() {
 
                 {tripResult && (
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Litres nécessaires</p>
                       <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(tripResult.litresNeeded, 1)} L</p>
                     </div>
-                    <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Coût du trajet</p>
                       <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(tripResult.coutTrajet)} &euro;</p>
                     </div>
-                    <div className="rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                    <div className="atelier-workbench-result rounded-2xl border p-5 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Coût par km</p>
                       <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{fmt(tripResult.coutKm, 3)} &euro;</p>
                     </div>
