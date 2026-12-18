@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.8.0...v0.9.0) (2026-12-18)
+
+
+### Features
+
+* compléter le thème Atelier sur les outils et les pages du site ([#58](https://github.com/ghota-tech-solutions-sass/outilio/issues/58)) ([e10e129](https://github.com/ghota-tech-solutions-sass/outilio/commit/e10e12931a6cd59e5e0eef2e5edf180cb0e1d094))
+
 ## [0.8.0](https://github.com/ghota-tech-solutions-sass/outilio/compare/v0.7.0...v0.8.0) (2026-12-18)
 
 
