@@ -64,42 +64,42 @@ export default function CalculateurEpargne() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Finance</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur d&apos;<span style={{ color: "var(--primary)" }}>épargne</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</p>
+          <h1>
+            Calculateur d&apos;<span>épargne</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Simulez la croissance de votre épargne avec les intérêts composés. Capital initial, versements mensuels, taux et durée.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Capital initial (&euro;)</label>
-                  <input type="number" value={capitalInitial} onChange={(e) => setCapitalInitial(e.target.value)}
+                  <label htmlFor="calculateur-epargne-capitalInitial" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Capital initial (&euro;)</label>
+                  <input id="calculateur-epargne-capitalInitial" type="number" value={capitalInitial} onChange={(e) => setCapitalInitial(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Versement mensuel (&euro;)</label>
-                  <input type="number" value={versementMensuel} onChange={(e) => setVersementMensuel(e.target.value)}
+                  <label htmlFor="calculateur-epargne-versementMensuel" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Versement mensuel (&euro;)</label>
+                  <input id="calculateur-epargne-versementMensuel" type="number" value={versementMensuel} onChange={(e) => setVersementMensuel(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux annuel (%)</label>
-                  <input type="number" step="0.1" value={tauxAnnuel} onChange={(e) => setTauxAnnuel(e.target.value)}
+                  <label htmlFor="calculateur-epargne-tauxAnnuel" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux annuel (%)</label>
+                  <input id="calculateur-epargne-tauxAnnuel" type="number" step="0.1" value={tauxAnnuel} onChange={(e) => setTauxAnnuel(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Durée (années)</label>
-                  <input type="number" min="1" max="50" step="1" value={dureeAns} onChange={(e) => setDureeAns(e.target.value)}
+                  <label htmlFor="calculateur-epargne-dureeAns" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Durée (années)</label>
+                  <input id="calculateur-epargne-dureeAns" type="number" min="1" max="50" step="1" value={dureeAns} onChange={(e) => setDureeAns(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>

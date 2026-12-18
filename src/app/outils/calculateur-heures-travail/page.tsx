@@ -52,8 +52,9 @@ export default function CalculateurHeuresTravail() {
       return Math.max(0, worked);
     });
     const totalMinutes = daily.reduce((a, b) => a + b, 0);
-    const contractMinutes = (parseFloat(weeklyContract) || 35) * 60;
-    const overtime = Math.max(0, totalMinutes - contractMinutes);
+    const contractHours = Number(weeklyContract);
+    const contractMinutes = weeklyContract.trim() !== "" && Number.isFinite(contractHours) && contractHours >= 0 ? contractHours * 60 : null;
+    const overtime = contractMinutes === null ? 0 : Math.max(0, totalMinutes - contractMinutes);
     const daysWorked = daily.filter((d) => d > 0).length;
     const avgPerDay = daysWorked > 0 ? totalMinutes / daysWorked : 0;
 
@@ -62,28 +63,28 @@ export default function CalculateurHeuresTravail() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Travail</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Travail</p>
+          <h1>
             Calculateur d{"'"}
-            <span style={{ color: "var(--primary)" }}>heures de travail</span>
+            <span>heures de travail</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez vos heures de travail, pauses, heures supplémentaires et totaux hebdomadaires.
+          <p className="tool-intro">
+            Calculez votre temps de travail, pauses déduites, et comparez le total de la semaine à votre contrat.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Contract hours */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Contrat</h2>
               <div className="mt-4">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Heures hebdomadaires contractuelles</label>
-                <input type="number" value={weeklyContract} onChange={(e) => setWeeklyContract(e.target.value)} min="0" step="0.5"
+                <label htmlFor="calculateur-heures-travail-weeklyContract" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Heures hebdomadaires contractuelles</label>
+                <input id="calculateur-heures-travail-weeklyContract" type="number" value={weeklyContract} onChange={(e) => setWeeklyContract(e.target.value)} min="0" step="0.5"
                   className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
               </div>
             </div>
@@ -92,23 +93,26 @@ export default function CalculateurHeuresTravail() {
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Horaires de la semaine</h2>
               <div className="mt-4 space-y-3">
-                <div className="grid grid-cols-[120px_1fr_1fr_80px_80px] gap-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-                  <span>Jour</span>
-                  <span>Début</span>
-                  <span>Fin</span>
-                  <span>Pause (min)</span>
-                  <span className="text-right">Total</span>
+                <div aria-hidden="true" className="hidden gap-2 text-[11px] font-semibold uppercase tracking-wider sm:grid sm:grid-cols-[90px_1fr_1fr_72px_64px]" style={{ color: "var(--paper-muted)" }}>
+                  <span>Jour</span><span>Début</span><span>Fin</span><span>Pause (min)</span><span className="text-right">Total</span>
                 </div>
                 {DAYS.map((day, i) => (
-                  <div key={day} className="grid grid-cols-[120px_1fr_1fr_80px_80px] items-center gap-2">
-                    <span className="text-sm font-semibold">{day}</span>
-                    <input type="time" value={entries[i].start} onChange={(e) => updateEntry(i, "start", e.target.value)}
-                      className="rounded-lg border px-2 py-2 text-sm" style={{ borderColor: "var(--border)" }} />
-                    <input type="time" value={entries[i].end} onChange={(e) => updateEntry(i, "end", e.target.value)}
-                      className="rounded-lg border px-2 py-2 text-sm" style={{ borderColor: "var(--border)" }} />
-                    <input type="number" value={entries[i].breakMin} onChange={(e) => updateEntry(i, "breakMin", e.target.value)} min="0"
-                      className="rounded-lg border px-2 py-2 text-center text-sm" style={{ borderColor: "var(--border)" }} />
-                    <span className="text-right text-sm font-bold" style={{ color: results.daily[i] > 0 ? "var(--primary)" : "var(--muted)" }}>
+                  <div key={day} className="grid grid-cols-2 items-center gap-2 rounded-lg border p-3 sm:grid-cols-[90px_1fr_1fr_72px_64px] sm:border-0 sm:p-0" style={{ borderColor: "var(--paper-line)" }}>
+                    <span className="col-span-2 text-sm font-semibold sm:col-span-1">{day}</span>
+                    {(["start", "end", "breakMin"] as const).map((field) => {
+                      const label = { start: "Début", end: "Fin", breakMin: "Pause (min)" }[field];
+                      return (
+                        <label key={field} className="min-w-0">
+                          <span className="text-xs sm:sr-only">{label}</span>
+                          <span className="sr-only"> : {day}</span>
+                          <input type={field === "breakMin" ? "number" : "time"} min={field === "breakMin" ? 0 : undefined}
+                            value={entries[i][field]} onChange={(e) => updateEntry(i, field, e.target.value)}
+                            className="w-full min-w-0 rounded-lg border px-2 py-2 text-sm" style={{ borderColor: "var(--border)" }} />
+                        </label>
+                      );
+                    })}
+                    <span className="text-right text-sm font-bold" style={{ color: results.daily[i] > 0 ? "var(--ink)" : "var(--paper-muted)" }}>
+                      <span className="block text-xs font-normal sm:sr-only">Total</span>
                       {results.daily[i] > 0 ? formatHours(results.daily[i]) : "—"}
                     </span>
                   </div>
@@ -121,16 +125,16 @@ export default function CalculateurHeuresTravail() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Récapitulatif</h2>
               <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <ResultBox label="Total travaillé" value={formatHours(results.totalMinutes)} primary />
-                <ResultBox label="Heures sup." value={results.overtime > 0 ? formatHours(results.overtime) : "0h00"} accent={results.overtime > 0} />
+                <ResultBox label="Au-delà du contrat" value={results.contractMinutes === null ? "—" : formatHours(results.overtime)} accent={results.overtime > 0} />
                 <ResultBox label="Jours travaillés" value={`${results.daysWorked}`} />
                 <ResultBox label="Moyenne / jour" value={formatHours(Math.round(results.avgPerDay))} />
               </div>
               <div className="mt-4 rounded-xl p-4" style={{ background: "var(--surface-alt)" }}>
                 <div className="flex items-center justify-between text-sm">
-                  <span style={{ color: "var(--muted)" }}>Contrat : {weeklyContract}h / semaine</span>
+                  <span style={{ color: "var(--muted)" }}>{results.contractMinutes === null ? "Indiquez les heures du contrat." : `Contrat : ${weeklyContract} h / semaine`}</span>
                   <span className="font-bold" style={{ color: results.overtime > 0 ? "var(--accent)" : "var(--primary)" }}>
-                    {results.overtime > 0
-                      ? `+${formatHours(results.overtime)} supplémentaires`
+                    {results.contractMinutes === null ? "—" : results.overtime > 0
+                      ? `+${formatHours(results.overtime)} au-delà du contrat`
                       : results.totalMinutes < results.contractMinutes
                       ? `${formatHours(results.contractMinutes - results.totalMinutes)} restantes`
                       : "Contrat respecté"}
@@ -140,7 +144,7 @@ export default function CalculateurHeuresTravail() {
                   <div
                     className="h-full rounded-full transition-all"
                     style={{
-                      width: `${Math.min(100, (results.totalMinutes / results.contractMinutes) * 100)}%`,
+                      width: `${Math.min(100, results.contractMinutes ? (results.totalMinutes / results.contractMinutes) * 100 : 0)}%`,
                       background: results.overtime > 0 ? "var(--accent)" : "var(--primary)",
                     }}
                   />
@@ -159,7 +163,7 @@ export default function CalculateurHeuresTravail() {
 
             <ToolHowToSection
               title="Comment utiliser le calculateur d&apos;heures de travail"
-              description="Saisissez vos horaires journaliers et le calculateur compare automatiquement votre temps effectif à votre contrat, pour détecter les heures supplémentaires et leurs majorations."
+              description="Saisissez vos horaires journaliers et le calculateur compare automatiquement votre temps effectif à votre contrat, pour afficher les heures travaillées au-delà de votre contrat."
               steps={[
                 {
                   name: "Définir le volume horaire contractuel",

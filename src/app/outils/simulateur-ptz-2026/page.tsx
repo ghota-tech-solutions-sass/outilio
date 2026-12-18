@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { ressourcesPTZ } from "./ressources.mjs";
 import AdPlaceholder from "@/components/AdPlaceholder";
 
 type Zone = "Abis" | "A" | "B1" | "B2" | "C";
@@ -66,15 +67,13 @@ export default function SimulateurPTZ2026() {
   const [typeBien, setTypeBien] = useState<TypeBien>("neuf-collectif");
 
   const result = useMemo(() => {
-    const rev = parseFloat(revenus) || 0;
+    const ressources = ressourcesPTZ(revenus, prixBien);
+    if (ressources === null) return null;
+    const rev = Number(revenus);
     const nb = Math.min(Math.max(parseInt(nbPersonnes) || 1, 1), 8);
-    const prix = parseFloat(prixBien) || 0;
-
-    if (rev <= 0 || prix <= 0) return null;
+    const prix = Number(prixBien);
 
     const coef = COEF_FAMILIAL[nb - 1];
-    // Ressources retenues : le plus eleve entre le RFR N-2 et le cout total de l'operation / 9
-    const ressources = Math.max(rev, prix / 9);
     const tranches = TRANCHES[zone];
     const plafondRevenu = tranches[3] * coef;
     const zoneEligible = typeBien !== "ancien" || ZONES_ANCIEN.includes(zone);
@@ -115,28 +114,26 @@ export default function SimulateurPTZ2026() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Immobilier</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Simulateur <span style={{ color: "var(--primary)" }}>PTZ 2026</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier</div>
+          <h1>Simulateur PTZ 2026</h1>
+          <p className="tool-intro">
             Vérifiez votre éligibilité au Prêt à Taux Zéro et estimez le montant, la durée et les mensualités.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="tool-panel">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Votre projet</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Zone géographique</label>
-                  <select value={zone} onChange={(e) => setZone(e.target.value as Zone)}
+                  <label htmlFor="ptz-zone" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Zone géographique</label>
+                  <select id="ptz-zone" value={zone} onChange={(e) => setZone(e.target.value as Zone)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-lg font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                     {(Object.entries(ZONE_LABELS) as [Zone, string][]).map(([value, label]) => (
                       <option key={value} value={value}>{label}</option>
@@ -144,13 +141,13 @@ export default function SimulateurPTZ2026() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Revenus fiscaux de référence (euros)</label>
-                  <input type="number" value={revenus} onChange={(e) => setRevenus(e.target.value)}
+                  <label htmlFor="ptz-revenus" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Revenus fiscaux de référence N−2 du foyer (euros)</label>
+                  <input id="ptz-revenus" min="0" type="number" value={revenus} onChange={(e) => setRevenus(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de personnes dans le foyer</label>
-                  <select value={nbPersonnes} onChange={(e) => setNbPersonnes(e.target.value)}
+                  <label htmlFor="ptz-nbPersonnes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de personnes dans le foyer</label>
+                  <select id="ptz-nbPersonnes" value={nbPersonnes} onChange={(e) => setNbPersonnes(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", background: "var(--surface)", fontFamily: "var(--font-display)" }}>
                     {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                       <option key={n} value={n}>{n}{n === 8 ? "+" : ""}</option>
@@ -158,13 +155,13 @@ export default function SimulateurPTZ2026() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix du bien (euros)</label>
-                  <input type="number" value={prixBien} onChange={(e) => setPrixBien(e.target.value)}
+                  <label htmlFor="ptz-prixBien" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix du bien (euros)</label>
+                  <input id="ptz-prixBien" type="number" value={prixBien} onChange={(e) => setPrixBien(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Type de bien</label>
-                  <select value={typeBien} onChange={(e) => setTypeBien(e.target.value as TypeBien)}
+                  <label htmlFor="ptz-typeBien" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Type de bien</label>
+                  <select id="ptz-typeBien" value={typeBien} onChange={(e) => setTypeBien(e.target.value as TypeBien)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-lg font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                     <option value="neuf-collectif">Neuf - collectif (appartement)</option>
                     <option value="neuf-individuel">Neuf - individuel (maison)</option>
@@ -174,14 +171,14 @@ export default function SimulateurPTZ2026() {
               </div>
             </div>
 
-            {/* Results */}
+            {!result && <p role="status" className="text-sm">Indiquez les revenus du foyer (0 € accepté) et un prix de bien supérieur à zéro pour obtenir une estimation.</p>}
             {result && (
               <>
                 {result.eligible ? (
                   <>
                     <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                       <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold" style={{ background: "#16a34a20", color: "#16a34a" }}>
-                        Éligible au PTZ
+                        Potentiellement éligible au PTZ
                       </div>
                       <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Montant du PTZ</p>
                       <p className="mt-3 text-6xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
@@ -306,7 +303,7 @@ export default function SimulateurPTZ2026() {
                 </div>
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
                   <h3 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Quels sont les revenus pris en compte pour le PTZ ?</h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>Le revenu pris en compte est le revenu fiscal de référence (RFR) de l&apos;année N-2. Il figure sur votre avis d&apos;imposition. Pour un couple, les deux revenus sont additionnés. Le nombre de personnes du foyer inclut le demandeur, le co-emprunteur et les personnes à charge.</p>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>Le revenu pris en compte est le revenu fiscal de référence (RFR) de l&apos;année N-2. Il figure sur votre avis d&apos;imposition. Pour une offre en 2026, retenez les RFR de 2024 de toutes les personnes qui occuperont le logement. Le simulateur compare leur total au neuvième du coût de l’opération et conserve le plus élevé (<a className="underline" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10871">règle du PTZ sur Service Public</a>). Le nombre de personnes du foyer inclut le demandeur, le co-emprunteur et les personnes à charge.</p>
                 </div>
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
                   <h3 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Peut-on cumuler le PTZ avec un autre prêt ?</h3>

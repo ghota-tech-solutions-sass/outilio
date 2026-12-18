@@ -563,13 +563,15 @@ export default function EditeurVideo() {
     <>
       {/* ─── Drop zone (light, before video loaded) ─── */}
       {!video && (
-        <div className="py-12 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:max-w-[1400px]">
-            <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Vidéo</p>
-              <h1 className="mt-2 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>Éditeur <span style={{ color: "var(--primary)" }}>Vidéo</span></h1>
-              <p className="mx-auto mt-3 max-w-md text-sm" style={{ color: "var(--muted)" }}>Combinez coupe, vitesse, rotation et plus. Exportez en un clic. 100% dans votre navigateur.</p>
+        <div className="pb-12">
+          <section className="atelier-time">
+            <div className="atelier-wrap">
+              <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Vidéo</div>
+              <h1>Éditeur Vidéo</h1>
+              <p className="tool-intro">Combinez coupe, vitesse, rotation et plus. Exportez en un clic. 100% dans votre navigateur.</p>
             </div>
+          </section>
+          <div className="atelier-wrap">
             <div
               onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
               onDragLeave={() => setDragOver(false)}

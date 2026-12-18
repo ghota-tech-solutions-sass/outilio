@@ -79,18 +79,14 @@ export default function AssuranceEmprunteur() {
 
   return (
     <>
-      <section className="py-12" style={{ background: "linear-gradient(to bottom, rgba(13,79,60,0.04), var(--surface))" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            Immobilier
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier
           </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-2 text-3xl font-extrabold md:text-4xl"
-            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-          >
-            Économie sur l’assurance emprunteur <span style={{ color: "var(--primary)" }}>(loi Lemoine)</span>
+          <h1>
+            Économie sur l’assurance emprunteur <span>(loi Lemoine)</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-2 max-w-3xl" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Depuis la loi Lemoine, vous pouvez changer d’assurance de prêt immobilier à tout moment, sans frais. Comparez le coût
             restant de votre contrat actuel avec celui d’une délégation d’assurance et chiffrez votre économie.
           </p>
@@ -99,7 +95,7 @@ export default function AssuranceEmprunteur() {
 
       <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             <div
               className="animate-fade-up stagger-2 rounded-2xl border p-6 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}

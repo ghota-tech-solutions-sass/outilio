@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useId, useState, useMemo } from "react";
 import Link from "next/link";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
@@ -69,39 +69,27 @@ export default function CalculateurPret() {
 
   return (
     <>
-      <section className="py-12" style={{ background: "linear-gradient(to bottom, rgba(13,79,60,0.04), var(--surface))" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <h1
-            className="animate-fade-up text-3xl font-extrabold md:text-4xl"
-            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-          >
-            Simulateur de prêt immobilier 2026
-          </h1>
-          <p
-            className="animate-fade-up stagger-1 mt-2 max-w-3xl"
-            style={{ color: "var(--muted)" }}
-          >
-            Calculez vos mensualités, le coût total des intérêts, l&apos;assurance emprunteur et visualisez le
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier</p>
+          <h1>Simulateur de prêt immobilier 2026</h1>
+          <p className="tool-intro">Calculez vos mensualités, le coût total des intérêts, l&apos;assurance emprunteur et visualisez le
             tableau d&apos;amortissement annuel. Données à jour avec les taux moyens 2026 et le seuil
-            d&apos;endettement HCSF de 35 %.
-          </p>
+            d&apos;endettement HCSF de 35 %.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-8">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div
-              className="animate-fade-up stagger-2 rounded-2xl border p-6 shadow-sm"
-              style={{ background: "var(--surface)", borderColor: "var(--border)" }}
-            >
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               {/* Prix du bien : input principal avec slider + presets */}
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                <label htmlFor="calculateur-pret-immobilier-capital" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                   Prix du bien
                 </label>
                 <div className="relative mt-2">
-                  <input
+                  <input id="calculateur-pret-immobilier-capital"
                     type="number"
                     value={capital}
                     onChange={(e) => setCapital(e.target.value)}
@@ -179,7 +167,7 @@ export default function CalculateurPret() {
                 </div>
 
                 {/* Donut + repartition + cartes contextuelles */}
-                <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                     Répartition du montant total remboursé
                   </h2>
@@ -242,7 +230,7 @@ export default function CalculateurPret() {
                 </div>
 
                 {/* Cross-link CTAs */}
-                <div className="rounded-2xl border p-6 shadow-sm" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                     Vous pourriez aussi vouloir
                   </h3>
@@ -268,10 +256,7 @@ export default function CalculateurPret() {
                   </div>
                 </div>
 
-                <div
-                  className="rounded-2xl border p-6 shadow-sm"
-                  style={{ background: "var(--surface)", borderColor: "var(--border)" }}
-                >
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2
                     className="text-lg font-semibold"
                     style={{ color: "var(--foreground)" }}
@@ -523,10 +508,11 @@ function Field({
   onChange: (v: string) => void;
   step?: string;
 }) {
+  const fieldId = useId();
   return (
     <div>
-      <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>{label}</label>
-      <input
+      <label htmlFor={fieldId} className="text-sm font-medium" style={{ color: "var(--foreground)" }}>{label}</label>
+      <input id={fieldId}
         type="number"
         step={step}
         value={value}

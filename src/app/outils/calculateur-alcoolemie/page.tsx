@@ -54,33 +54,33 @@ export default function CalculateurAlcoolemie() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Santé</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>Alcoolémie</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Santé</p>
+          <h1>
+            Calculateur <span>Alcoolémie</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Estimez votre taux d&apos;alcoolémie et le temps nécessaire pour revenir à zéro. Outil à visée éducative uniquement.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Drinks */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Consommation</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {BOISSONS.map((b) => (
                   <div key={b.id} className="flex items-center justify-between rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }}>
                     <span className="text-sm font-medium">{b.icon} {b.label}</span>
                     <div className="flex items-center gap-2">
-                      <button onClick={() => setVerre(b.id, -1)}
+                      <button aria-label={`Retirer un verre : ${b.label}`} onClick={() => setVerre(b.id, -1)}
                         className="h-8 w-8 rounded-full border text-lg font-bold" style={{ borderColor: "var(--border)" }}>-</button>
                       <span className="w-6 text-center text-lg font-bold" style={{ fontFamily: "var(--font-display)" }}>{verres[b.id] || 0}</span>
-                      <button onClick={() => setVerre(b.id, 1)}
+                      <button aria-label={`Ajouter un verre : ${b.label}`} onClick={() => setVerre(b.id, 1)}
                         className="h-8 w-8 rounded-full text-lg font-bold text-white" style={{ background: "var(--primary)" }}>+</button>
                     </div>
                   </div>
@@ -91,10 +91,10 @@ export default function CalculateurAlcoolemie() {
             {/* Parameters */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres</h2>
-              <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="mt-4 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:grid-cols-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Poids (kg)</label>
-                  <input type="number" min="30" max="300" value={poids} onChange={(e) => setPoids(e.target.value)}
+                  <label htmlFor="calculateur-alcoolemie-poids" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Poids (kg)</label>
+                  <input id="calculateur-alcoolemie-poids" type="number" min="30" max="300" value={poids} onChange={(e) => setPoids(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
@@ -111,8 +111,8 @@ export default function CalculateurAlcoolemie() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Heures écoulées</label>
-                  <input type="number" min="0" step="0.5" value={heures} onChange={(e) => setHeures(e.target.value)}
+                  <label htmlFor="calculateur-alcoolemie-heures" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Heures écoulées</label>
+                  <input id="calculateur-alcoolemie-heures" type="number" min="0" step="0.5" value={heures} onChange={(e) => setHeures(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>

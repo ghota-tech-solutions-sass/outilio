@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { decomposeAge } from "./age-civil.mjs";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
 import ToolHowToSection from "@/components/ToolHowToSection";
@@ -49,20 +50,7 @@ export default function CalculateurAge() {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     if (birth > today) return null;
 
-    // Exact age in years, months, days
-    let years = today.getFullYear() - birth.getFullYear();
-    let months = today.getMonth() - birth.getMonth();
-    let days = today.getDate() - birth.getDate();
-
-    if (days < 0) {
-      months--;
-      const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-      days += prevMonth.getDate();
-    }
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
+    const { years, months, days } = decomposeAge(birth, today);
 
     // Total days lived
     // Math.round : absorbe le décalage d'une heure du changement d'heure
@@ -94,26 +82,26 @@ export default function CalculateurAge() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Outils</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur d{"'"}<span style={{ color: "var(--primary)" }}>âge</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Outils</p>
+          <h1>
+            Calculateur d{"'"}<span>âge</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Calculez votre âge exact et découvrez le décompte avant votre prochain anniversaire.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Input */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Date de naissance</h2>
               <div className="mt-4">
-                <input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)}
+                <input aria-label="Date de naissance" type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)}
                   className="w-full rounded-xl border px-4 py-3 text-lg" style={{ borderColor: "var(--border)" }} />
               </div>
             </div>

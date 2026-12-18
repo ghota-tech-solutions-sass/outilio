@@ -64,10 +64,10 @@ export default function CalculateurTauxChange() {
   }, []);
 
   const result = useMemo(() => {
-    const val = parseFloat(amount) || 0;
+    const val = parseFloat(amount);
     const from = CURRENCIES[fromCurrency];
     const to = CURRENCIES[toCurrency];
-    if (!from || !to || val === 0) return null;
+    if (!from || !to || !Number.isFinite(val)) return null;
 
     // Convert to EUR first, then to target
     const inEUR = val / from.rateToEUR;
@@ -79,9 +79,9 @@ export default function CalculateurTauxChange() {
   }, [amount, fromCurrency, toCurrency, CURRENCIES]);
 
   const allConversions = useMemo(() => {
-    const val = parseFloat(amount) || 0;
+    const val = parseFloat(amount);
     const from = CURRENCIES[fromCurrency];
-    if (!from || val === 0) return [];
+    if (!from || !Number.isFinite(val)) return [];
 
     const inEUR = val / from.rateToEUR;
     return CURRENCIES.filter((_, i) => i !== fromCurrency).map((c) => ({
@@ -101,36 +101,32 @@ export default function CalculateurTauxChange() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Finance</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur de <span style={{ color: "var(--primary)" }}>devises</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Convertissez entre EUR, USD, GBP, CHF, CAD, JPY, AUD, CNY, MAD et XOF.{" "}
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</p>
+          <h1>Convertisseur de <span style={{ color: "var(--primary)" }}>devises</span></h1>
+          <p className="tool-intro">Convertissez entre EUR, USD, GBP, CHF, CAD, JPY, AUD, CNY, MAD et XOF.{" "}
             {ratesDate ? (
               <span>Taux BCE du <strong className="text-[var(--foreground)]">{new Date(ratesDate + "T00:00:00").toLocaleDateString("fr-FR")}</strong> (via frankfurter).</span>
             ) : apiError ? (
               <span>Taux indicatifs du {new Date(FALLBACK_DATE + "T00:00:00").toLocaleDateString("fr-FR")} (API indisponible).</span>
             ) : (
               <span>Chargement des taux BCE...</span>
-            )}
-          </p>
+            )}</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Converter */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Conversion</h2>
               <div className="mt-4 space-y-4">
-                <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-3">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>De</label>
-                    <select value={fromCurrency} onChange={(e) => setFromCurrency(parseInt(e.target.value))}
+                    <label htmlFor="calculateur-taux-change-from-currency" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>De</label>
+                    <select id="calculateur-taux-change-from-currency" value={fromCurrency} onChange={(e) => setFromCurrency(parseInt(e.target.value))}
                       className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }}>
                       {CURRENCIES.map((c, i) => (
                         <option key={i} value={i}>{c.flag} {c.code} - {c.name}</option>
@@ -143,8 +139,8 @@ export default function CalculateurTauxChange() {
                     </svg>
                   </button>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Vers</label>
-                    <select value={toCurrency} onChange={(e) => setToCurrency(parseInt(e.target.value))}
+                    <label htmlFor="calculateur-taux-change-to-currency" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Vers</label>
+                    <select id="calculateur-taux-change-to-currency" value={toCurrency} onChange={(e) => setToCurrency(parseInt(e.target.value))}
                       className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }}>
                       {CURRENCIES.map((c, i) => (
                         <option key={i} value={i}>{c.flag} {c.code} - {c.name}</option>
@@ -153,11 +149,11 @@ export default function CalculateurTauxChange() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-                  <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)}
-                    className="rounded-xl border px-4 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
+                <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+                  <input type="number" aria-label={`Montant en ${CURRENCIES[fromCurrency].code}`} value={amount} onChange={(e) => setAmount(e.target.value)}
+                    className="min-w-0 w-full rounded-xl border px-2 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   <span className="text-lg font-bold" style={{ color: "var(--muted)" }}>=</span>
-                  <div className="rounded-xl px-4 py-3 text-center text-lg font-bold" style={{ background: "var(--surface-alt)", fontFamily: "var(--font-display)", color: "var(--primary)" }}>
+                  <div className="min-w-0 break-words rounded-xl px-2 py-3 text-center text-lg font-bold" style={{ background: "var(--surface-alt)", fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                     {result ? `${formatNumber(result.converted)} ${CURRENCIES[toCurrency].code}` : "—"}
                   </div>
                 </div>
@@ -187,7 +183,7 @@ export default function CalculateurTauxChange() {
             )}
 
             {/* All conversions */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                 {amount || "0"} {CURRENCIES[fromCurrency].code} dans toutes les devises
               </h2>
@@ -208,7 +204,7 @@ export default function CalculateurTauxChange() {
             </div>
 
             {/* Rate table */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                 Taux de référence (base EUR)
                 {ratesDate && (

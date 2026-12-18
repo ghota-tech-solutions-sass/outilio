@@ -114,42 +114,40 @@ export default function SimulateurPlusValueImmobiliere() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Immobilier</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Simulateur <span style={{ color: "var(--primary)" }}>Plus-Value Immobilière</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier</div>
+          <h1>Simulateur Plus-Value Immobilière</h1>
+          <p className="tool-intro">
             Calculez l&apos;impôt sur la plus-value de votre bien immobilier : IR, prélèvements sociaux, surtaxe et abattements par durée de détention.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;achat (&euro;)</label>
-                  <input type="number" value={prixAchat} onChange={(e) => setPrixAchat(e.target.value)}
+                  <label htmlFor="pv-prixAchat" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;achat (&euro;)</label>
+                  <input id="pv-prixAchat" type="number" value={prixAchat} onChange={(e) => setPrixAchat(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix de vente (&euro;)</label>
-                  <input type="number" value={prixVente} onChange={(e) => setPrixVente(e.target.value)}
+                  <label htmlFor="pv-prixVente" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix de vente (&euro;)</label>
+                  <input id="pv-prixVente" type="number" value={prixVente} onChange={(e) => setPrixVente(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année d&apos;achat</label>
-                  <input type="number" value={anneeAchat} onChange={(e) => setAnneeAchat(e.target.value)}
+                  <label htmlFor="pv-anneeAchat" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année d&apos;achat</label>
+                  <input id="pv-anneeAchat" type="number" value={anneeAchat} onChange={(e) => setAnneeAchat(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant des travaux (&euro;)</label>
-                  <input type="number" value={travaux} onChange={(e) => setTravaux(e.target.value)}
+                  <label htmlFor="pv-travaux" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant des travaux (&euro;)</label>
+                  <input id="pv-travaux" type="number" value={travaux} onChange={(e) => setTravaux(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
@@ -158,7 +156,7 @@ export default function SimulateurPlusValueImmobiliere() {
                 <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Frais d&apos;acquisition</label>
                 <div className="mt-2 flex gap-3">
                   <button
-                    onClick={() => setFraisMode("pourcentage")}
+                    aria-pressed={fraisMode === "pourcentage"} onClick={() => setFraisMode("pourcentage")}
                     className="rounded-xl border px-4 py-2 text-sm font-semibold transition-colors"
                     style={{
                       borderColor: fraisMode === "pourcentage" ? "var(--primary)" : "var(--border)",
@@ -169,7 +167,7 @@ export default function SimulateurPlusValueImmobiliere() {
                     % du prix
                   </button>
                   <button
-                    onClick={() => setFraisMode("montant")}
+                    aria-pressed={fraisMode === "montant"} onClick={() => setFraisMode("montant")}
                     className="rounded-xl border px-4 py-2 text-sm font-semibold transition-colors"
                     style={{
                       borderColor: fraisMode === "montant" ? "var(--primary)" : "var(--border)",
@@ -183,12 +181,12 @@ export default function SimulateurPlusValueImmobiliere() {
                 <div className="mt-3">
                   {fraisMode === "pourcentage" ? (
                     <div>
-                      <input type="number" value={fraisPourcentage} onChange={(e) => setFraisPourcentage(e.target.value)}
+                      <input type="number" aria-label="Frais d’acquisition (pourcentage)" value={fraisPourcentage} onChange={(e) => setFraisPourcentage(e.target.value)}
                         className="w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>Défaut : 7,5% (frais de notaire estimées)</p>
                     </div>
                   ) : (
-                    <input type="number" value={fraisMontant} onChange={(e) => setFraisMontant(e.target.value)}
+                    <input type="number" aria-label="Frais d’acquisition (euros)" value={fraisMontant} onChange={(e) => setFraisMontant(e.target.value)}
                       className="w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   )}
                 </div>

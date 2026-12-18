@@ -84,23 +84,19 @@ export default function GenerateurMotDePasse() {
 
   return (
     <>
-      <section className="py-12" style={{ background: "linear-gradient(to bottom, var(--surface-alt), var(--background))" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <h1
-            className="animate-fade-up stagger-1 text-3xl font-extrabold md:text-4xl"
-            style={{ color: "var(--foreground)", fontFamily: "var(--font-display)" }}
-          >
-            Générateur de mot de passe sécurisé
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-2" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Sécurité</div>
+          <h1>Générateur de mot de passe sécurisé</h1>
+          <p className="tool-intro">
             Créez des mots de passe forts et uniques en un clic. Génération 100 % locale : le mot de passe n&apos;est jamais transmis.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-8">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             <div
               className="rounded-xl p-6 shadow-sm"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
@@ -112,7 +108,7 @@ export default function GenerateurMotDePasse() {
                   readOnly
                   value={password}
                   aria-label="Mot de passe généré"
-                  className="flex-1 rounded-lg px-4 py-3 font-mono text-lg tracking-wider"
+                  className="min-w-0 flex-1 rounded-lg px-4 py-3 font-mono text-lg tracking-wider"
                   style={{ background: "var(--surface-alt)", border: "1px solid var(--border)", color: "var(--foreground)" }}
                 />
                 <button
@@ -144,11 +140,11 @@ export default function GenerateurMotDePasse() {
               {/* Length slider */}
               <div className="mt-6">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>Longueur</label>
+                  <label htmlFor="password-length" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>Longueur</label>
                   <span className="text-sm font-bold" style={{ color: "var(--primary)" }}>{length}</span>
                 </div>
                 <input
-                  type="range"
+                  id="password-length" type="range"
                   min="4"
                   max="64"
                   value={length}

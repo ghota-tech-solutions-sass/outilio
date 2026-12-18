@@ -153,23 +153,21 @@ export default function GenerateurRobotsTxt() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>SEO</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur <span style={{ color: "var(--primary)" }}>robots.txt</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / SEO</div>
+          <h1>Générateur robots.txt</h1>
+          <p className="tool-intro">
             Créez un fichier robots.txt valide pour votre site. Bloquer des chemins, autoriser les robots, définir le sitemap.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Presets */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="tool-panel">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Préréglages rapides</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {presets.map((p) => (
@@ -209,8 +207,8 @@ export default function GenerateurRobotsTxt() {
                 </div>
                 <div className="mt-4 space-y-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>User-agent</label>
-                    <input type="text" list="user-agents" value={rule.userAgent} onChange={(e) => updateUserAgent(rule.id, e.target.value)}
+                    <label htmlFor={`agent-${rule.id}`} className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>User-agent</label>
+                    <input id={`agent-${rule.id}`} type="text" list="user-agents" value={rule.userAgent} onChange={(e) => updateUserAgent(rule.id, e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-bold" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
                       placeholder="* (tous les robots)" />
                   </div>
@@ -224,10 +222,10 @@ export default function GenerateurRobotsTxt() {
                     <div className="mt-2 space-y-2">
                       {rule.disallow.map((path, i) => (
                         <div key={i} className="flex items-center gap-2">
-                          <input type="text" value={path} onChange={(e) => updatePath(rule.id, "disallow", i, e.target.value)}
+                          <input type="text" aria-label={`Chemin bloqué ${i + 1}`} value={path} onChange={(e) => updatePath(rule.id, "disallow", i, e.target.value)}
                             className="flex-1 rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
                             placeholder="/chemin/" />
-                          <button onClick={() => removePath(rule.id, "disallow", i)} className="text-xs font-semibold" style={{ color: "var(--muted)" }}>x</button>
+                          <button aria-label={`Supprimer le chemin bloqué ${i + 1}`} onClick={() => removePath(rule.id, "disallow", i)} className="text-xs font-semibold" style={{ color: "var(--muted)" }}>x</button>
                         </div>
                       ))}
                       {rule.disallow.length === 0 && (
@@ -245,10 +243,10 @@ export default function GenerateurRobotsTxt() {
                     <div className="mt-2 space-y-2">
                       {rule.allow.map((path, i) => (
                         <div key={i} className="flex items-center gap-2">
-                          <input type="text" value={path} onChange={(e) => updatePath(rule.id, "allow", i, e.target.value)}
+                          <input type="text" aria-label={`Chemin autorisé ${i + 1}`} value={path} onChange={(e) => updatePath(rule.id, "allow", i, e.target.value)}
                             className="flex-1 rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
                             placeholder="/chemin/" />
-                          <button onClick={() => removePath(rule.id, "allow", i)} className="text-xs font-semibold" style={{ color: "var(--muted)" }}>x</button>
+                          <button aria-label={`Supprimer le chemin autorisé ${i + 1}`} onClick={() => removePath(rule.id, "allow", i)} className="text-xs font-semibold" style={{ color: "var(--muted)" }}>x</button>
                         </div>
                       ))}
                       {rule.allow.length === 0 && (
@@ -271,14 +269,14 @@ export default function GenerateurRobotsTxt() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres globaux</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>URL du Sitemap</label>
-                  <input type="url" value={sitemapUrl} onChange={(e) => setSitemapUrl(e.target.value)}
+                  <label htmlFor="url-du-sitemap" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>URL du Sitemap</label>
+                  <input id="url-du-sitemap" type="url" value={sitemapUrl} onChange={(e) => setSitemapUrl(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)", fontFamily: "monospace" }}
                     placeholder="https://example.com/sitemap.xml" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Crawl-delay (secondes, optionnel)</label>
-                  <input type="number" min="0" value={crawlDelay} onChange={(e) => setCrawlDelay(e.target.value)}
+                  <label htmlFor="crawl-delay-secondes-optionnel" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Crawl-delay (secondes, optionnel)</label>
+                  <input id="crawl-delay-secondes-optionnel" type="number" min="0" value={crawlDelay} onChange={(e) => setCrawlDelay(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }}
                     placeholder="10" />
                 </div>
@@ -306,7 +304,7 @@ export default function GenerateurRobotsTxt() {
                 </ul>
               )}
               <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
-                Placez ce fichier à la racine de votre site : <code style={{ color: "var(--primary)" }}>https://votresite.com/robots.txt</code>
+                Placez ce fichier à la racine de votre site : <code className="break-all" style={{ color: "var(--primary)" }}>https://votresite.com/robots.txt</code>
               </p>
             </div>
 
@@ -345,7 +343,7 @@ export default function GenerateurRobotsTxt() {
               <div className="mt-6 space-y-5">
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
                   <h3 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Où placer le fichier robots.txt ?</h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>Le fichier robots.txt doit être placé à la racine de votre domaine, accessible à l&apos;URL <code style={{ color: "var(--primary)" }}>https://votresite.com/robots.txt</code>. Il doit être en texte brut (pas de HTML) et accessible publiquement.</p>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>Le fichier robots.txt doit être placé à la racine de votre domaine, accessible à l&apos;URL <code className="break-all" style={{ color: "var(--primary)" }}>https://votresite.com/robots.txt</code>. Il doit être en texte brut (pas de HTML) et accessible publiquement.</p>
                 </div>
                 <div className="rounded-xl p-5" style={{ background: "var(--surface-alt)" }}>
                   <h3 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Le robots.txt empêche-t-il l&apos;indexation ?</h3>

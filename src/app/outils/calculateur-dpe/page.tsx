@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useId, useState, useMemo } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 
 /* ------------------------------------------------------------------ */
@@ -92,8 +92,10 @@ export default function CalculateurDPE() {
   const [isolation, setIsolation] = useState<NiveauIsolation>("partielle");
 
   const result = useMemo(() => {
+    const s = Number(mode === "manuel" ? surface : surfaceSimp);
+    if (!Number.isFinite(s) || s <= 0) return null;
     if (mode === "manuel") {
-      const s = Math.max(1, parseFloat(surface) || 1);
+      if (!consoValue.trim() || !Number.isFinite(Number(consoValue)) || Number(consoValue) < 0) return null;
       const e = ENERGIES[energie];
       let consoKwh: number;
       if (consoType === "euros") {
@@ -109,7 +111,6 @@ export default function CalculateurDPE() {
       const dpe = getDpeClass(kwhM2, co2M2);
       return { kwhM2, co2M2, co2Total, coutAnnuel, consoKwh, consoEP, surface: s, dpe };
     } else {
-      const s = Math.max(1, parseFloat(surfaceSimp) || 1);
       const e = ENERGIES[chauffage];
       const baseConso = BASE_CONSO[periode];
       const consoM2Final = baseConso * ISOLATION_COEFF[isolation] * CHAUFFAGE_COEFF[chauffage];
@@ -127,28 +128,27 @@ export default function CalculateurDPE() {
   const fmt = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 0 });
   const fmt1 = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
 
-  const isPassoire = result.dpe.letter === "F" || result.dpe.letter === "G";
+  const isPassoire = result?.dpe.letter === "F" || result?.dpe.letter === "G";
 
   return (
     <>
       {/* Hero */}
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            Immobilier & Énergie
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier & Énergie
           </p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>DPE</span>
+          <h1>
+            Calculateur <span>DPE</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Estimez la classe énergétique de votre logement (A à G), la consommation en kWh/m&sup2;/an, les émissions CO2 et le coût annuel.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
 
             {/* Mode toggle */}
             <div className="animate-fade-up flex gap-2">
@@ -199,6 +199,8 @@ export default function CalculateurDPE() {
               </div>
             )}
 
+            {!result && <p role="status" className="text-sm font-semibold" style={{ color: "var(--copper)" }}>Indiquez une surface supérieure à zéro{mode === "manuel" && " et une consommation annuelle positive ou nulle"} pour afficher l’estimation.</p>}
+            {result && <>
             {/* DPE Gauge */}
             <div className="animate-fade-up stagger-2 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
@@ -288,6 +290,7 @@ export default function CalculateurDPE() {
               </div>
             )}
 
+            </>}
             {/* Comparison table */}
             <div className="animate-fade-up stagger-5 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
@@ -305,7 +308,7 @@ export default function CalculateurDPE() {
                   </thead>
                   <tbody>
                     {DPE_CLASSES.map((c) => {
-                      const isCurrentClass = c.letter === result.dpe.letter;
+                      const isCurrentClass = c.letter === result?.dpe.letter;
                       return (
                         <tr key={c.letter} style={{
                           borderBottom: "1px solid var(--border)",
@@ -384,7 +387,7 @@ export default function CalculateurDPE() {
           {/* Sidebar */}
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
                 Prix par énergie
               </h3>
@@ -447,10 +450,11 @@ function ModeButton({ active, onClick, label }: { active: boolean; onClick: () =
 }
 
 function Field({ label, value, onChange, type = "text" }: { label: string; value: string; onChange: (v: string) => void; type?: string }) {
+  const id = useId();
   return (
     <div>
-      <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
-      <input
+      <label htmlFor={id} className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
+      <input id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -462,10 +466,11 @@ function Field({ label, value, onChange, type = "text" }: { label: string; value
 }
 
 function SelectField({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
+  const id = useId();
   return (
     <div>
-      <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
-      <select
+      <label htmlFor={id} className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
+      <select id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm font-medium"

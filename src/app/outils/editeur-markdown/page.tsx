@@ -395,24 +395,13 @@ export default function EditeurMarkdown() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-5">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Dev
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Éditeur <span style={{ color: "var(--primary)" }}>Markdown</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Dev</div>
+          <h1>
+            Éditeur Markdown
           </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
+          <p className="tool-intro">
             Écrivez en Markdown, visualisez le rendu HTML en temps réel. Toolbar de formatage, export HTML et .md. 100% local.
           </p>
         </div>
@@ -502,7 +491,7 @@ export default function EditeurMarkdown() {
               </svg>
               Éditeur Markdown
             </div>
-            <textarea
+            <textarea aria-label="Texte Markdown à modifier"
               ref={textareaRef}
               value={markdown}
               onChange={(e) => setMarkdown(e.target.value)}

@@ -157,27 +157,25 @@ export default function GenerateurMotDePasseWifi() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Sécurité</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur de mot de passe <span style={{ color: "var(--primary)" }}>Wi-Fi</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Sécurité</div>
+          <h1>Générateur de mot de passe Wi-Fi</h1>
+          <p className="tool-intro">
             Générez des mots de passe Wi-Fi sécurisés, aléatoires ou prononçables, avec un QR code pour les partager facilement.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Configuration</h2>
               <div className="mt-4 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nom du réseau (SSID)</label>
-                  <input type="text" value={ssid} onChange={(e) => setSsid(e.target.value)} maxLength={32}
+                  <label htmlFor="nom-du-reseau-ssid" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nom du réseau (SSID)</label>
+                  <input id="nom-du-reseau-ssid" type="text" value={ssid} onChange={(e) => setSsid(e.target.value)} maxLength={32}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   <label className="mt-2 flex items-center gap-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
                     <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />
@@ -188,7 +186,7 @@ export default function GenerateurMotDePasseWifi() {
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Sécurité du réseau</label>
                   <div className="mt-2 flex flex-wrap gap-3">
                     {SECURITY_OPTIONS.map((opt) => (
-                      <button key={opt.key} onClick={() => setSecurity(opt.key)}
+                      <button key={opt.key} aria-pressed={security === opt.key} onClick={() => setSecurity(opt.key)}
                         className="flex-1 rounded-xl border px-4 py-3 text-sm font-semibold transition-all"
                         style={{ borderColor: security === opt.key ? "var(--primary)" : "var(--border)", background: security === opt.key ? "var(--primary)" : "transparent", color: security === opt.key ? "#fff" : "inherit" }}>
                         {opt.label}
@@ -212,12 +210,12 @@ export default function GenerateurMotDePasseWifi() {
                     <div>
                       <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Mode</label>
                       <div className="mt-2 flex gap-3">
-                        <button onClick={() => setMode("random")}
+                        <button aria-pressed={mode === "random"} onClick={() => setMode("random")}
                           className="flex-1 rounded-xl border px-4 py-3 text-sm font-semibold transition-all"
                           style={{ borderColor: mode === "random" ? "var(--primary)" : "var(--border)", background: mode === "random" ? "var(--primary)" : "transparent", color: mode === "random" ? "#fff" : "inherit" }}>
                           Aléatoire
                         </button>
-                        <button onClick={() => setMode("pronounceable")}
+                        <button aria-pressed={mode === "pronounceable"} onClick={() => setMode("pronounceable")}
                           className="flex-1 rounded-xl border px-4 py-3 text-sm font-semibold transition-all"
                           style={{ borderColor: mode === "pronounceable" ? "var(--primary)" : "var(--border)", background: mode === "pronounceable" ? "var(--primary)" : "transparent", color: mode === "pronounceable" ? "#fff" : "inherit" }}>
                           Prononçable
@@ -225,8 +223,8 @@ export default function GenerateurMotDePasseWifi() {
                       </div>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur : {length}</label>
-                      <input type="range" min="8" max="32" value={length} onChange={(e) => setLength(Number(e.target.value))}
+                      <label htmlFor="longueur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur : {length}</label>
+                      <input id="longueur" type="range" min="8" max="32" value={length} onChange={(e) => setLength(Number(e.target.value))}
                         className="mt-2 w-full" />
                     </div>
                     {mode === "random" && (

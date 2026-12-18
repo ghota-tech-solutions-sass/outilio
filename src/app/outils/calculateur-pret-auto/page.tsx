@@ -50,42 +50,38 @@ export default function CalculateurPretAuto() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Finance</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>prêt auto</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Simulez votre crédit automobile : mensualités, coût total et tableau d&apos;amortissement complet.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</p>
+          <h1>Calculateur <span style={{ color: "var(--primary)" }}>prêt auto</span></h1>
+          <p className="tool-intro">Simulez votre crédit automobile : mensualités, coût total et tableau d&apos;amortissement complet.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres du crédit</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix du véhicule (&euro;)</label>
-                  <input type="number" value={prix} onChange={(e) => setPrix(e.target.value)}
+                  <label htmlFor="calculateur-pret-auto-prix" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix du véhicule (&euro;)</label>
+                  <input id="calculateur-pret-auto-prix" type="number" value={prix} onChange={(e) => setPrix(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Apport personnel (&euro;)</label>
-                  <input type="number" value={apport} onChange={(e) => setApport(e.target.value)}
+                  <label htmlFor="calculateur-pret-auto-apport" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Apport personnel (&euro;)</label>
+                  <input id="calculateur-pret-auto-apport" type="number" value={apport} onChange={(e) => setApport(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux d&apos;intérêt (%)</label>
-                  <input type="number" step="0.1" value={taux} onChange={(e) => setTaux(e.target.value)}
+                  <label htmlFor="calculateur-pret-auto-taux" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux d&apos;intérêt (%)</label>
+                  <input id="calculateur-pret-auto-taux" type="number" step="0.1" value={taux} onChange={(e) => setTaux(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Durée (années)</label>
-                  <select value={duree} onChange={(e) => setDuree(e.target.value)}
+                  <label htmlFor="calculateur-pret-auto-duree" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Durée (années)</label>
+                  <select id="calculateur-pret-auto-duree" value={duree} onChange={(e) => setDuree(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}>
                     {[1, 2, 3, 4, 5, 6, 7].map((y) => (
                       <option key={y} value={y}>{y} an{y > 1 ? "s" : ""}</option>
@@ -112,7 +108,7 @@ export default function CalculateurPretAuto() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Tableau d&apos;amortissement</h2>
                   <div className="mt-4 overflow-x-auto">
                     <table className="w-full text-sm">
@@ -139,7 +135,7 @@ export default function CalculateurPretAuto() {
                 </div>
 
                 {/* Visual bar */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Répartition du coût</h2>
                   <div className="mt-4 flex h-6 overflow-hidden rounded-full">
                     <div style={{ width: `${(result.emprunt / result.coutTotal) * 100}%`, background: "var(--primary)" }} />

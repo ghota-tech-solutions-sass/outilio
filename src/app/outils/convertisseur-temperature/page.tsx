@@ -42,7 +42,8 @@ export default function ConvertisseurTemperature() {
   const [source, setSource] = useState<Unit>("celsius");
 
   const parsed = parseFloat(input);
-  const value = Number.isFinite(parsed) ? parsed : 0;
+  const hasInput = Number.isFinite(parsed);
+  const value = hasInput ? parsed : 0;
 
   const results = UNITS.map((u) => ({
     ...u,
@@ -62,34 +63,30 @@ export default function ConvertisseurTemperature() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Conversion</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur de <span style={{ color: "var(--primary)" }}>température</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Convertissez instantanément entre Celsius, Fahrenheit et Kelvin, avec thermomètre visuel.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Conversion</div>
+          <h1>Convertisseur de température</h1>
+          <p className="tool-intro">Convertissez instantanément entre Celsius, Fahrenheit et Kelvin, avec thermomètre visuel.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Input */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <div className="flex gap-2 mb-4">
+              <div className="flex flex-wrap gap-2 mb-4">
                 {UNITS.map((u) => (
-                  <button key={u.id} onClick={() => setSource(u.id)}
+                  <button key={u.id} aria-pressed={source === u.id} onClick={() => setSource(u.id)}
                     className="rounded-lg border px-4 py-2 text-sm font-medium transition-all"
                     style={{ borderColor: source === u.id ? "var(--primary)" : "var(--border)", background: source === u.id ? "rgba(13,79,60,0.05)" : "transparent", color: source === u.id ? "var(--primary)" : "var(--muted)" }}>
                     {u.label} ({u.symbol})
                   </button>
                 ))}
               </div>
-              <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Température en {UNITS.find((u) => u.id === source)?.label}</label>
-              <input type="number" value={input} onChange={(e) => setInput(e.target.value)}
+              <label htmlFor="temperature-source" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Température en {UNITS.find((u) => u.id === source)?.label}</label>
+              <input id="temperature-source" step="any" type="number" value={input} onChange={(e) => setInput(e.target.value)}
                 className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
               {belowAbsoluteZero && (
                 <p className="mt-2 text-sm font-semibold" style={{ color: "#dc2626" }}>
@@ -99,12 +96,12 @@ export default function ConvertisseurTemperature() {
             </div>
 
             {/* Results */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Températures converties">
               {results.map((r) => (
                 <div key={r.id} className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: r.id === source ? "var(--primary)" : "var(--border)" }}>
                   <p className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: r.id === source ? "var(--primary)" : "var(--accent)" }}>{r.label}</p>
                   <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: r.id === source ? "var(--primary)" : "var(--foreground)" }}>
-                    {fmt(r.value)}
+                    {hasInput && !belowAbsoluteZero ? fmt(r.value) : "—"}
                   </p>
                   <p className="text-lg" style={{ color: "var(--muted)" }}>{r.symbol}</p>
                 </div>
@@ -118,16 +115,16 @@ export default function ConvertisseurTemperature() {
                 <div className="flex flex-col items-center">
                   <span className="text-xs mb-1" style={{ color: "var(--muted)" }}>120°C</span>
                   <div className="relative w-10 rounded-full overflow-hidden" style={{ height: "250px", background: "var(--surface-alt)" }}>
-                    <div className="absolute bottom-0 w-full rounded-full transition-all duration-500" style={{ height: `${thermPct}%`, background: thermColor }} />
+                    <div hidden={!hasInput || belowAbsoluteZero} className="absolute bottom-0 w-full rounded-full transition-all duration-500" style={{ height: `${thermPct}%`, background: thermColor }} />
                   </div>
                   <span className="text-xs mt-1" style={{ color: "var(--muted)" }}>-40°C</span>
                 </div>
                 <div className="flex-1 space-y-2">
                   <p className="text-4xl font-bold" style={{ fontFamily: "var(--font-display)", color: thermColor }}>
-                    {fmt(celsiusValue)} °C
+                    {hasInput && !belowAbsoluteZero ? `${fmt(celsiusValue)} °C` : "—"}
                   </p>
                   <p className="text-sm" style={{ color: "var(--muted)" }}>
-                    {belowAbsoluteZero ? "Sous le zéro absolu : valeur impossible" : celsiusValue < 0 ? "En dessous de zéro : gel" : celsiusValue < 15 ? "Froid" : celsiusValue < 25 ? "Température agréable" : celsiusValue < 35 ? "Chaud" : celsiusValue < 45 ? "Très chaud" : "Extrême"}
+                    {!hasInput ? "Saisissez une température pour afficher les conversions." : belowAbsoluteZero ? "Sous le zéro absolu : valeur impossible" : celsiusValue < 0 ? "En dessous de zéro : gel" : celsiusValue < 15 ? "Froid" : celsiusValue < 25 ? "Température agréable" : celsiusValue < 35 ? "Chaud" : celsiusValue < 45 ? "Très chaud" : "Extrême"}
                   </p>
                 </div>
               </div>
@@ -138,9 +135,9 @@ export default function ConvertisseurTemperature() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Températures de référence</h2>
               <div className="mt-4 space-y-2">
                 {REFERENCES.map((ref) => (
-                  <div key={ref.label} className="flex items-center justify-between rounded-lg px-3 py-2" style={{ background: "var(--surface-alt)" }}>
+                  <div key={ref.label} className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2" style={{ background: "var(--surface-alt)" }}>
                     <span className="text-sm font-medium">{ref.label}</span>
-                    <div className="flex gap-4 text-sm font-mono">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm font-mono">
                       <span>{fmtRef(ref.celsius)} °C</span>
                       <span style={{ color: "var(--muted)" }}>{fmtRef(convert(ref.celsius, "celsius", "fahrenheit"))} °F</span>
                       <span style={{ color: "var(--muted)" }}>{fmtRef(convert(ref.celsius, "celsius", "kelvin"))} K</span>

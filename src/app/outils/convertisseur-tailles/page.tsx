@@ -180,22 +180,16 @@ export default function ConvertisseurTailles() {
   return (
     <>
       {/* Hero */}
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            Conversion
-          </p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur de <span style={{ color: "var(--primary)" }}>tailles</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Trouvez votre taille de vêtements et de chaussures dans les principaux systèmes : France/Europe, US, UK et tailles internationales.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Conversion</div>
+          <h1>Convertisseur de tailles</h1>
+          <p className="tool-intro">Trouvez votre taille de vêtements et de chaussures dans les principaux systèmes : France/Europe, US, UK et tailles internationales.</p>
         </div>
       </section>
 
       {/* Main content */}
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
 
@@ -255,11 +249,11 @@ export default function ConvertisseurTailles() {
 
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="taille-systeme" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Système source
                   </label>
                   <select
-                    value={sourceRegion}
+                    id="taille-systeme" value={sourceRegion}
                     onChange={(e) => { setSourceRegion(e.target.value); setSelectedIndex(-1); }}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-medium"
                     style={{ borderColor: "var(--border)" }}
@@ -271,11 +265,11 @@ export default function ConvertisseurTailles() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="taille-valeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Votre taille
                   </label>
                   <select
-                    value={selectedIndex}
+                    id="taille-valeur" value={selectedIndex}
                     onChange={(e) => setSelectedIndex(parseInt(e.target.value))}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-medium"
                     style={{ borderColor: "var(--border)" }}

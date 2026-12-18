@@ -39,31 +39,31 @@ export default function CalculateurCO2() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Environnement</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>Empreinte CO2</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Environnement</p>
+          <h1>
+            Calculateur <span>Empreinte CO2</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Estimez vos émissions de CO2 liées aux transports et à l&apos;énergie domestique. Valeurs moyennes en France.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Transport */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Transports (par an)</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {TRANSPORT.map((t) => (
                   <div key={t.id}>
-                    <label className="flex items-center gap-2 text-sm font-medium">
+                    <label htmlFor={`co2-${t.id}`} className="flex items-center gap-2 text-sm font-medium">
                       <span>{t.icon}</span> {t.label} <span className="text-xs" style={{ color: "var(--muted)" }}>({t.unit})</span>
                     </label>
-                    <input type="number" min="0" placeholder="0" value={values[t.id] || ""} onChange={(e) => set(t.id, e.target.value)}
+                    <input id={`co2-${t.id}`} type="number" min="0" placeholder="0" value={values[t.id] || ""} onChange={(e) => set(t.id, e.target.value)}
                       className="mt-1 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                 ))}
@@ -76,11 +76,11 @@ export default function CalculateurCO2() {
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {ENERGY.map((e) => (
                   <div key={e.id}>
-                    <label className="flex items-center gap-2 text-sm font-medium">
+                    <label htmlFor={`co2-${e.id}`} className="flex items-center gap-2 text-sm font-medium">
                       <span>{e.icon}</span> {e.label}
-                    </label>
                     <span className="text-xs" style={{ color: "var(--muted)" }}>({e.unit})</span>
-                    <input type="number" min="0" placeholder="0" value={values[e.id] || ""} onChange={(ev) => set(e.id, ev.target.value)}
+                    </label>
+                    <input id={`co2-${e.id}`} type="number" min="0" placeholder="0" value={values[e.id] || ""} onChange={(ev) => set(e.id, ev.target.value)}
                       className="mt-1 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                 ))}

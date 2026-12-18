@@ -77,39 +77,39 @@ export default function CalculateurInflation() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Finance</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur d&apos;<span style={{ color: "var(--primary)" }}>inflation</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</p>
+          <h1>
+            Calculateur d&apos;<span>inflation</span>
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Calculez l&apos;équivalent d&apos;un montant dans le temps avec l&apos;inflation française (IPC). Données de {MIN_YEAR} à {MAX_YEAR}.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="rounded-lg border border-t-[3px] p-4 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--paper-line)", borderTopColor: "var(--ink-alt)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant (&euro;)</label>
-                  <input type="number" step="0.01" value={montant} onChange={(e) => setMontant(e.target.value)}
+                  <label htmlFor="calculateur-inflation-montant" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant (&euro;)</label>
+                  <input id="calculateur-inflation-montant" type="number" step="0.01" value={montant} onChange={(e) => setMontant(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de départ</label>
-                  <select value={anneeOrigine} onChange={(e) => setAnneeOrigine(e.target.value)}
+                  <label htmlFor="calculateur-inflation-anneeOrigine" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de départ</label>
+                  <select id="calculateur-inflation-anneeOrigine" value={anneeOrigine} onChange={(e) => setAnneeOrigine(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}>
                     {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de comparaison</label>
-                  <select value={anneeComparaison} onChange={(e) => setAnneeComparaison(e.target.value)}
+                  <label htmlFor="calculateur-inflation-anneeComparaison" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de comparaison</label>
+                  <select id="calculateur-inflation-anneeComparaison" value={anneeComparaison} onChange={(e) => setAnneeComparaison(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }}>
                     {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
                   </select>

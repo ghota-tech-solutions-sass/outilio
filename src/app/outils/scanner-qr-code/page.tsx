@@ -181,7 +181,6 @@ export default function ScannerQRCode() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number>(0);
-  const inputRef = useRef<HTMLInputElement>(null);
   const lastScanRef = useRef<string>("");
   // Incremented on every start/stop so a late getUserMedia resolution can be discarded
   const sessionRef = useRef(0);
@@ -376,34 +375,16 @@ export default function ScannerQRCode() {
   return (
     <>
       {/* Hero */}
-      <section
-        className="relative py-14"
-        style={{ borderBottom: "1px solid var(--border)" }}
-      >
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Scanner
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Scanner de <span style={{ color: "var(--primary)" }}>QR Code</span>
-          </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            Scannez un QR code depuis votre caméra ou importez une image.
-            Décodage instantané dans votre navigateur : aucune image n&apos;est envoyée.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Scanner</div>
+          <h1>Scanner de QR Code</h1>
+          <p className="tool-intro">Scannez un QR code depuis votre caméra ou importez une image.
+            Décodage instantané dans votre navigateur : aucune image n&apos;est envoyée.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* ---- Main column ---- */}
           <div className="lg:col-span-2 space-y-6">
@@ -415,11 +396,12 @@ export default function ScannerQRCode() {
               {(["camera", "image"] as TabMode[]).map((m) => (
                 <button
                   key={m}
+                  aria-pressed={tab === m}
                   onClick={() => setTab(m)}
                   className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all"
                   style={{
-                    background: tab === m ? "var(--primary)" : "transparent",
-                    color: tab === m ? "#fff" : "var(--muted)",
+                    background: tab === m ? "var(--ink-alt)" : "transparent",
+                    color: tab === m ? "#fff" : "var(--paper-muted)",
                   }}
                 >
                   {m === "camera" ? (
@@ -525,26 +507,23 @@ export default function ScannerQRCode() {
 
             {/* Image upload mode */}
             {tab === "image" && (
-              <div
+              <label
                 onDragOver={(e) => {
                   e.preventDefault();
                   setDragOver(true);
                 }}
                 onDragLeave={() => setDragOver(false)}
                 onDrop={handleDrop}
-                onClick={() => inputRef.current?.click()}
-                className="animate-fade-up stagger-4 rounded-2xl border-2 border-dashed p-12 text-center cursor-pointer transition-all"
+                className="block rounded-xl border-2 border-dashed p-6 text-center cursor-pointer transition-all focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[var(--ink-alt)] sm:p-12"
                 style={{
-                  borderColor: dragOver ? "var(--primary)" : "var(--border)",
-                  background: dragOver ? "rgba(13,79,60,0.04)" : "var(--surface)",
+                  borderColor: dragOver ? "var(--ink)" : "var(--ink-alt)",
+                  background: dragOver ? "var(--paper)" : "#fffef9",
                 }}
               >
                 <input
-                  ref={inputRef}
                   type="file"
                   accept="image/*"
-                  className="hidden"
-                  onClick={(e) => e.stopPropagation()}
+                  className="sr-only"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     // Reset so that selecting the same file again re-triggers onChange
@@ -552,17 +531,20 @@ export default function ScannerQRCode() {
                     if (file) void handleImage(file);
                   }}
                 />
-                <p className="text-4xl">&#128247;</p>
-                <p
-                  className="mt-3 text-sm font-semibold"
+                <svg aria-hidden="true" className="mx-auto text-[var(--copper)]" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+                  <path d="M9 12l3-3 3 3m-3-3v7" />
+                </svg>
+                <span
+                  className="mt-3 block text-sm font-semibold"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  Glissez une image contenant un QR code
-                </p>
-                <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                  ou cliquez pour parcourir vos fichiers (PNG, JPG, WEBP…)
-                </p>
-              </div>
+                  Choisir une image de QR code
+                </span>
+                <span className="mt-1 block text-xs" style={{ color: "var(--muted)" }}>
+                  ou déposez un fichier PNG, JPG ou WEBP ici
+                </span>
+              </label>
             )}
 
             {/* Hidden canvas for decoding */}
@@ -570,7 +552,7 @@ export default function ScannerQRCode() {
 
             {/* Error */}
             {error && (
-              <div
+              <div role="alert"
                 className="rounded-xl border p-4 text-sm"
                 style={{
                   background: "rgba(220,38,38,0.06)",

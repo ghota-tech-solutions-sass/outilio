@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useId, useState, useMemo } from "react";
 import Link from "next/link";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
@@ -74,32 +74,28 @@ export default function CalculateurRentabilite() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Immobilier</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Rentabilité <span style={{ color: "var(--primary)" }}>locative</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez le rendement brut, net et le cashflow de votre investissement immobilier.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Immobilier</p>
+          <h1>Rentabilité <span style={{ color: "var(--primary)" }}>locative</span></h1>
+          <p className="tool-intro">Calculez le rendement brut, net et le cashflow de votre investissement immobilier.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Acquisition */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Acquisition</h2>
 
               {/* Prix d'achat avec slider + presets */}
               <div className="mt-4">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                <label htmlFor="calculateur-rentabilite-locative-prix-achat" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                   Prix d&apos;achat
                 </label>
                 <div className="relative mt-2">
-                  <input
+                  <input id="calculateur-rentabilite-locative-prix-achat"
                     type="number"
                     value={prixAchat}
                     onChange={(e) => setPrixAchat(e.target.value)}
@@ -150,7 +146,7 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Revenus & charges */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Revenus & charges</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <Field label="Loyer mensuel (€)" value={loyerMensuel} onChange={setLoyerMensuel} />
@@ -162,7 +158,7 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Credit */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Financement</h2>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <Field label="Apport (€)" value={apport} onChange={setApport} />
@@ -187,7 +183,7 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Visualisation Donut + cartes contextuelles */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Visualisation</h2>
               <div className="mt-4 grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
                 <div className="flex justify-center">
@@ -242,7 +238,7 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Summary */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Bilan annuel</h2>
               <div className="mt-4 space-y-2 text-sm">
                 <Row label="Coût total acquisition" value={`${fmt(result.coutTotal)} €`} />
@@ -260,7 +256,7 @@ export default function CalculateurRentabilite() {
             </div>
 
             {/* Cross-link CTAs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                 Vous pourriez aussi vouloir
               </h3>
@@ -489,10 +485,11 @@ export default function CalculateurRentabilite() {
 }
 
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const fieldId = useId();
   return (
     <div>
-      <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
-      <input type="number" value={value} onChange={(e) => onChange(e.target.value)}
+      <label htmlFor={fieldId} className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
+      <input id={fieldId} type="number" value={value} onChange={(e) => onChange(e.target.value)}
         className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm font-medium" style={{ borderColor: "var(--border)" }} />
     </div>
   );

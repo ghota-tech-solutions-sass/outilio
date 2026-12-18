@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import { PDFDocument } from "pdf-lib";
+import { formatExtractedPages } from "./format-pages.mjs";
 
 interface PDFInfo {
   name: string;
@@ -69,11 +70,11 @@ export default function PdfVersTexte() {
     setError("");
     try {
       const pdfjs = await import("pdfjs-dist");
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
       // pdf.js transfers (detaches) the buffer it receives: give it a copy so page extraction keeps working
       const loadingTask = pdfjs.getDocument({ data: info.bytes.slice() });
       const pdf = await loadingTask.promise;
-      let fullText = "";
+      const pages: string[] = [];
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
@@ -83,11 +84,10 @@ export default function PdfVersTexte() {
           .join("")
           .replace(/[ \t]+\n/g, "\n")
           .trim();
-        fullText += `\n\n--- Page ${i} ---\n\n${pageText}`;
+        pages.push(pageText);
       }
       await loadingTask.destroy();
-      const trimmed = fullText.trim();
-      setExtractedText(trimmed || "(Aucun texte extractible. Le PDF contient probablement uniquement des images scannées — un OCR serait nécessaire.)");
+      setExtractedText(formatExtractedPages(pages));
     } catch (e) {
       const isPassword = e instanceof Error && e.name === "PasswordException";
       setError(
@@ -224,26 +224,19 @@ export default function PdfVersTexte() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            PDF
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            PDF vers <span style={{ color: "var(--primary)" }}>Texte</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / PDF</div>
+          <h1>PDF vers Texte</h1>
+          <p className="tool-intro">
             Extrayez le texte de vos fichiers PDF, consultez leurs métadonnées (pages, auteur, dates) et téléchargez des pages individuelles. Vos fichiers restent sur votre appareil.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Drop zone */}
             <div
               onDragOver={(e) => {
@@ -513,7 +506,7 @@ export default function PdfVersTexte() {
 
           <aside className="space-y-6">
             <AdPlaceholder className="h-[250px]" />
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="tool-panel">
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-display)" }}>Fonctionnalités</h3>
               <ul className="mt-3 space-y-2 text-xs" style={{ color: "var(--muted)" }}>
                 <li className="flex gap-2">

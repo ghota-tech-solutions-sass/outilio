@@ -211,23 +211,21 @@ export default function GenerateurRegex() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Dev</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Testeur de <span style={{ color: "var(--primary)" }}>Regex</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Dev</div>
+          <h1>Testeur de Regex</h1>
+          <p className="tool-intro">
             Testez vos expressions régulières en temps réel. Surlignage des correspondances, groupes de capture et bibliothèque de patterns.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Pattern input */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Expression régulière</h2>
                 <button onClick={loadExample} className="text-xs font-semibold px-3 py-1 rounded-lg transition-all hover:bg-[var(--surface-alt)]" style={{ color: "var(--primary)" }}>
@@ -238,9 +236,9 @@ export default function GenerateurRegex() {
                 <span className="text-lg font-mono" style={{ color: "var(--muted)" }}>/</span>
                 <input
                   type="text"
-                  value={pattern}
+                  aria-label="Expression régulière" value={pattern}
                   onChange={(e) => setPattern(e.target.value)}
-                  className="flex-1 rounded-xl border px-4 py-3 text-sm"
+                  className="min-w-0 flex-1 rounded-xl border px-4 py-3 text-sm"
                   style={{ borderColor: error ? "#dc2626" : "var(--border)", fontFamily: "monospace" }}
                   placeholder="Entrez votre regex..."
                 />
@@ -259,6 +257,7 @@ export default function GenerateurRegex() {
                   return (
                     <button
                       key={flag}
+                      aria-pressed={flags[flag]}
                       onClick={() => toggleFlag(flag)}
                       className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all"
                       style={{
@@ -278,7 +277,7 @@ export default function GenerateurRegex() {
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Texte de test</h2>
               <textarea
-                value={testString}
+                aria-label="Texte de test" value={testString}
                 onChange={(e) => setTestString(e.target.value)}
                 rows={6}
                 className="mt-4 w-full rounded-xl border px-4 py-3 text-sm"

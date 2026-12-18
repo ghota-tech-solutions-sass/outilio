@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 
 interface PolicyForm {
@@ -79,23 +79,21 @@ export default function GenerateurPolitiqueConfidentialite() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Légal</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur de <span style={{ color: "var(--primary)" }}>politique de confidentialité</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Légal</div>
+          <h1>Générateur de politique de confidentialité</h1>
+          <p className="tool-intro">
             Créez une politique de confidentialité reprenant les informations exigées par l&apos;article 13 du RGPD et les règles de la CNIL sur les cookies.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Site Info */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="tool-panel">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Responsable du traitement</h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Nom du site" value={form.siteName} onChange={(v) => update("siteName", v)} />
@@ -156,8 +154,8 @@ export default function GenerateurPolitiqueConfidentialite() {
                 <Input label="Nom du DPO (optionnel)" value={form.dpoName} onChange={(v) => update("dpoName", v)} />
                 <Input label="Email du DPO (optionnel)" value={form.dpoEmail} onChange={(v) => update("dpoEmail", v)} />
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Conservation des données de contact (mois)</label>
-                  <input type="number" value={form.retentionPeriod} onChange={(e) => update("retentionPeriod", e.target.value)} min="1"
+                  <label htmlFor="conservation-des-donnees-de-contact-mois" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Conservation des données de contact (mois)</label>
+                  <input id="conservation-des-donnees-de-contact-mois" type="number" value={form.retentionPeriod} onChange={(e) => update("retentionPeriod", e.target.value)} min="1"
                     className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
                   <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
                     La CNIL retient 3 ans après le dernier contact pour les données de prospects.
@@ -200,10 +198,11 @@ export default function GenerateurPolitiqueConfidentialite() {
 function Input({ label, value, onChange, placeholder, className }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; className?: string;
 }) {
+  const id = useId();
   return (
     <div className={className}>
-      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
-      <input type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
+      <label htmlFor={id} className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</label>
+      <input id={id} type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
         className="mt-1 w-full rounded-xl border px-3 py-2.5 text-sm" style={{ borderColor: "var(--border)" }} />
     </div>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { tools } from "@/data/tools";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Outilis.fr",
   },
   description:
-    "92 outils en ligne gratuits et sans inscription : calculateur salaire net/brut, simulateur prêt immobilier, générateur de factures, QR codes, mots de passe et plus.",
+    `${tools.length} outils en ligne gratuits et sans inscription : calculateur salaire net/brut, simulateur prêt immobilier, générateur de factures, QR codes, mots de passe et plus.`,
   keywords: [
     "outils en ligne",
     "calculateur salaire",
@@ -51,14 +52,14 @@ export const metadata: Metadata = {
         url: "https://outilis.fr/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Outilis.fr - 92 outils en ligne gratuits",
+        alt: `Outilis.fr - ${tools.length} outils en ligne gratuits`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Outilis.fr - Outils en ligne gratuits",
-    description: "92 outils gratuits : calculateurs, générateurs, convertisseurs. 100% navigateur.",
+    description: `${tools.length} outils gratuits : calculateurs, générateurs, convertisseurs. 100% navigateur.`,
     images: ["https://outilis.fr/og-image.png"],
     creator: "@MickaelV79228",
   },
@@ -97,7 +98,7 @@ export default function RootLayout({
                   "url": "https://outilis.fr",
                   "inLanguage": "fr-FR",
                   "description":
-                    "92 outils en ligne 100 % gratuits, sans inscription : calculateurs, simulateurs, générateurs, convertisseurs. Tout dans le navigateur, données à jour 2026.",
+                    `${tools.length} outils en ligne 100 % gratuits, sans inscription : calculateurs, simulateurs, générateurs, convertisseurs. Tout dans le navigateur, données à jour 2026.`,
                   "publisher": { "@id": "https://outilis.fr/#organization" },
                   "potentialAction": {
                     "@type": "SearchAction",

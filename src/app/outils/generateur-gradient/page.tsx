@@ -105,19 +105,19 @@ export default function GenerateurGradient() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Design</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur de <span style={{ color: "var(--primary)" }}>gradient</span>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Design</div>
+          <h1>
+            Générateur de gradient
           </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="tool-intro">
             Créez des dégradés CSS personnalisés. Choisissez les couleurs, l&apos;angle, le type. Aperçu en direct et code prêt à copier.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Preview */}
@@ -132,7 +132,7 @@ export default function GenerateurGradient() {
               />
               <div className="p-5" style={{ background: "var(--surface)" }}>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Aperçu</h2>
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Aperçu</h2>
                   <button
                     onClick={copyCSS}
                     className="rounded-lg px-4 py-1.5 text-xs font-semibold text-white transition-all hover:opacity-90"
@@ -146,10 +146,10 @@ export default function GenerateurGradient() {
 
             {/* Type selector */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Type de dégradé</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Type de dégradé</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <button
-                  onClick={() => setType("linear")}
+                  aria-pressed={type === "linear"} onClick={() => setType("linear")}
                   className="rounded-xl border px-4 py-3 text-sm font-semibold transition-all"
                   style={{
                     borderColor: type === "linear" ? "var(--primary)" : "var(--border)",
@@ -160,7 +160,7 @@ export default function GenerateurGradient() {
                   Linéaire
                 </button>
                 <button
-                  onClick={() => setType("radial")}
+                  aria-pressed={type === "radial"} onClick={() => setType("radial")}
                   className="rounded-xl border px-4 py-3 text-sm font-semibold transition-all"
                   style={{
                     borderColor: type === "radial" ? "var(--primary)" : "var(--border)",
@@ -174,19 +174,19 @@ export default function GenerateurGradient() {
 
               {type === "linear" && (
                 <div className="mt-5">
-                  <label className="text-sm font-medium">Angle : {angle}&deg;</label>
+                  <label htmlFor="gradient-angle" className="text-sm font-medium">Angle : {angle}&deg;</label>
                   <div className="mt-2 flex items-center gap-4">
                     <input
-                      type="range"
+                      id="gradient-angle" type="range"
                       min="0"
                       max="360"
                       value={angle}
                       onChange={(e) => setAngle(Number(e.target.value))}
-                      className="flex-1"
+                      className="min-w-0 flex-1"
                       style={{ accentColor: "var(--primary)" }}
                     />
                     <input
-                      type="number"
+                      aria-label="Angle en degrés" type="number"
                       min="0"
                       max="360"
                       value={angle}
@@ -248,7 +248,7 @@ export default function GenerateurGradient() {
             {/* Color stops */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Couleurs ({stops.length} stops)</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Couleurs ({stops.length} stops)</h2>
                 <button
                   onClick={addStop}
                   className="rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition-all hover:opacity-90"
@@ -259,38 +259,38 @@ export default function GenerateurGradient() {
               </div>
 
               <div className="mt-4 space-y-4">
-                {stops.map((stop) => (
-                  <div key={stop.id} className="flex items-center gap-3 rounded-xl border p-3" style={{ borderColor: "var(--border)" }}>
+                {stops.map((stop, index) => (
+                  <div key={stop.id} className="flex flex-wrap items-center gap-3 rounded-xl border p-3" style={{ borderColor: "var(--border)" }}>
                     <input
-                      type="color"
+                      aria-label={`Couleur ${index + 1}`} type="color"
                       value={toColorInputValue(stop.color)}
                       onChange={(e) => updateStop(stop.id, "color", e.target.value)}
                       className="h-10 w-10 cursor-pointer rounded-lg border-0"
                       style={{ padding: 0 }}
                     />
                     <input
-                      type="text"
+                      aria-label={`Code hexadécimal ${index + 1}`} type="text"
                       value={stop.color}
                       onChange={(e) => updateStop(stop.id, "color", e.target.value)}
                       className="w-24 rounded-lg border px-3 py-2 text-xs font-mono"
                       style={{ borderColor: HEX_COLOR.test(stop.color) ? "var(--border)" : "#dc2626" }}
                       aria-invalid={!HEX_COLOR.test(stop.color)}
                     />
-                    <div className="flex-1 flex items-center gap-2">
+                    <div className="basis-full min-w-0 sm:basis-auto flex-1 flex items-center gap-2">
                       <input
-                        type="range"
+                        aria-label={`Position en pourcentage ${index + 1}`} type="range"
                         min="0"
                         max="100"
                         value={stop.position}
                         onChange={(e) => updateStop(stop.id, "position", Number(e.target.value))}
-                        className="flex-1"
+                        className="min-w-0 flex-1"
                         style={{ accentColor: toColorInputValue(stop.color) }}
                       />
                       <span className="text-xs font-semibold w-10 text-right" style={{ color: "var(--muted)" }}>{stop.position}%</span>
                     </div>
                     {stops.length > 2 && (
                       <button
-                        onClick={() => removeStop(stop.id)}
+                        aria-label={`Supprimer la couleur ${index + 1}`} onClick={() => removeStop(stop.id)}
                         className="rounded-lg p-1.5 text-xs transition-all hover:bg-red-50"
                         style={{ color: "#dc2626" }}
                       >
@@ -324,7 +324,7 @@ export default function GenerateurGradient() {
 
             {/* CSS Output */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Code CSS</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Code CSS</h2>
               <div className="mt-4 rounded-xl p-4" style={{ background: "#1a1a1a" }}>
                 <pre className="text-sm whitespace-pre-wrap break-all" style={{ fontFamily: "monospace", color: "#e8e8e8" }}>
                   <span style={{ color: "#9333ea" }}>background</span>
@@ -337,7 +337,7 @@ export default function GenerateurGradient() {
 
             {/* Presets */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Presets</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--copper)" }}>Presets</h2>
               <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
                 {PRESETS.map((preset) => {
                   const previewStops = preset.stops.map((s) => `${s.color} ${s.position}%`).join(", ");

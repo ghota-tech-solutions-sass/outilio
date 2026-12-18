@@ -205,63 +205,61 @@ export default function GenerateurSignatureEmail() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Business</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur de <span style={{ color: "var(--primary)" }}>signature email</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Business</div>
+          <h1>Générateur de signature email</h1>
+          <p className="tool-intro">
             Créez une signature email HTML professionnelle. Copiez-la et collez-la dans votre client email.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Form */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Informations</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nom complet</label>
-                  <input type="text" value={nom} onChange={(e) => setNom(e.target.value)}
+                  <label htmlFor="nom-complet" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nom complet</label>
+                  <input id="nom-complet" type="text" value={nom} onChange={(e) => setNom(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Titre / Poste</label>
-                  <input type="text" value={titre} onChange={(e) => setTitre(e.target.value)}
+                  <label htmlFor="titre-poste" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Titre / Poste</label>
+                  <input id="titre-poste" type="text" value={titre} onChange={(e) => setTitre(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Entreprise</label>
-                  <input type="text" value={entreprise} onChange={(e) => setEntreprise(e.target.value)}
+                  <label htmlFor="entreprise" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Entreprise</label>
+                  <input id="entreprise" type="text" value={entreprise} onChange={(e) => setEntreprise(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Téléphone</label>
-                  <input type="text" value={telephone} onChange={(e) => setTelephone(e.target.value)}
+                  <label htmlFor="telephone" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Téléphone</label>
+                  <input id="telephone" type="text" value={telephone} onChange={(e) => setTelephone(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Email</label>
-                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+                  <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Email</label>
+                  <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Site web</label>
-                  <input type="url" value={site} onChange={(e) => setSite(e.target.value)}
+                  <label htmlFor="site-web" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Site web</label>
+                  <input id="site-web" type="url" value={site} onChange={(e) => setSite(e.target.value)}
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>LinkedIn (URL)</label>
-                  <input type="url" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} placeholder="https://linkedin.com/in/..."
+                  <label htmlFor="linkedin-url" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>LinkedIn (URL)</label>
+                  <input id="linkedin-url" type="url" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} placeholder="https://linkedin.com/in/..."
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Twitter / X (URL)</label>
-                  <input type="url" value={twitter} onChange={(e) => setTwitter(e.target.value)} placeholder="https://x.com/..."
+                  <label htmlFor="twitter-x-url" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Twitter / X (URL)</label>
+                  <input id="twitter-x-url" type="url" value={twitter} onChange={(e) => setTwitter(e.target.value)} placeholder="https://x.com/..."
                     className="mt-1 w-full rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }} />
                 </div>
               </div>
@@ -270,9 +268,9 @@ export default function GenerateurSignatureEmail() {
             {/* Style */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Style</h2>
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {TEMPLATES.map((t) => (
-                  <button key={t.id} onClick={() => setTemplate(t.id)}
+                  <button key={t.id} aria-pressed={template === t.id} onClick={() => setTemplate(t.id)}
                     className="rounded-lg border px-4 py-2 text-sm font-medium transition-all"
                     style={{ borderColor: template === t.id ? "var(--primary)" : "var(--border)", background: template === t.id ? "rgba(13,79,60,0.05)" : "transparent", color: template === t.id ? "var(--primary)" : "var(--muted)" }}>
                     {t.label}
@@ -281,9 +279,9 @@ export default function GenerateurSignatureEmail() {
               </div>
               <div className="mt-4">
                 <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Couleur</label>
-                <div className="mt-2 flex gap-2">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {COLORS_LIST.map((c) => (
-                    <button key={c} onClick={() => setCouleur(c)}
+                    <button key={c} aria-label={`Couleur ${c}`} aria-pressed={couleur === c} onClick={() => setCouleur(c)}
                       className="h-8 w-8 rounded-full transition-all" style={{ background: c, outline: couleur === c ? `3px solid ${c}` : "none", outlineOffset: "2px" }} />
                   ))}
                 </div>

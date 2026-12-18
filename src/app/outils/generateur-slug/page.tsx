@@ -60,25 +60,23 @@ export default function GenerateurSlug() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Dev</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur de <span style={{ color: "var(--primary)" }}>slug</span> URL
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Dev</div>
+          <h1>Générateur de slug URL</h1>
+          <p className="tool-intro">
             Transformez n&apos;importe quel texte en slug URL optimisé pour le SEO. Suppression des accents, des ligatures (œ, æ) et des caractères spéciaux.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="tool-panel">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Texte source</h2>
               <textarea
-                value={input}
+                aria-label="Texte source" value={input}
                 onChange={(e) => setInput(e.target.value)}
                 rows={4}
                 className="mt-4 w-full rounded-xl border px-4 py-3 text-sm leading-relaxed"
@@ -87,16 +85,16 @@ export default function GenerateurSlug() {
               />
               <div className="mt-4 flex flex-wrap gap-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Séparateur</label>
-                  <select value={separator} onChange={(e) => setSeparator(e.target.value)}
+                  <label htmlFor="separateur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Séparateur</label>
+                  <select id="separateur" value={separator} onChange={(e) => setSeparator(e.target.value)}
                     className="mt-1 block rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--border)" }}>
                     <option value="-">Tiret (-)</option>
                     <option value="_">Underscore (_)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur max (0 = illimitée)</label>
-                  <input type="number" min="0" value={maxLength} onChange={(e) => setMaxLength(e.target.value)}
+                  <label htmlFor="longueur-max-0-illimitee" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur max (0 = illimitée)</label>
+                  <input id="longueur-max-0-illimitee" type="number" min="0" value={maxLength} onChange={(e) => setMaxLength(e.target.value)}
                     className="mt-1 block w-24 rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--border)" }} />
                 </div>
               </div>
@@ -109,7 +107,7 @@ export default function GenerateurSlug() {
                 <code className="flex-1 text-lg font-bold break-all" style={{ fontFamily: "monospace", color: "var(--primary)" }}>
                   {slug || "(vide)"}
                 </code>
-                <button onClick={copyToClipboard}
+                <button disabled={!slug} onClick={copyToClipboard}
                   className="rounded-lg px-4 py-2 text-xs font-semibold text-white transition-all hover:opacity-90"
                   style={{ background: copied ? "var(--accent)" : "var(--primary)" }}>
                   {copied ? "Copié !" : "Copier"}

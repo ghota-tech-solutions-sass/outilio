@@ -104,27 +104,18 @@ export default function CalculateurSalaire() {
   return (
     <>
       {/* Hero */}
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            Finance
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Calculateur salaire <span style={{ color: "var(--primary)" }}>net / brut</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Convertissez instantanément votre salaire brut en net et inversement.
-            Estimation de l&apos;impôt sur le revenu incluse.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</p>
+          <h1>Calculateur salaire <span style={{ color: "var(--primary)" }}>net / brut</span></h1>
+          <p className="tool-intro">Convertissez instantanément votre salaire brut en net et inversement.
+            Estimation de l&apos;impôt sur le revenu incluse.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Controls */}
             <div className="animate-scale-in rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="flex gap-1 rounded-xl p-1" style={{ background: "var(--surface-alt)" }}>
@@ -152,7 +143,7 @@ export default function CalculateurSalaire() {
 
               <div className="mt-5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="salaire-montant" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Salaire {mode === "brut-to-net" ? "brut" : "net"} {period}
                   </label>
                   <div className="flex gap-1 rounded-lg p-0.5 text-xs" style={{ background: "var(--surface-alt)" }}>
@@ -192,7 +183,7 @@ export default function CalculateurSalaire() {
                 </div>
                 <div className="relative mt-2">
                   <input
-                    type="number"
+                    id="salaire-montant" type="number"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
@@ -253,8 +244,8 @@ export default function CalculateurSalaire() {
 
               <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Statut</label>
-                  <select
+                  <label htmlFor="calculateur-salaire-status" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Statut</label>
+                  <select id="calculateur-salaire-status"
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
@@ -284,8 +275,8 @@ export default function CalculateurSalaire() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Parts fiscales</label>
-                  <input
+                  <label htmlFor="calculateur-salaire-parts" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Parts fiscales</label>
+                  <input id="calculateur-salaire-parts"
                     type="number"
                     step="0.5"
                     min="1"
@@ -401,7 +392,7 @@ export default function CalculateurSalaire() {
             </div>
 
             {/* Cross-link CTAs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                 Vous pourriez aussi vouloir
               </h3>

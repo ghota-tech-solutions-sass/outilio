@@ -6,7 +6,7 @@ import ToolFaqSection from "@/components/ToolFaqSection";
 import ToolHowToSection from "@/components/ToolHowToSection";
 
 function hexToRgb(hex: string): [number, number, number] | null {
-  let h = hex.trim().replace("#", "");
+  let h = hex.trim().replace(/^#/, "");
   if (/^[0-9a-f]{3}$/i.test(h)) h = h.split("").map((c) => c + c).join("");
   const m = h.match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
   return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : null;
@@ -65,7 +65,14 @@ const COMMON_COLORS = [
 ];
 
 export default function ConvertisseurCouleurs() {
-  const [hex, setHex] = useState("#0d4f3c");
+  const [hex, setValidHex] = useState("#0d4f3c");
+  const [hexDraft, setHexDraft] = useState(hex);
+  const setHex = (value: string) => {
+    setHexDraft(value);
+    const parsed = hexToRgb(value);
+    if (parsed) setValidHex(rgbToHex(...parsed));
+  };
+  const draftInvalid = hexToRgb(hexDraft) === null;
   const [copied, setCopied] = useState("");
 
   const rgb = useMemo(() => hexToRgb(hex) || [0, 0, 0], [hex]);
@@ -86,23 +93,24 @@ export default function ConvertisseurCouleurs() {
   const hexStr = hex.toUpperCase();
   const rgbStr = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
   const hslStr = `hsl(${hsl[0]}, ${hsl[1]}%, ${hsl[2]}%)`;
-  const textColor = hsl[2] > 50 ? "#000000" : "#ffffff";
+  const [rLinear, gLinear, bLinear] = rgb.map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * rLinear + 0.7152 * gLinear + 0.0722 * bLinear;
+  const textColor = (luminance + 0.05) ** 2 >= 0.0525 ? "#000000" : "#ffffff";
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Design</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur de <span style={{ color: "var(--primary)" }}>couleurs</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            HEX, RGB, HSL — convertissez vos codes couleur instantanément. Color picker et tableau des couleurs courantes inclus.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Design</div>
+          <h1>Convertisseur de couleurs</h1>
+          <p className="tool-intro">HEX, RGB, HSL — convertissez vos codes couleur instantanément. Color picker et tableau des couleurs courantes inclus.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Preview */}
@@ -118,12 +126,13 @@ export default function ConvertisseurCouleurs() {
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Color Picker</h2>
               <div className="mt-4 flex items-center gap-4">
-                <input type="color" value={hex} onChange={(e) => setHex(e.target.value)}
+                <input aria-label="Choisir une couleur" type="color" value={hex} onChange={(e) => setHex(e.target.value)}
                   className="h-14 w-14 cursor-pointer rounded-xl border-0" />
                 <div className="flex-1">
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>HEX</label>
-                  <input type="text" value={hex} onChange={(e) => setHex(e.target.value)}
+                  <label htmlFor="hex-source" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>HEX</label>
+                  <input id="hex-source" type="text" value={hexDraft} onChange={(e) => setHex(e.target.value)} aria-invalid={draftInvalid} aria-describedby={draftInvalid ? "hex-warning" : undefined}
                     className="mt-1 w-full rounded-xl border px-4 py-3 font-mono text-lg font-bold" style={{ borderColor: "var(--border)" }} />
+                  {draftInvalid && <p id="hex-warning" className="mt-2 text-sm" role="status">Saisissez 3 ou 6 chiffres hexadécimaux. L’aperçu conserve la dernière couleur valide.</p>}
                 </div>
               </div>
             </div>
@@ -137,11 +146,11 @@ export default function ConvertisseurCouleurs() {
               <div className="mt-4 grid grid-cols-3 gap-3">
                 {(["R", "G", "B"] as const).map((c, i) => (
                   <div key={c}>
-                    <label className="text-xs font-bold" style={{ color: c === "R" ? "#dc2626" : c === "G" ? "#16a34a" : "#2563eb" }}>{c}</label>
-                    <input type="range" min="0" max="255" value={rgb[i]}
+                    <label htmlFor={`rgb-${c}`} className="text-xs font-bold" style={{ color: c === "R" ? "#dc2626" : c === "G" ? "#166534" : "#2563eb" }}>{c}</label>
+                    <input aria-label={`Régler ${c} (RGB)`} type="range" min="0" max="255" value={rgb[i]}
                       onChange={(e) => { const v = [...rgb] as [number, number, number]; v[i] = parseInt(e.target.value); updateFromRgb(...v); }}
                       className="mt-1 w-full" />
-                    <input type="number" min="0" max="255" value={rgb[i]}
+                    <input id={`rgb-${c}`} type="number" min="0" max="255" value={rgb[i]}
                       onChange={(e) => { const v = [...rgb] as [number, number, number]; v[i] = parseInt(e.target.value) || 0; updateFromRgb(...v); }}
                       className="mt-1 w-full rounded-lg border px-3 py-2 text-center text-sm font-mono" style={{ borderColor: "var(--border)" }} />
                   </div>
@@ -161,12 +170,12 @@ export default function ConvertisseurCouleurs() {
                   const suffix = i === 0 ? "\u00B0" : "%";
                   return (
                     <div key={c}>
-                      <label className="text-xs font-bold" style={{ color: "var(--foreground)" }}>{c === "H" ? "Teinte" : c === "S" ? "Saturation" : "Luminosité"}</label>
-                      <input type="range" min="0" max={max} value={hsl[i]}
+                      <label htmlFor={`hsl-${c}`} className="text-xs font-bold" style={{ color: "var(--foreground)" }}>{c === "H" ? "Teinte" : c === "S" ? "Saturation" : "Luminosité"}</label>
+                      <input aria-label={`Régler ${c} (HSL)`} type="range" min="0" max={max} value={hsl[i]}
                         onChange={(e) => { const v = [...hsl] as [number, number, number]; v[i] = parseInt(e.target.value); updateFromHsl(...v); }}
                         className="mt-1 w-full" />
                       <div className="mt-1 flex items-center gap-1">
-                        <input type="number" min="0" max={max} value={hsl[i]}
+                        <input id={`hsl-${c}`} type="number" min="0" max={max} value={hsl[i]}
                           onChange={(e) => { const v = [...hsl] as [number, number, number]; v[i] = parseInt(e.target.value) || 0; updateFromHsl(...v); }}
                           className="w-full rounded-lg border px-3 py-2 text-center text-sm font-mono" style={{ borderColor: "var(--border)" }} />
                         <span className="text-xs" style={{ color: "var(--muted)" }}>{suffix}</span>
@@ -215,13 +224,13 @@ export default function ConvertisseurCouleurs() {
                     {COMMON_COLORS.map((c) => {
                       const [r, g, b] = hexToRgb(c.hex) || [0, 0, 0];
                       return (
-                        <tr key={c.hex} onClick={() => setHex(c.hex.toLowerCase())}
-                          className="cursor-pointer border-t transition-opacity hover:opacity-70" style={{ borderColor: "var(--border)" }}>
+                        <tr key={c.hex}
+                          className="border-t" style={{ borderColor: "var(--border)" }}>
                           <td className="py-2 pr-3">
-                            <span className="inline-flex items-center gap-2 font-semibold">
+                            <button type="button" onClick={() => setHex(c.hex.toLowerCase())} className="inline-flex cursor-pointer items-center gap-2 font-semibold underline underline-offset-2">
                               <span className="inline-block h-4 w-4 rounded border" style={{ background: c.hex, borderColor: "var(--border)" }} />
                               {c.name}
-                            </span>
+                            </button>
                           </td>
                           <td className="py-2 pr-3 font-mono">{c.hex}</td>
                           <td className="py-2 font-mono">rgb({r}, {g}, {b})</td>

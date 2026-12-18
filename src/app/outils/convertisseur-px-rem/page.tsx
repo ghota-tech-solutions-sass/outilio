@@ -39,27 +39,23 @@ export default function ConvertisseurPxRem() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Dev</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Convertisseur <span style={{ color: "var(--primary)" }}>PX / REM</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Convertissez les pixels en rem et inversement. Taille de base personnalisable. Indispensable pour le responsive design.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Dev</div>
+          <h1>Convertisseur PX / REM</h1>
+          <p className="tool-intro">Convertissez les pixels en rem et inversement. Taille de base personnalisable. Indispensable pour le responsive design.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Base font size */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Taille de base (html font-size)</h2>
-              <div className="mt-4 flex items-center gap-4">
+              <div className="mt-4 flex flex-wrap items-center gap-4">
                 <input
-                  type="range"
+                  type="range" aria-label="Régler la taille de base en pixels"
                   min="8"
                   max="32"
                   step="1"
@@ -70,7 +66,7 @@ export default function ConvertisseurPxRem() {
                 />
                 <div className="flex items-center gap-1">
                   <input
-                    type="number"
+                    type="number" aria-label="Taille de base en pixels"
                     value={baseFontSize}
                     onChange={(e) => {
                       const v = Number(e.target.value);
@@ -134,13 +130,13 @@ export default function ConvertisseurPxRem() {
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: mode === "px-to-rem" ? "var(--accent)" : "var(--muted)" }}>
+                  <label htmlFor="longueur-source" className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: mode === "px-to-rem" ? "var(--accent)" : "var(--muted)" }}>
                     {mode === "px-to-rem" ? "Pixels (entrée)" : "REM (entrée)"}
                   </label>
                   <div className="mt-2 flex items-center gap-2">
                     <input
                       type="number"
-                      value={mode === "px-to-rem" ? pxValue : remValue}
+                      id="longueur-source" value={mode === "px-to-rem" ? pxValue : remValue}
                       onChange={(e) => mode === "px-to-rem" ? setPxValue(e.target.value) : setRemValue(e.target.value)}
                       className="w-full rounded-xl border px-4 py-3 text-lg font-semibold"
                       style={{ borderColor: "var(--border)", fontFamily: "monospace" }}

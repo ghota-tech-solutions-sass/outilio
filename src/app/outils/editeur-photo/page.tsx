@@ -1183,13 +1183,13 @@ export default function EditeurPhoto() {
   if (!imageLoaded) {
     return (
       <>
-        <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:max-w-[1400px]">
-            <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Image</p>
-            <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-              Éditeur <span style={{ color: "var(--primary)" }}>Photo</span>
+        <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Image</div>
+          <h1>
+              Éditeur Photo
             </h1>
-            <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+            <p className="tool-intro">
               Retouche avancée : ajustements, filtres VSCO, courbes, calques. Tout dans le navigateur.
             </p>
           </div>

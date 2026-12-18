@@ -345,49 +345,33 @@ export default function SimulateurAPL() {
   return (
     <>
       {/* Hero */}
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Logement
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Simulateur <span style={{ color: "var(--primary)" }}>APL</span>
-          </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            Estimez votre aide personnalisée au logement selon les barèmes officiels {paramYear}-{paramYear + 1}. Calcul instantané et détaillé.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Logement</div>
+          <h1>Simulateur APL</h1>
+          <p className="tool-intro">Estimez votre aide personnalisée au logement selon les barèmes officiels {paramYear}-{paramYear + 1}. Calcul instantané et détaillé.</p>
         </div>
       </section>
 
       {/* Main content */}
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             {/* Formulaire */}
             <div
-              className="animate-fade-up stagger-3 rounded-2xl border p-6"
-              style={{ background: "var(--surface)", borderColor: "var(--border)" }}
+              className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6"
             >
               <div className="space-y-4">
                 {/* Loyer */}
                 <div>
-                  <label
+                  <label htmlFor="apl-loyer"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Loyer mensuel (hors charges)
                   </label>
                   <div className="relative mt-2">
-                    <input
+                    <input id="apl-loyer"
                       type="number"
                       min="0"
                       value={loyer}
@@ -437,15 +421,15 @@ export default function SimulateurAPL() {
                 </div>
 
                 {/* Zone + type logement */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label
+                    <label htmlFor="apl-zone"
                       className="text-xs font-semibold uppercase tracking-wider"
                       style={{ color: "var(--muted)" }}
                     >
                       Zone géographique
                     </label>
-                    <select
+                    <select id="apl-zone"
                       value={zone}
                       onChange={(e) => setZone(e.target.value as Zone)}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
@@ -457,13 +441,13 @@ export default function SimulateurAPL() {
                     </select>
                   </div>
                   <div>
-                    <label
+                    <label htmlFor="apl-type-logement"
                       className="text-xs font-semibold uppercase tracking-wider"
                       style={{ color: "var(--muted)" }}
                     >
                       Type de logement
                     </label>
-                    <select
+                    <select id="apl-type-logement"
                       value={typeLogement}
                       onChange={(e) => setTypeLogement(e.target.value as TypeLogement)}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
@@ -477,15 +461,15 @@ export default function SimulateurAPL() {
                 </div>
 
                 {/* Situation + enfants */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label
+                    <label htmlFor="apl-situation"
                       className="text-xs font-semibold uppercase tracking-wider"
                       style={{ color: "var(--muted)" }}
                     >
                       Situation
                     </label>
-                    <select
+                    <select id="apl-situation"
                       value={situation}
                       onChange={(e) => setSituation(e.target.value as Situation)}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
@@ -496,13 +480,13 @@ export default function SimulateurAPL() {
                     </select>
                   </div>
                   <div>
-                    <label
+                    <label htmlFor="apl-nb-enfants"
                       className="text-xs font-semibold uppercase tracking-wider"
                       style={{ color: "var(--muted)" }}
                     >
                       Nombre d&apos;enfants à charge
                     </label>
-                    <input
+                    <input id="apl-nb-enfants"
                       type="number"
                       min="0"
                       max="10"
@@ -516,14 +500,14 @@ export default function SimulateurAPL() {
 
                 {/* Ressources */}
                 <div>
-                  <label
+                  <label htmlFor="apl-ressources"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Ressources annuelles du foyer (12 derniers mois)
                   </label>
                   <div className="relative mt-2">
-                    <input
+                    <input id="apl-ressources"
                       type="number"
                       min="0"
                       value={ressources}
@@ -545,13 +529,13 @@ export default function SimulateurAPL() {
 
                 {/* Statut étudiant */}
                 <div>
-                  <label
+                  <label htmlFor="apl-statut-etudiant"
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Étudiant ?
                   </label>
-                  <select
+                  <select id="apl-statut-etudiant"
                     value={statutEtudiant}
                     onChange={(e) => setStatutEtudiant(e.target.value as StatutEtudiant)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm"
@@ -615,7 +599,7 @@ export default function SimulateurAPL() {
                   : "Montant trop faible pour être versé (seuil : 10 \u20AC)"}
               </p>
               {result.montantAPL > 0 && (
-                <div className="mt-4 flex items-center justify-center gap-8">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-8">
                   <div>
                     <p className="text-xs" style={{ color: "var(--muted)" }}>Loyer</p>
                     <p className="text-lg font-semibold">{fmt(loyerNum)} &euro;</p>
@@ -729,6 +713,7 @@ export default function SimulateurAPL() {
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
             >
               <button
+                aria-expanded={showDetails}
                 onClick={() => setShowDetails(!showDetails)}
                 className="flex w-full items-center justify-between text-left"
               >

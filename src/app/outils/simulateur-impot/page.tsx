@@ -147,29 +147,25 @@ export default function SimulateurImpot() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Finance</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Simulateur <span style={{ color: "var(--primary)" }}>impôt sur le revenu</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Estimez votre impôt sur les revenus {annee} avec le {bareme.estime ? "barème estimé (dernier barème officiel revalorisé de 2 % par an)" : "barème officiel"}. Quotient familial et taux marginal inclus.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</div>
+          <h1>Simulateur impôt sur le revenu</h1>
+          <p className="tool-intro">Estimez votre impôt sur les revenus {annee} avec le {bareme.estime ? "barème estimé (dernier barème officiel revalorisé de 2 % par an)" : "barème officiel"}. Quotient familial et taux marginal inclus.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-lg border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 sm:p-6">
               <div className="space-y-4">
                 {/* Annee de revenus */}
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="impot-annee" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Année de revenus
                   </label>
-                  <select
+                  <select id="impot-annee"
                     value={annee}
                     onChange={(e) => setAnnee(Number(e.target.value))}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold"
@@ -184,11 +180,11 @@ export default function SimulateurImpot() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="impot-revenu" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Revenu net imposable annuel
                   </label>
                   <div className="relative mt-2">
-                    <input type="number" value={revenu} onChange={(e) => setRevenu(e.target.value)}
+                    <input id="impot-revenu" type="number" value={revenu} onChange={(e) => setRevenu(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 text-2xl font-bold tracking-tight"
                       style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-lg" style={{ color: "var(--muted)" }}>&euro;/an</span>
@@ -231,8 +227,8 @@ export default function SimulateurImpot() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Situation</label>
-                    <select value={situation} onChange={(e) => {
+                    <label htmlFor="impot-situation" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Situation</label>
+                    <select id="impot-situation" value={situation} onChange={(e) => {
                       const v = e.target.value;
                       setSituation(v);
                       if (v === "couple" && (parseFloat(parts) || 1) < 2) setParts("2");
@@ -244,8 +240,8 @@ export default function SimulateurImpot() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de parts</label>
-                    <input type="number" step="0.5" min="1" value={parts} onChange={(e) => setParts(e.target.value)}
+                    <label htmlFor="impot-parts" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de parts</label>
+                    <input id="impot-parts" type="number" step="0.5" min="1" value={parts} onChange={(e) => setParts(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
                   </div>
                 </div>
