@@ -537,6 +537,14 @@ export const tools: Tool[] = [
     category: "Image",
   },
   {
+    title: "Images vers PDF",
+    description:
+      "Assemblez vos photos JPEG et PNG dans un PDF A4. Choisissez l’ordre des pages sans envoyer vos images.",
+    href: "/outils/images-vers-pdf",
+    icon: "📷",
+    category: "Image",
+  },
+  {
     title: "Fusionneur PDF",
     description:
       "Fusionnez plusieurs fichiers PDF en un seul document. Glissez-déposez, réordonnez par drag & drop.",
