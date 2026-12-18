@@ -85,26 +85,17 @@ export default function CalculateurPeinture() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
-            Travaux
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Calculateur de <span style={{ color: "var(--primary)" }}>peinture</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez la quantité de peinture nécessaire pour votre pièce. Déduction des portes et fenêtres, choix du nombre de couches et du rendement.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Travaux</p>
+          <h1>Calculateur de <span style={{ color: "var(--primary)" }}>peinture</span></h1>
+          <p className="tool-intro">Calculez la quantité de peinture nécessaire pour votre pièce. Déduction des portes et fenêtres, choix du nombre de couches et du rendement.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Dimensions de la piece */}
             <div className="animate-fade-up stagger-3 rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>
@@ -112,10 +103,10 @@ export default function CalculateurPeinture() {
               </h2>
               <div className="mt-4 grid grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="calculateur-peinture-longueur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Longueur (m)
                   </label>
-                  <input
+                  <input id="calculateur-peinture-longueur"
                     type="number"
                     step="0.01"
                     min="0"
@@ -126,10 +117,10 @@ export default function CalculateurPeinture() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="calculateur-peinture-largeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Largeur (m)
                   </label>
-                  <input
+                  <input id="calculateur-peinture-largeur"
                     type="number"
                     step="0.01"
                     min="0"
@@ -140,10 +131,10 @@ export default function CalculateurPeinture() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="calculateur-peinture-hauteur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Hauteur (m)
                   </label>
-                  <input
+                  <input id="calculateur-peinture-hauteur"
                     type="number"
                     step="0.01"
                     min="0"
@@ -167,10 +158,10 @@ export default function CalculateurPeinture() {
                 <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Portes</p>
                 <div className="mt-2 grid grid-cols-3 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-peinture-nb-portes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Nombre
                     </label>
-                    <input
+                    <input id="calculateur-peinture-nb-portes"
                       type="number"
                       step="1"
                       min="0"
@@ -181,10 +172,10 @@ export default function CalculateurPeinture() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-peinture-porte-largeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Largeur (m)
                     </label>
-                    <input
+                    <input id="calculateur-peinture-porte-largeur"
                       type="number"
                       step="0.01"
                       min="0"
@@ -195,10 +186,10 @@ export default function CalculateurPeinture() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-peinture-porte-hauteur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Hauteur (m)
                     </label>
-                    <input
+                    <input id="calculateur-peinture-porte-hauteur"
                       type="number"
                       step="0.01"
                       min="0"
@@ -216,10 +207,10 @@ export default function CalculateurPeinture() {
                 <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Fenêtres</p>
                 <div className="mt-2 grid grid-cols-3 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-peinture-nb-fenetres" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Nombre
                     </label>
-                    <input
+                    <input id="calculateur-peinture-nb-fenetres"
                       type="number"
                       step="1"
                       min="0"
@@ -230,10 +221,10 @@ export default function CalculateurPeinture() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-peinture-fenetre-largeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Largeur (m)
                     </label>
-                    <input
+                    <input id="calculateur-peinture-fenetre-largeur"
                       type="number"
                       step="0.01"
                       min="0"
@@ -244,10 +235,10 @@ export default function CalculateurPeinture() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                    <label htmlFor="calculateur-peinture-fenetre-hauteur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                       Hauteur (m)
                     </label>
-                    <input
+                    <input id="calculateur-peinture-fenetre-hauteur"
                       type="number"
                       step="0.01"
                       min="0"
@@ -290,10 +281,10 @@ export default function CalculateurPeinture() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                  <label htmlFor="calculateur-peinture-rendement" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Rendement (m&sup2;/L)
                   </label>
-                  <input
+                  <input id="calculateur-peinture-rendement"
                     type="number"
                     step="0.5"
                     min="1"

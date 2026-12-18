@@ -87,44 +87,40 @@ export default function CalculateurRetraite() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Retraite</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Âge de départ à la <span style={{ color: "var(--primary)" }}>retraite</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Estimez votre âge de départ selon la réforme 2023, suspendue par la LFSS 2026. Trimestres requis et restants.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Retraite</p>
+          <h1>Âge de départ à la <span style={{ color: "var(--primary)" }}>retraite</span></h1>
+          <p className="tool-intro">Estimez votre âge de départ selon la réforme 2023, suspendue par la LFSS 2026. Trimestres requis et restants.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+          <div className="min-w-0 lg:col-span-2 space-y-6">
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de naissance</label>
-                  <input type="number" min={MIN_ANNEE} max={MAX_ANNEE} value={anneeNaissance} onChange={(e) => setAnneeNaissance(e.target.value)}
+                  <label htmlFor="calculateur-retraite-annee-naissance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Année de naissance</label>
+                  <input id="calculateur-retraite-annee-naissance" type="number" min={MIN_ANNEE} max={MAX_ANNEE} value={anneeNaissance} onChange={(e) => setAnneeNaissance(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Mois de naissance</label>
-                  <select value={moisNaissance} onChange={(e) => setMoisNaissance(e.target.value)}
+                  <label htmlFor="calculateur-retraite-mois-naissance" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Mois de naissance</label>
+                  <select id="calculateur-retraite-mois-naissance" value={moisNaissance} onChange={(e) => setMoisNaissance(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }}>
                     {MOIS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Âge début de carrière</label>
-                  <input type="number" value={ageDebut} onChange={(e) => setAgeDebut(e.target.value)}
+                  <label htmlFor="calculateur-retraite-age-debut" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Âge début de carrière</label>
+                  <input id="calculateur-retraite-age-debut" type="number" value={ageDebut} onChange={(e) => setAgeDebut(e.target.value)}
                     placeholder="22" className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
                   <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>22 ans si vide</p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Trimestres cotisés (optionnel)</label>
-                  <input type="number" value={trimestresCotises} onChange={(e) => setTrimestresCotises(e.target.value)}
+                  <label htmlFor="calculateur-retraite-trimestres-cotises" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Trimestres cotisés (optionnel)</label>
+                  <input id="calculateur-retraite-trimestres-cotises" type="number" value={trimestresCotises} onChange={(e) => setTrimestresCotises(e.target.value)}
                     placeholder="Auto" className="mt-2 w-full rounded-xl border px-4 py-3 text-sm" style={{ borderColor: "var(--border)" }} />
                 </div>
               </div>
@@ -158,7 +154,7 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Progress bar */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Progression trimestres</h2>
                   <div className="mt-4">
                     <div className="flex justify-between text-sm" style={{ color: "var(--muted)" }}>
@@ -186,7 +182,7 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Taux plein vs decote */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Taux plein vs décote</h2>
                   <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     <p>
@@ -207,7 +203,7 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Agirc-Arrco */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Retraite complémentaire Agirc-Arrco</h2>
                   <div className="mt-4 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                     <p>
@@ -228,7 +224,7 @@ export default function CalculateurRetraite() {
                 </div>
 
                 {/* Table reforme */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Réforme retraite 2023 (suspendue en 2026)</h2>
                   <div className="mt-4 overflow-x-auto">
                     <table className="w-full text-sm">

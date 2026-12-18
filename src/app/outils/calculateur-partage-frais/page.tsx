@@ -124,23 +124,19 @@ export default function CalculateurPartageFrais() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Quotidien</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>Partage de Frais</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Ajoutez les participants et les dépenses : l&apos;outil calcule automatiquement qui doit rembourser qui, avec peu de virements.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Quotidien</p>
+          <h1>Calculateur <span style={{ color: "var(--primary)" }}>Partage de Frais</span></h1>
+          <p className="tool-intro">Ajoutez les participants et les dépenses : l&apos;outil calcule automatiquement qui doit rembourser qui, avec peu de virements.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Personnes */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Participants</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {personnes.map((p) => (
@@ -153,11 +149,12 @@ export default function CalculateurPartageFrais() {
               <div className="mt-4 flex gap-2">
                 <input
                   type="text"
+                  aria-label="Nom du participant à ajouter"
                   value={nouvellePersonne}
                   onChange={(e) => setNouvellePersonne(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && ajouterPersonne()}
                   placeholder="Nom du participant"
-                  className="flex-1 rounded-xl border px-4 py-3 text-sm"
+                  className="min-w-0 flex-1 rounded-xl border px-4 py-3 text-sm"
                   style={{ borderColor: "var(--border)" }}
                 />
                 <button
@@ -171,12 +168,13 @@ export default function CalculateurPartageFrais() {
             </div>
 
             {/* Depenses */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Dépenses</h2>
               <div className="mt-4 space-y-3">
-                {depenses.map((d) => (
+                {depenses.map((d, index) => (
                   <div key={d.id} className="flex flex-wrap items-center gap-3 rounded-xl p-3" style={{ background: "var(--surface-alt)" }}>
                     <select
+                      aria-label={`Payeur de la dépense ${index + 1}`}
                       value={d.payeur}
                       onChange={(e) => modifierDepense(d.id, "payeur", e.target.value)}
                       className="rounded-lg border px-3 py-2 text-sm font-medium"
@@ -192,6 +190,7 @@ export default function CalculateurPartageFrais() {
                         type="number"
                         min="0"
                         step="0.01"
+                        aria-label={`Montant de la dépense ${index + 1}`}
                         value={d.montant}
                         onChange={(e) => modifierDepense(d.id, "montant", e.target.value)}
                         placeholder="0"
@@ -203,13 +202,14 @@ export default function CalculateurPartageFrais() {
                     <span className="text-xs" style={{ color: "var(--muted)" }}>pour</span>
                     <input
                       type="text"
+                      aria-label={`Description de la dépense ${index + 1}`}
                       value={d.description}
                       onChange={(e) => modifierDepense(d.id, "description", e.target.value)}
                       placeholder="Description"
                       className="flex-1 min-w-[120px] rounded-lg border px-3 py-2 text-sm"
                       style={{ borderColor: "var(--border)" }}
                     />
-                    <button onClick={() => supprimerDepense(d.id)} className="text-sm opacity-50 hover:opacity-100" aria-label="Supprimer">&times;</button>
+                    <button onClick={() => supprimerDepense(d.id)} className="text-sm opacity-50 hover:opacity-100" aria-label={`Supprimer la dépense ${index + 1}`}>&times;</button>
                   </div>
                 ))}
               </div>
@@ -239,7 +239,7 @@ export default function CalculateurPartageFrais() {
             </div>
 
             {/* Resume par personne */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Résumé par personne</h2>
               <div className="mt-4 space-y-3">
                 {personnes.map((p) => {
@@ -265,7 +265,7 @@ export default function CalculateurPartageFrais() {
 
             {/* Remboursements */}
             {resultats.remboursements.length > 0 && (
-              <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Remboursements nécessaires</h2>
                 <div className="mt-4 space-y-3">
                   {resultats.remboursements.map((r, i) => (

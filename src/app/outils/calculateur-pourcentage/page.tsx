@@ -15,39 +15,35 @@ export default function CalculateurPourcentage() {
 
   const fmt = (n: number) => isFinite(n) ? n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—";
 
-  const result1 = (parseFloat(pct) || 0) / 100 * (parseFloat(of) || 0);
-  const numA = parseFloat(valA) || 0;
-  const numTotal = parseFloat(total) || 0;
+  const result1 = parseFloat(pct) / 100 * parseFloat(of);
+  const numA = parseFloat(valA);
+  const numTotal = parseFloat(total);
   // Division par zéro : NaN, affiche "—" par fmt
-  const result2 = numA === 0 ? NaN : ((parseFloat(valB) || 0) - numA) / Math.abs(numA) * 100;
-  const result3 = numTotal === 0 ? NaN : (parseFloat(part) || 0) / numTotal * 100;
+  const result2 = numA === 0 ? NaN : (parseFloat(valB) - numA) / Math.abs(numA) * 100;
+  const result3 = numTotal === 0 ? NaN : parseFloat(part) / numTotal * 100;
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Mathématiques</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur de <span style={{ color: "var(--primary)" }}>pourcentage</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Trois modes de calcul instantanés : combien fait X % de Y, variation entre 2 valeurs et
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Mathématiques</p>
+          <h1>Calculateur de <span style={{ color: "var(--primary)" }}>pourcentage</span></h1>
+          <p className="tool-intro">Trois modes de calcul instantanés : combien fait X % de Y, variation entre 2 valeurs et
             part en pourcentage. Pour les remises, évolutions de prix, répartitions de budget, taux
-            de conversion. Outil gratuit, sans inscription, calculs locaux.
-          </p>
+            de conversion. Outil gratuit, sans inscription, calculs locaux.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode 1: X% of Y */}
             <CalcBlock title="Combien fait X% de Y ?">
-              <div className="flex items-center gap-3">
-                <input type="number" value={pct} onChange={(e) => setPct(e.target.value)}
+              <div className="flex flex-wrap items-center gap-3">
+                <input type="number" aria-label="Pourcentage à appliquer" value={pct} onChange={(e) => setPct(e.target.value)}
                   className="w-24 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span style={{ color: "var(--muted)" }}>% de</span>
-                <input type="number" value={of} onChange={(e) => setOf(e.target.value)}
+                <input type="number" aria-label="Valeur de référence" value={of} onChange={(e) => setOf(e.target.value)}
                   className="w-32 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span style={{ color: "var(--muted)" }}>=</span>
                 <span className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result1)}</span>
@@ -56,30 +52,30 @@ export default function CalculateurPourcentage() {
 
             {/* Mode 2: Variation */}
             <CalcBlock title="Variation en pourcentage">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span className="text-sm" style={{ color: "var(--muted)" }}>De</span>
-                <input type="number" value={valA} onChange={(e) => setValA(e.target.value)}
+                <input type="number" aria-label="Valeur de départ" value={valA} onChange={(e) => setValA(e.target.value)}
                   className="w-28 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span className="text-sm" style={{ color: "var(--muted)" }}>à</span>
-                <input type="number" value={valB} onChange={(e) => setValB(e.target.value)}
+                <input type="number" aria-label="Valeur d’arrivée" value={valB} onChange={(e) => setValB(e.target.value)}
                   className="w-28 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span style={{ color: "var(--muted)" }}>=</span>
                 <span className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: result2 >= 0 ? "var(--primary)" : "#dc2626" }}>
-                  {result2 >= 0 ? "+" : ""}{fmt(result2)}%
+                  {Number.isFinite(result2) ? `${result2 > 0 ? "+" : ""}${fmt(result2)} %` : "—"}
                 </span>
               </div>
             </CalcBlock>
 
             {/* Mode 3: Part of total */}
             <CalcBlock title="Quel pourcentage représente X sur Y ?">
-              <div className="flex items-center gap-3">
-                <input type="number" value={part} onChange={(e) => setPart(e.target.value)}
+              <div className="flex flex-wrap items-center gap-3">
+                <input type="number" aria-label="Partie" value={part} onChange={(e) => setPart(e.target.value)}
                   className="w-28 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span className="text-sm" style={{ color: "var(--muted)" }}>sur</span>
-                <input type="number" value={total} onChange={(e) => setTotal(e.target.value)}
+                <input type="number" aria-label="Total" value={total} onChange={(e) => setTotal(e.target.value)}
                   className="w-28 rounded-xl border px-3 py-3 text-center text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 <span style={{ color: "var(--muted)" }}>=</span>
-                <span className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result3)}%</span>
+                <span className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{Number.isFinite(result3) ? `${fmt(result3)} %` : "—"}</span>
               </div>
             </CalcBlock>
 
@@ -252,8 +248,8 @@ export default function CalculateurPourcentage() {
 
 function CalcBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-      <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>{title}</h2>
+    <div className="tool-panel">
+      <h2>{title}</h2>
       <div className="mt-4">{children}</div>
     </div>
   );

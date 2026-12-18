@@ -71,33 +71,29 @@ export default function CalculateurTDEE() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Santé</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>TDEE / Calories</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Estimez votre dépense énergétique totale et vos besoins caloriques journaliers avec la formule Mifflin-St Jeor.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Santé</p>
+          <h1>Calculateur <span style={{ color: "var(--primary)" }}>TDEE / Calories</span></h1>
+          <p className="tool-intro">Estimez votre dépense énergétique totale et vos besoins caloriques journaliers avec la formule Mifflin-St Jeor.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Âge (ans)</label>
-                  <input type="number" value={age} onChange={(e) => setAge(e.target.value)}
+                  <label htmlFor="calculateur-tdee-calories-age" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Âge (ans)</label>
+                  <input id="calculateur-tdee-calories-age" type="number" value={age} onChange={(e) => setAge(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Sexe</label>
                   <div className="mt-2 flex gap-2">
-                    <button onClick={() => setSexe("homme")}
+                    <button aria-pressed={sexe === "homme"} onClick={() => setSexe("homme")}
                       className="flex-1 rounded-xl border px-4 py-4 text-sm font-bold transition-colors"
                       style={{
                         borderColor: sexe === "homme" ? "var(--primary)" : "var(--border)",
@@ -106,7 +102,7 @@ export default function CalculateurTDEE() {
                       }}>
                       Homme
                     </button>
-                    <button onClick={() => setSexe("femme")}
+                    <button aria-pressed={sexe === "femme"} onClick={() => setSexe("femme")}
                       className="flex-1 rounded-xl border px-4 py-4 text-sm font-bold transition-colors"
                       style={{
                         borderColor: sexe === "femme" ? "var(--primary)" : "var(--border)",
@@ -118,20 +114,20 @@ export default function CalculateurTDEE() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Poids (kg)</label>
-                  <input type="number" value={poids} onChange={(e) => setPoids(e.target.value)}
+                  <label htmlFor="calculateur-tdee-calories-poids" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Poids (kg)</label>
+                  <input id="calculateur-tdee-calories-poids" type="number" value={poids} onChange={(e) => setPoids(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taille (cm)</label>
-                  <input type="number" value={taille} onChange={(e) => setTaille(e.target.value)}
+                  <label htmlFor="calculateur-tdee-calories-taille" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taille (cm)</label>
+                  <input id="calculateur-tdee-calories-taille" type="number" value={taille} onChange={(e) => setTaille(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
 
               <div className="mt-4">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Niveau d&apos;activité</label>
-                <select value={activite} onChange={(e) => setActivite(Number(e.target.value))}
+                <label htmlFor="calculateur-tdee-calories-activite" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Niveau d&apos;activité</label>
+                <select id="calculateur-tdee-calories-activite" value={activite} onChange={(e) => setActivite(Number(e.target.value))}
                   className="mt-2 w-full rounded-xl border px-4 py-4 text-sm font-medium" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                   {ACTIVITY_LEVELS.map((level, i) => (
                     <option key={i} value={i}>{level.label}</option>
@@ -217,7 +213,7 @@ export default function CalculateurTDEE() {
                 )}
 
                 {/* Macros */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Exemple de répartition dans les repères ANSES (maintien)</h2>
                   <div className="mt-4 grid grid-cols-3 gap-4">
                     <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-alt)" }}>

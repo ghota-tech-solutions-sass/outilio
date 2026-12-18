@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 
-type Shape = "rectangle" | "circle" | "triangle" | "trapezoid";
+import { areaInSquareMetres, type Shape } from "./surface";
 
 export default function CalculateurSurface() {
   const [shape, setShape] = useState<Shape>("rectangle");
@@ -17,24 +17,9 @@ export default function CalculateurSurface() {
   const [hauteurTrap, setHauteurTrap] = useState("4");
 
   const result = useMemo(() => {
-    let areaM2 = 0;
-
-    switch (shape) {
-      case "rectangle":
-        areaM2 = (parseFloat(largeur) || 0) * (parseFloat(longueur) || 0);
-        break;
-      case "circle":
-        areaM2 = Math.PI * Math.pow(parseFloat(rayon) || 0, 2);
-        break;
-      case "triangle":
-        areaM2 = ((parseFloat(base) || 0) * (parseFloat(hauteur) || 0)) / 2;
-        break;
-      case "trapezoid":
-        areaM2 = (((parseFloat(grandeBase) || 0) + (parseFloat(petiteBase) || 0)) * (parseFloat(hauteurTrap) || 0)) / 2;
-        break;
-    }
-
-    if (areaM2 <= 0) return null;
+    const areaM2 = areaInSquareMetres(shape, shape === "rectangle" ? [largeur, longueur]
+      : shape === "circle" ? [rayon] : shape === "triangle" ? [base, hauteur] : [grandeBase, petiteBase, hauteurTrap]);
+    if (areaM2 === null) return null;
 
     return {
       m2: areaM2,
@@ -58,27 +43,23 @@ export default function CalculateurSurface() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Maths</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur de <span style={{ color: "var(--primary)" }}>surface</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez la surface de rectangles, cercles, triangles et trapèzes. Résultat en m&sup2; et conversion en autres unités.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Maths</p>
+          <h1>Calculateur de <span style={{ color: "var(--primary)" }}>surface</span></h1>
+          <p className="tool-intro">Calculez la surface de rectangles, cercles, triangles et trapèzes. Résultat en m&sup2; et conversion en autres unités.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Shape selector */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Forme</h2>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {shapes.map((s) => (
-                  <button key={s.key} onClick={() => setShape(s.key)}
+                  <button key={s.key} aria-pressed={shape === s.key} onClick={() => setShape(s.key)}
                     className="rounded-xl border px-4 py-4 text-center transition-all"
                     style={{
                       borderColor: shape === s.key ? "var(--primary)" : "var(--border)",
@@ -93,40 +74,40 @@ export default function CalculateurSurface() {
             </div>
 
             {/* Dimensions */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Dimensions (en mètres)</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 {shape === "rectangle" && (
                   <>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur (m)</label>
-                      <input type="number" step="0.01" value={longueur} onChange={(e) => setLongueur(e.target.value)}
+                      <label htmlFor="calculateur-surface-longueur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Longueur (m)</label>
+                      <input id="calculateur-surface-longueur" type="number" min="0" step="0.01" value={longueur} onChange={(e) => setLongueur(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Largeur (m)</label>
-                      <input type="number" step="0.01" value={largeur} onChange={(e) => setLargeur(e.target.value)}
+                      <label htmlFor="calculateur-surface-largeur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Largeur (m)</label>
+                      <input id="calculateur-surface-largeur" type="number" min="0" step="0.01" value={largeur} onChange={(e) => setLargeur(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                   </>
                 )}
                 {shape === "circle" && (
                   <div className="col-span-2">
-                    <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Rayon (m)</label>
-                    <input type="number" step="0.01" value={rayon} onChange={(e) => setRayon(e.target.value)}
+                    <label htmlFor="calculateur-surface-rayon" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Rayon (m)</label>
+                    <input id="calculateur-surface-rayon" type="number" min="0" step="0.01" value={rayon} onChange={(e) => setRayon(e.target.value)}
                       className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                   </div>
                 )}
                 {shape === "triangle" && (
                   <>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Base (m)</label>
-                      <input type="number" step="0.01" value={base} onChange={(e) => setBase(e.target.value)}
+                      <label htmlFor="calculateur-surface-base" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Base (m)</label>
+                      <input id="calculateur-surface-base" type="number" min="0" step="0.01" value={base} onChange={(e) => setBase(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Hauteur (m)</label>
-                      <input type="number" step="0.01" value={hauteur} onChange={(e) => setHauteur(e.target.value)}
+                      <label htmlFor="calculateur-surface-hauteur" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Hauteur (m)</label>
+                      <input id="calculateur-surface-hauteur" type="number" min="0" step="0.01" value={hauteur} onChange={(e) => setHauteur(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                   </>
@@ -134,18 +115,18 @@ export default function CalculateurSurface() {
                 {shape === "trapezoid" && (
                   <>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Grande base (m)</label>
-                      <input type="number" step="0.01" value={grandeBase} onChange={(e) => setGrandeBase(e.target.value)}
+                      <label htmlFor="calculateur-surface-grande-base" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Grande base (m)</label>
+                      <input id="calculateur-surface-grande-base" type="number" min="0" step="0.01" value={grandeBase} onChange={(e) => setGrandeBase(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Petite base (m)</label>
-                      <input type="number" step="0.01" value={petiteBase} onChange={(e) => setPetiteBase(e.target.value)}
+                      <label htmlFor="calculateur-surface-petite-base" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Petite base (m)</label>
+                      <input id="calculateur-surface-petite-base" type="number" min="0" step="0.01" value={petiteBase} onChange={(e) => setPetiteBase(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div className="col-span-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Hauteur (m)</label>
-                      <input type="number" step="0.01" value={hauteurTrap} onChange={(e) => setHauteurTrap(e.target.value)}
+                      <label htmlFor="calculateur-surface-hauteur-trap" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Hauteur (m)</label>
+                      <input id="calculateur-surface-hauteur-trap" type="number" min="0" step="0.01" value={hauteurTrap} onChange={(e) => setHauteurTrap(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                   </>
@@ -153,6 +134,7 @@ export default function CalculateurSurface() {
               </div>
             </div>
 
+            {!result && <p role="status">Renseignez des dimensions strictement positives pour calculer la surface.</p>}
             {result && (
               <>
                 <div className="rounded-2xl border p-6 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
@@ -160,7 +142,7 @@ export default function CalculateurSurface() {
                   <p className="mt-2 text-4xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>{fmt(result.m2)} m&sup2;</p>
                 </div>
 
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Conversions</h2>
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {[

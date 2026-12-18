@@ -73,28 +73,24 @@ export default function CalculateurTJMFreelance() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Business</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>TJM Freelance</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Déterminez votre Taux Journalier Moyen idéal en fonction de votre salaire net souhaité, vos charges et vos frais professionnels.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Business</p>
+          <h1>Calculateur <span style={{ color: "var(--primary)" }}>TJM Freelance</span></h1>
+          <p className="tool-intro">Déterminez votre Taux Journalier Moyen idéal en fonction de votre salaire net souhaité, vos charges et vos frais professionnels.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 [overflow-wrap:anywhere] lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Vos paramètres</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Activité / statut</label>
-                  <select value={activite} onChange={(e) => handleActiviteChange(e.target.value as ActiviteMicro)}
+                  <label htmlFor="calculateur-tjm-freelance-activite" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Activité / statut</label>
+                  <select id="calculateur-tjm-freelance-activite" value={activite} onChange={(e) => handleActiviteChange(e.target.value as ActiviteMicro)}
                     className="mt-2 w-full rounded-xl border px-4 py-3 text-sm font-semibold" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                     {(Object.entries(BAREME_MICRO) as [ActiviteMicro, typeof BAREME_MICRO[ActiviteMicro]][]).map(([key, v]) => (
                       <option key={key} value={key}>{v.label}{key !== "autre" ? ` (${(v.charges + v.cfp).toFixed(1)}%)` : ""}</option>
@@ -105,35 +101,35 @@ export default function CalculateurTJMFreelance() {
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Salaire net mensuel souhaité (avant impôt)</label>
+                  <label htmlFor="calculateur-tjm-freelance-salaire-net" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Salaire net mensuel souhaité (avant impôt)</label>
                   <div className="relative mt-2">
-                    <input type="number" value={salaireNet} onChange={(e) => setSalaireNet(e.target.value)}
+                    <input id="calculateur-tjm-freelance-salaire-net" type="number" value={salaireNet} onChange={(e) => setSalaireNet(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold" style={{ color: "var(--muted)" }}>&euro;</span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Charges sociales totales</label>
+                  <label htmlFor="calculateur-tjm-freelance-taux-charges" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Charges sociales totales</label>
                   <div className="relative mt-2">
-                    <input type="number" value={tauxCharges} onChange={(e) => { setTauxCharges(e.target.value); setActivite("autre"); }}
+                    <input id="calculateur-tjm-freelance-taux-charges" type="number" value={tauxCharges} onChange={(e) => { setTauxCharges(e.target.value); setActivite("autre"); }}
                       className="w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold" style={{ color: "var(--muted)" }}>%</span>
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Jours travaillés / mois</label>
-                  <input type="number" value={joursTravaillesMois} onChange={(e) => setJoursTravaillesMois(e.target.value)}
+                  <label htmlFor="calculateur-tjm-freelance-jours-travailles-mois" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Jours travaillés / mois</label>
+                  <input id="calculateur-tjm-freelance-jours-travailles-mois" type="number" value={joursTravaillesMois} onChange={(e) => setJoursTravaillesMois(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Jours de congé / an</label>
-                  <input type="number" value={joursConge} onChange={(e) => setJoursConge(e.target.value)}
+                  <label htmlFor="calculateur-tjm-freelance-jours-conge" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Jours de congé / an</label>
+                  <input id="calculateur-tjm-freelance-jours-conge" type="number" value={joursConge} onChange={(e) => setJoursConge(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Frais mensuels (mutuelle, coworking, matériel...)</label>
+                  <label htmlFor="calculateur-tjm-freelance-frais-mensuels" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Frais mensuels (mutuelle, coworking, matériel...)</label>
                   <div className="relative mt-2">
-                    <input type="number" value={fraisMensuels} onChange={(e) => setFraisMensuels(e.target.value)}
+                    <input id="calculateur-tjm-freelance-frais-mensuels" type="number" value={fraisMensuels} onChange={(e) => setFraisMensuels(e.target.value)}
                       className="w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold" style={{ color: "var(--muted)" }}>&euro;/mois</span>
                   </div>
@@ -166,7 +162,7 @@ export default function CalculateurTJMFreelance() {
             </div>
 
             {/* Details */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail annuel</h2>
               <div className="mt-4 space-y-3">
                 {[

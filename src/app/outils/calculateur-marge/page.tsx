@@ -55,23 +55,19 @@ export default function CalculateurMarge() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Business</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur de <span style={{ color: "var(--primary)" }}>marge</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez votre marge commerciale, taux de marge et markup. Calcul direct ou inverse.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Business</p>
+          <h1>Calculateur de <span style={{ color: "var(--primary)" }}>marge</span></h1>
+          <p className="tool-intro">Calculez votre marge commerciale, taux de marge et markup. Calcul direct ou inverse.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Mode de calcul</h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <button onClick={() => setMode("forward")}
@@ -98,32 +94,32 @@ export default function CalculateurMarge() {
             </div>
 
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Paramètres</h2>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 {mode === "forward" ? (
                   <>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;achat HT (&euro;)</label>
-                      <input type="number" step="0.01" value={prixAchat} onChange={(e) => setPrixAchat(e.target.value)}
+                      <label htmlFor="calculateur-marge-prix-achat" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;achat HT (&euro;)</label>
+                      <input id="calculateur-marge-prix-achat" type="number" step="0.01" value={prixAchat} onChange={(e) => setPrixAchat(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix de vente HT (&euro;)</label>
-                      <input type="number" step="0.01" value={prixVente} onChange={(e) => setPrixVente(e.target.value)}
+                      <label htmlFor="calculateur-marge-prix-vente" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix de vente HT (&euro;)</label>
+                      <input id="calculateur-marge-prix-vente" type="number" step="0.01" value={prixVente} onChange={(e) => setPrixVente(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                   </>
                 ) : (
                   <>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;achat HT (&euro;)</label>
-                      <input type="number" step="0.01" value={prixAchatReverse} onChange={(e) => setPrixAchatReverse(e.target.value)}
+                      <label htmlFor="calculateur-marge-prix-achat-reverse" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Prix d&apos;achat HT (&euro;)</label>
+                      <input id="calculateur-marge-prix-achat-reverse" type="number" step="0.01" value={prixAchatReverse} onChange={(e) => setPrixAchatReverse(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux de marque cible (% sur PV)</label>
-                      <input type="number" step="0.1" value={margeTarget} onChange={(e) => setMargeTarget(e.target.value)}
+                      <label htmlFor="calculateur-marge-marge-target" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Taux de marque cible (% sur PV)</label>
+                      <input id="calculateur-marge-marge-target" type="number" step="0.1" value={margeTarget} onChange={(e) => setMargeTarget(e.target.value)}
                         className="mt-2 w-full rounded-xl border px-4 py-3 text-lg font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       <p className="mt-1 text-[10px]" style={{ color: "var(--muted)" }}>Convention PCG : marque = (PV-PA)/PV</p>
                     </div>
@@ -164,7 +160,7 @@ export default function CalculateurMarge() {
                 )}
 
                 {/* Visual bar */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Répartition du prix de vente</h2>
                   <div className="mt-4 flex h-8 overflow-hidden rounded-full">
                     <div className="flex items-center justify-center text-xs font-bold text-white" style={{ width: `${(result.achat / result.vente) * 100}%`, background: "var(--primary)", minWidth: "20%" }}>

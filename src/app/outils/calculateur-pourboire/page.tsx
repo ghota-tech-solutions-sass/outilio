@@ -28,47 +28,45 @@ export default function CalculateurPourboire() {
   const tauxEffectif = m > 0 ? (pourboire / m) * 100 : 0;
   const pourboireParPersonne = pourboire / p;
   // Partage exact : le total en centimes ne se divise pas toujours par le nombre de convives
-  const centimesNonDivisibles = !arrondi && p > 1 && Math.round(totalTheorique * 100) % p !== 0;
+  const totalCentimes = Math.round((totalTheorique + Number.EPSILON) * 100);
+  const partsMajorees = totalCentimes % p;
+  const partBasseCentimes = Math.floor(totalCentimes / p);
 
   const fmt = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Restaurant</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur <span style={{ color: "var(--primary)" }}>Pourboire</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez le pourboire et partagez l&apos;addition entre convives. En France, le service est déjà compris dans les prix : le pourboire reste facultatif.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Restaurant</p>
+          <h1>Calculateur <span style={{ color: "var(--primary)" }}>Pourboire</span></h1>
+          <p className="tool-intro">Calculez le pourboire et partagez l&apos;addition entre convives. En France, le service est déjà compris dans les prix : le pourboire reste facultatif.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Inputs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant de l&apos;addition (&euro;)</label>
-                  <input type="number" min="0" step="0.01" value={montant} onChange={(e) => setMontant(e.target.value)}
+                  <label htmlFor="calculateur-pourboire-montant" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant de l&apos;addition (&euro;)</label>
+                  <input id="calculateur-pourboire-montant" type="number" min="0" step="0.01" value={montant} onChange={(e) => setMontant(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de personnes</label>
-                  <input type="number" min="1" max="50" value={personnes} onChange={(e) => setPersonnes(e.target.value)}
+                  <label htmlFor="calculateur-pourboire-personnes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Nombre de personnes</label>
+                  <input id="calculateur-pourboire-personnes" type="number" min="1" max="50" value={personnes} onChange={(e) => setPersonnes(e.target.value)}
                     className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                 </div>
               </div>
 
               <div className="mt-6">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Pourboire : {pourcentage}%</label>
-                <input type="range" min="0" max="30" step="1" value={pourcentage} onChange={(e) => setPourcentage(Number(e.target.value))}
+                <label htmlFor="calculateur-pourboire-pourcentage" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Pourboire : {pourcentage}%</label>
+                <input id="calculateur-pourboire-pourcentage" type="range" min="0" max="30" step="1" value={pourcentage} onChange={(e) => setPourcentage(Number(e.target.value))}
                   className="mt-2 w-full" />
-                <div className="mt-2 flex gap-2">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {PRESETS.map((pct) => (
                     <button key={pct} onClick={() => setPourcentage(pct)}
                       className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-all"
@@ -89,7 +87,7 @@ export default function CalculateurPourboire() {
 
             {/* Results */}
             <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-6 min-[380px]:grid-cols-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Pourboire total</p>
                   <p className="mt-2 text-5xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>
@@ -113,7 +111,7 @@ export default function CalculateurPourboire() {
             {(p > 1 || arrondi) && (
               <div className="rounded-2xl border p-8 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Par personne ({p} {p > 1 ? "personnes" : "personne"})</p>
-                <div className="mt-4 grid grid-cols-2 gap-6">
+                <div className="mt-4 grid grid-cols-1 gap-6 min-[380px]:grid-cols-2">
                   <div>
                     <p className="text-xs font-medium" style={{ color: "var(--muted)" }}>Pourboire</p>
                     <p className="mt-1 text-3xl font-bold" style={{ fontFamily: "var(--font-display)", color: "var(--accent)" }}>
@@ -127,16 +125,16 @@ export default function CalculateurPourboire() {
                     </p>
                   </div>
                 </div>
-                {centimesNonDivisibles && (
+                {!arrondi && Number.isSafeInteger(totalCentimes) && partsMajorees > 0 && (
                   <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
-                    Montant arrondi au centime : selon les convives, la part réelle peut varier d&apos;un centime.
+                    Répartition au centime : {p - partsMajorees} × {fmt(partBasseCentimes / 100)} € et {partsMajorees} × {fmt((partBasseCentimes + 1) / 100)} €.
                   </p>
                 )}
               </div>
             )}
 
             {/* Comparison table */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Comparaison des taux</h2>
               <div className="mt-4 space-y-2">
                 {[5, 10, 15, 20, 25].map((pct) => {

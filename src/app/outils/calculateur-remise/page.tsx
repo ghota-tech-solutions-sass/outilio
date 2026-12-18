@@ -70,44 +70,40 @@ export default function CalculateurRemise() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Shopping</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Calculateur de <span style={{ color: "var(--primary)" }}>remise</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Calculez le prix final après une ou plusieurs réductions. Cumulez pourcentages et montants fixes.
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Shopping</p>
+          <h1>Calculateur de <span style={{ color: "var(--primary)" }}>remise</span></h1>
+          <p className="tool-intro">Calculez le prix final après une ou plusieurs réductions. Cumulez pourcentages et montants fixes.</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Original price */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Prix original</h2>
               <div className="mt-4">
-                <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant (&euro;)</label>
-                <input type="number" step="0.01" value={prixOriginal} onChange={(e) => setPrixOriginal(e.target.value)}
+                <label htmlFor="calculateur-remise-prix-original" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Montant (&euro;)</label>
+                <input id="calculateur-remise-prix-original" type="number" step="0.01" value={prixOriginal} onChange={(e) => setPrixOriginal(e.target.value)}
                   className="mt-2 w-full rounded-xl border px-4 py-4 text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
               </div>
             </div>
 
             {/* Discounts */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Réductions</h2>
               <div className="mt-4 space-y-3">
                 {discounts.map((d, i) => (
-                  <div key={d.id} className="flex items-center gap-3 rounded-xl p-3" style={{ background: "var(--surface-alt)" }}>
+                  <div key={d.id} className="flex flex-wrap items-center gap-3 rounded-xl p-3" style={{ background: "var(--surface-alt)" }}>
                     <span className="text-xs font-bold" style={{ color: "var(--muted)" }}>#{i + 1}</span>
-                    <select value={d.type} onChange={(e) => updateDiscount(d.id, "type", e.target.value)}
+                    <select aria-label={`Type de réduction ${i + 1}`} value={d.type} onChange={(e) => updateDiscount(d.id, "type", e.target.value)}
                       className="rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--border)" }}>
                       <option value="percent">Pourcentage (%)</option>
                       <option value="fixed">Montant fixe (&euro;)</option>
                     </select>
-                    <input type="number" step="0.01" value={d.value} onChange={(e) => updateDiscount(d.id, "value", e.target.value)}
+                    <input type="number" step="0.01" aria-label={`Valeur de réduction ${i + 1}`} value={d.value} onChange={(e) => updateDiscount(d.id, "value", e.target.value)}
                       className="w-24 rounded-lg border px-3 py-2 text-sm font-bold" style={{ borderColor: "var(--border)" }} />
                     {discounts.length > 1 && (
                       <button onClick={() => removeDiscount(d.id)} className="ml-auto text-xs font-semibold transition-all hover:opacity-70" style={{ color: "var(--muted)" }}>
@@ -144,7 +140,7 @@ export default function CalculateurRemise() {
 
                 {/* Steps */}
                 {result.steps.length > 1 && (
-                  <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                     <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Détail des réductions</h2>
                     <div className="mt-4 space-y-2">
                       <div className="flex items-center justify-between rounded-xl px-4 py-2" style={{ background: "var(--surface-alt)" }}>
@@ -164,7 +160,7 @@ export default function CalculateurRemise() {
                 )}
 
                 {/* Visual bar */}
-                <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <div className="flex h-8 overflow-hidden rounded-full">
                     <div className="flex items-center justify-center text-xs font-bold text-white" style={{ width: `${((result.finalPrice) / (parseFloat(prixOriginal) || 1)) * 100}%`, background: "var(--primary)", minWidth: "20%" }}>
                       {fmt(result.finalPrice)} &euro;

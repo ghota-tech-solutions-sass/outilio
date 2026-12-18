@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useId, useState, useMemo } from "react";
 import Link from "next/link";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import ToolFaqSection from "@/components/ToolFaqSection";
@@ -136,37 +136,19 @@ export default function CalculateurRachatCredit() {
 
   return (
     <>
-      <section
-        className="relative py-14"
-        style={{ borderBottom: "1px solid var(--border)" }}
-      >
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p
-            className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "var(--accent)" }}
-          >
-            Finance
-          </p>
-          <h1
-            className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Rachat de{" "}
-            <span style={{ color: "var(--primary)" }}>crédit</span>
-          </h1>
-          <p
-            className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            Regroupez vos crédits en un seul et comparez : mensualités, coût
-            total, économie réelle. Incluez les frais de rachat (IRA, dossier).
-          </p>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <p className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Finance</p>
+          <h1>Rachat de{" "}
+            <span style={{ color: "var(--primary)" }}>crédit</span></h1>
+          <p className="tool-intro">Regroupez vos crédits en un seul et comparez : mensualités, coût
+            total, économie réelle. Incluez les frais de rachat (IRA, dossier).</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--accent:var(--copper)] [--muted:var(--paper-muted)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Credits existants */}
             <div
               className="rounded-2xl border p-6"
@@ -205,7 +187,7 @@ export default function CalculateurRachatCredit() {
                       <input
                         type="text"
                         placeholder={`Crédit ${index + 1}`}
-                        value={credit.label}
+                        aria-label={`Nom du crédit ${index + 1}`} value={credit.label}
                         onChange={(e) =>
                           updateCredit(credit.id, "label", e.target.value)
                         }
@@ -271,14 +253,14 @@ export default function CalculateurRachatCredit() {
                 Nouveau crédit unique
               </h2>
               <div className="mt-4">
-                <label
+                <label htmlFor="calculateur-rachat-credit-nouveau-taux"
                   className="text-[10px] font-semibold uppercase tracking-wider"
                   style={{ color: "var(--muted)" }}
                 >
                   Nouveau taux d&apos;intérêt (%)
                 </label>
                 <div className="relative mt-1">
-                  <input
+                  <input id="calculateur-rachat-credit-nouveau-taux"
                     type="number"
                     step="0.05"
                     value={nouveauTaux}
@@ -324,13 +306,13 @@ export default function CalculateurRachatCredit() {
                 </div>
               </div>
               <div className="mt-4">
-                <label
+                <label htmlFor="calculateur-rachat-credit-nouvelle-duree"
                   className="text-[10px] font-semibold uppercase tracking-wider"
                   style={{ color: "var(--muted)" }}
                 >
                   Durée souhaitée (mois)
                 </label>
-                <input
+                <input id="calculateur-rachat-credit-nouvelle-duree"
                   type="number"
                   value={nouvelleDuree}
                   onChange={(e) => setNouvelleDuree(e.target.value)}
@@ -356,13 +338,13 @@ export default function CalculateurRachatCredit() {
               </h2>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div>
-                  <label
+                  <label htmlFor="calculateur-rachat-credit-frais-i-r-a"
                     className="text-[10px] font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     IRA - Indemnités remb. anticipé (%)
                   </label>
-                  <input
+                  <input id="calculateur-rachat-credit-frais-i-r-a"
                     type="number"
                     step="0.1"
                     value={fraisIRA}
@@ -372,13 +354,13 @@ export default function CalculateurRachatCredit() {
                   />
                 </div>
                 <div>
-                  <label
+                  <label htmlFor="calculateur-rachat-credit-frais-dossier"
                     className="text-[10px] font-semibold uppercase tracking-wider"
                     style={{ color: "var(--muted)" }}
                   >
                     Frais de dossier (€)
                   </label>
-                  <input
+                  <input id="calculateur-rachat-credit-frais-dossier"
                     type="number"
                     value={fraisDossier}
                     onChange={(e) => setFraisDossier(e.target.value)}
@@ -428,10 +410,7 @@ export default function CalculateurRachatCredit() {
                 </div>
 
                 {/* DonutChart + cartes contextuelles */}
-                <div
-                  className="rounded-2xl border p-6"
-                  style={{ background: "var(--surface)", borderColor: "var(--border)" }}
-                >
+                <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
                   <h2
                     className="text-xs font-semibold uppercase tracking-[0.15em]"
                     style={{ color: "var(--accent)" }}
@@ -462,8 +441,8 @@ export default function CalculateurRachatCredit() {
                         </p>
                         <p className="mt-1 text-[11px]" style={{ color: "var(--muted)" }}>
                           {result.economieMensuelle > 0
-                            ? "Rachat rentable — votre mensualité baisse."
-                            : "Rachat peu pertinent — la mensualité augmente."}
+                            ? "Votre mensualité baisse. Comparez aussi le coût total."
+                            : result.economieMensuelle < 0 ? "Votre mensualité augmente." : "Votre mensualité reste identique."}
                         </p>
                       </div>
                       <div className="rounded-xl border p-4" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
@@ -717,7 +696,7 @@ export default function CalculateurRachatCredit() {
             )}
 
             {/* Cross-link CTAs */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-[var(--paper-line)] border-t-[3px] border-t-[var(--ink-alt)] bg-[#fffef9] p-4 text-[var(--ink)] sm:p-6">
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
                 Vous pourriez aussi vouloir
               </h3>
@@ -999,15 +978,16 @@ function CreditField({
   onChange: (v: string) => void;
   step?: string;
 }) {
+  const fieldId = useId();
   return (
     <div>
-      <label
+      <label htmlFor={fieldId}
         className="text-[10px] font-semibold uppercase tracking-wider"
         style={{ color: "var(--muted)" }}
       >
         {label}
       </label>
-      <input
+      <input id={fieldId}
         type="number"
         step={step}
         value={value}
