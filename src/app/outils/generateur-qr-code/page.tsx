@@ -167,18 +167,11 @@ export default function GenerateurQRCode() {
 
   return (
     <>
-      <section
-        className="py-12"
-        style={{ background: "linear-gradient(to bottom, var(--surface-alt), var(--background))" }}
-      >
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <h1
-            className="animate-fade-up stagger-1 text-3xl font-extrabold md:text-4xl"
-            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-          >
-            Générateur de QR Code gratuit
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-2 max-w-3xl" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Création</div>
+          <h1>Générateur de QR Code gratuit</h1>
+          <p className="tool-intro">
             Créez un QR Code instantané pour une URL, un réseau Wi-Fi, un email, un numéro de téléphone ou
             une carte de visite. Personnalisation des couleurs, 4 tailles, téléchargement PNG haute
             résolution. Tout fonctionne dans le navigateur, sans inscription.
@@ -186,9 +179,9 @@ export default function GenerateurQRCode() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-8">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             <div
               className="rounded-xl border p-6 shadow-sm"
               style={{ background: "var(--surface)", borderColor: "var(--border)" }}
@@ -226,10 +219,10 @@ export default function GenerateurQRCode() {
 
               {mode === "libre" && (
                 <>
-                  <label className="mt-4 block text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                  <label htmlFor="contenu-du-qr-code" className="mt-4 block text-sm font-medium" style={{ color: "var(--foreground)" }}>
                     Contenu du QR Code
                   </label>
-                  <textarea
+                  <textarea id="contenu-du-qr-code"
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="URL, texte, email, téléphone..."
@@ -242,10 +235,10 @@ export default function GenerateurQRCode() {
               {mode === "wifi" && (
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                    <label htmlFor="nom-du-reseau-ssid" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                       Nom du réseau (SSID)
                     </label>
-                    <input
+                    <input id="nom-du-reseau-ssid"
                       type="text"
                       value={wifi.ssid}
                       onChange={(e) => setWifi({ ...wifi, ssid: e.target.value })}
@@ -255,10 +248,10 @@ export default function GenerateurQRCode() {
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                    <label htmlFor="securite" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                       Sécurité
                     </label>
-                    <select
+                    <select id="securite"
                       value={wifi.security}
                       onChange={(e) => setWifi({ ...wifi, security: e.target.value as WifiData["security"] })}
                       className={inputClass}
@@ -271,10 +264,10 @@ export default function GenerateurQRCode() {
                   </div>
                   {wifi.security !== "nopass" && (
                     <div>
-                      <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                      <label htmlFor="mot-de-passe" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                         Mot de passe
                       </label>
-                      <input
+                      <input id="mot-de-passe"
                         type="text"
                         value={wifi.password}
                         onChange={(e) => setWifi({ ...wifi, password: e.target.value })}
@@ -313,10 +306,10 @@ export default function GenerateurQRCode() {
                     ] as { key: keyof VcardData; label: string; type: string }[]
                   ).map((f) => (
                     <div key={f.key}>
-                      <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                      <label htmlFor={`vcard-${f.key}`} className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                         {f.label}
                       </label>
-                      <input
+                      <input id={`vcard-${f.key}`}
                         type={f.type}
                         value={vcard[f.key]}
                         onChange={(e) => setVcard({ ...vcard, [f.key]: e.target.value })}
@@ -347,10 +340,10 @@ export default function GenerateurQRCode() {
 
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-4">
                 <div>
-                  <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                  <label htmlFor="taille-px" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                     Taille (px)
                   </label>
-                  <select
+                  <select id="taille-px"
                     value={size}
                     onChange={(e) => setSize(e.target.value)}
                     className={inputClass}
@@ -363,10 +356,10 @@ export default function GenerateurQRCode() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                  <label htmlFor="correction-d-apos-erreur" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                     Correction d&apos;erreur
                   </label>
-                  <select
+                  <select id="correction-d-apos-erreur"
                     value={ecLevel}
                     onChange={(e) => setEcLevel(e.target.value as EcLevel)}
                     className={inputClass}
@@ -379,10 +372,10 @@ export default function GenerateurQRCode() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                  <label htmlFor="couleur" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                     Couleur
                   </label>
-                  <input
+                  <input id="couleur"
                     type="color"
                     value={color}
                     onChange={(e) => setColor(e.target.value)}
@@ -391,10 +384,10 @@ export default function GenerateurQRCode() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
+                  <label htmlFor="fond" className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                     Fond
                   </label>
-                  <input
+                  <input id="fond"
                     type="color"
                     value={bgColor}
                     onChange={(e) => setBgColor(e.target.value)}

@@ -219,30 +219,28 @@ export default function Minuteur() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Outils</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            <span style={{ color: "var(--primary)" }}>Minuteur</span> et chronomètre
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Outils</div>
+          <h1>Minuteur et chronomètre</h1>
+          <p className="tool-intro">
             Compte à rebours avec alarme sonore et chronomètre avec tours. Simple, rapide, gratuit.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Mode selector */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
               <div className="flex gap-2">
-                <button onClick={() => setMode("timer")}
+                <button aria-pressed={mode === "timer"} onClick={() => setMode("timer")}
                   className="flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
                   style={{ background: mode === "timer" ? "var(--primary)" : "var(--surface-alt)", color: mode === "timer" ? "white" : "var(--muted)" }}>
                   Minuteur
                 </button>
-                <button onClick={() => setMode("stopwatch")}
+                <button aria-pressed={mode === "stopwatch"} onClick={() => setMode("stopwatch")}
                   className="flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
                   style={{ background: mode === "stopwatch" ? "var(--primary)" : "var(--surface-alt)", color: mode === "stopwatch" ? "white" : "var(--muted)" }}>
                   Chronomètre
@@ -272,14 +270,14 @@ export default function Minuteur() {
                     <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Durée personnalisée</h2>
                     <div className="mt-4 flex items-center justify-center gap-4">
                       <div className="text-center">
-                        <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Minutes</label>
-                        <input type="number" min="0" max="999" value={timerMinutes} onChange={(e) => { setTimerMinutes(e.target.value); setTimerRemainingMs(inputToSeconds(e.target.value, timerSeconds) * 1000); }}
+                        <label htmlFor="minutes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Minutes</label>
+                        <input id="minutes" type="number" min="0" max="999" value={timerMinutes} onChange={(e) => { setTimerMinutes(e.target.value); setTimerRemainingMs(inputToSeconds(e.target.value, timerSeconds) * 1000); }}
                           className="mt-2 w-24 rounded-xl border px-4 py-3 text-center text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       </div>
                       <span className="mt-6 text-3xl font-bold" style={{ color: "var(--muted)" }}>:</span>
                       <div className="text-center">
-                        <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Secondes</label>
-                        <input type="number" min="0" max="59" value={timerSeconds} onChange={(e) => { setTimerSeconds(e.target.value); setTimerRemainingMs(inputToSeconds(timerMinutes, e.target.value) * 1000); }}
+                        <label htmlFor="secondes" className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Secondes</label>
+                        <input id="secondes" type="number" min="0" max="59" value={timerSeconds} onChange={(e) => { setTimerSeconds(e.target.value); setTimerRemainingMs(inputToSeconds(timerMinutes, e.target.value) * 1000); }}
                           className="mt-2 w-24 rounded-xl border px-4 py-3 text-center text-2xl font-bold" style={{ borderColor: "var(--border)", fontFamily: "var(--font-display)" }} />
                       </div>
                     </div>
@@ -291,7 +289,7 @@ export default function Minuteur() {
                   background: timerDone ? "var(--accent)" : "var(--surface)",
                   borderColor: timerDone ? "var(--accent)" : "var(--border)",
                 }}>
-                  <p className="text-8xl font-bold tabular-nums md:text-9xl" style={{
+                  <p className="text-[clamp(2rem,10vw,6rem)] font-bold tabular-nums" style={{
                     fontFamily: "var(--font-display)",
                     color: timerDone ? "white" : "var(--primary)",
                   }}>
@@ -302,9 +300,9 @@ export default function Minuteur() {
                 </div>
 
                 {/* Controls */}
-                <div className="flex justify-center gap-3">
+                <div className="flex flex-wrap justify-center gap-3">
                   {(timerStatus === "idle" || timerStatus === "paused") && (
-                    <button onClick={startTimer} className="rounded-xl px-8 py-3 text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "var(--primary)" }}>
+                    <button disabled={timerStatus !== "paused" && !inputToSeconds(timerMinutes, timerSeconds)} onClick={startTimer} className="rounded-xl px-8 py-3 text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "var(--primary)" }}>
                       {timerStatus === "paused" ? "Reprendre" : "Démarrer"}
                     </button>
                   )}
@@ -324,13 +322,13 @@ export default function Minuteur() {
               <>
                 {/* Stopwatch display */}
                 <div className="rounded-2xl border p-10 text-center" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                  <p className="text-7xl font-bold tabular-nums md:text-8xl" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
+                  <p className="text-[clamp(2rem,9vw,5rem)] font-bold tabular-nums" style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}>
                     {formatTime(swElapsed)}
                   </p>
                 </div>
 
                 {/* Controls */}
-                <div className="flex justify-center gap-3">
+                <div className="flex flex-wrap justify-center gap-3">
                   {!swRunning ? (
                     <button onClick={startStopwatch} className="rounded-xl px-8 py-3 text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "var(--primary)" }}>
                       {swElapsed > 0 ? "Reprendre" : "Démarrer"}

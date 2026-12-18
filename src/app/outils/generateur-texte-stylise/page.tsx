@@ -178,26 +178,24 @@ export default function GenerateurTexteStylise() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Texte</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Générateur de <span style={{ color: "var(--primary)" }}>texte stylisé</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Texte</div>
+          <h1>Générateur de texte stylisé</h1>
+          <p className="tool-intro">
             Convertissez votre texte en caractères Unicode stylisés. Copiez et collez sur les réseaux sociaux, bios, messages.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Input */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="tool-panel">
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Votre texte</h2>
               <textarea
-                value={text}
+                aria-label="Texte à styliser" value={text}
                 onChange={(e) => setText(e.target.value)}
                 rows={3}
                 className="mt-4 w-full resize-none rounded-xl border px-4 py-3 text-lg font-bold"
@@ -216,7 +214,7 @@ export default function GenerateurTexteStylise() {
                     <p className="mt-1 truncate text-lg">{style.result}</p>
                   </div>
                   <button
-                    onClick={() => copyToClipboard(style.result, i)}
+                    disabled={!style.result} aria-label={`Copier le style ${style.label}`} onClick={() => copyToClipboard(style.result, i)}
                     className="shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition-all"
                     style={{
                       background: copiedIndex === i ? "var(--primary)" : "var(--surface-alt)",

@@ -267,23 +267,21 @@ export default function OptimiseurJson() {
 
   return (
     <>
-      <section className="relative py-14" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px]">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>Dev</p>
-          <h1 className="animate-fade-up stagger-1 mt-3 text-4xl tracking-tight md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
-            Optimiseur <span style={{ color: "var(--primary)" }}>JSON</span>
-          </h1>
-          <p className="animate-fade-up stagger-2 mt-3 max-w-xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <section className="atelier-time">
+        <div className="atelier-wrap">
+          <div className="time-kicker"><span className="signal" aria-hidden="true" /> Fiche outil / Dev</div>
+          <h1>Optimiseur JSON</h1>
+          <p className="tool-intro">
             Formatez, validez, minifiez et triez vos données JSON. Coloration syntaxique incluse.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 2xl:max-w-[1400px] py-10">
+      <div className="atelier-wrap py-5 md:py-8 [--muted:var(--paper-muted)] [--accent:var(--copper)] [--primary:var(--ink-alt)]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             {/* Input */}
-            <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="rounded-[7px] border border-t-[3px] border-[var(--paper-line)] border-t-[var(--ink-alt)] bg-[#fffef9] p-[clamp(16px,2.3vw,30px)] text-[var(--ink)]">
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>JSON en entrée</h2>
                 <button onClick={loadExample} className="text-xs font-semibold px-3 py-1 rounded-lg transition-all hover:bg-[var(--surface-alt)]" style={{ color: "var(--primary)" }}>
@@ -291,7 +289,7 @@ export default function OptimiseurJson() {
                 </button>
               </div>
               <textarea
-                value={input}
+                aria-label="JSON source" value={input}
                 onChange={(e) => { setInput(e.target.value); setError(""); setOutput(""); }}
                 rows={10}
                 className="mt-4 w-full rounded-xl border px-4 py-3 text-sm"
@@ -304,12 +302,12 @@ export default function OptimiseurJson() {
             {/* Options */}
             <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Options</h2>
-              <div className="mt-4 flex items-center gap-4">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <label className="text-sm font-medium">Indentation :</label>
                 {[2, 4, 8].map((n) => (
                   <button
                     key={n}
-                    onClick={() => setIndent(n)}
+                    aria-pressed={indent === n} onClick={() => setIndent(n)}
                     className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all"
                     style={{
                       borderColor: indent === n ? "var(--primary)" : "var(--border)",
@@ -321,7 +319,7 @@ export default function OptimiseurJson() {
                   </button>
                 ))}
                 <button
-                  onClick={() => setIndent(0)}
+                  aria-pressed={indent === 0} onClick={() => setIndent(0)}
                   className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all"
                   style={{
                     borderColor: indent === 0 ? "var(--primary)" : "var(--border)",
@@ -360,7 +358,7 @@ export default function OptimiseurJson() {
             {/* Output */}
             {output && (
               <div className="rounded-2xl border overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
+                <div className="px-5 py-3 border-b flex flex-wrap items-center justify-between gap-2" style={{ borderColor: "var(--border)", background: "var(--surface-alt)" }}>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--accent)" }}>Résultat</h2>
                   <div className="flex items-center gap-3">
                     {output !== "JSON valide !" && (
